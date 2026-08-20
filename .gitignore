@@ -1,0 +1,15 @@
+archive/
+PRIVATE_BACKUP_NOT_FOR_GITHUB/
+
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+.DS_Store
+desktop.ini

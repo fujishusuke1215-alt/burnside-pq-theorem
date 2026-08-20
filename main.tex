@@ -1,0 +1,4634 @@
+\documentclass{amsart}  % Only one document class command
+\usepackage{amsmath}
+\usepackage{amsopn}            % \DeclareMathOperator を使えるようにする
+\DeclareMathOperator{\diag}{diag}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amscd}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{amsfonts,amssymb}  
+\usepackage[utf8]{inputenc}     
+\DeclareUnicodeCharacter{2009}{\,}
+
+
+% 黒板太字用のショートカット
+
+\newcommand{\N}{\mathbb{N}}  
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}  
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}  
+\newcommand{\Ker}{\ker}
+\newcommand{\CG}{\Map(G,\C)^{G}}  
+\DeclareMathOperator{\tr}{tr}   % trace
+\newcommand{\Id}{\mathrm{Id}}   % identity map
+
+
+
+\setlist[enumerate,1]{label=(\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+
+\theoremstyle{plain}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[subsection]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+
+% --- proof environment (unnumbered) ---
+\newtheorem{proof*}{Proof}[section]
+
+% in preamble
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\DeclareMathOperator{\Map}{Map}
+
+
+\newcommand{\GL}{\operatorname{GL}}
+% remark 環境が必要なら
+\theoremstyle{definition}
+\newtheorem{fact}{Fact}[section]
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Class}{Class}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+
+
+
+
+
+\begin{document}
+
+
+
+\tableofcontents
+
+\section{Introduction}
+
+Finite groups of order $p^{a}q^{b}$ (with $p,q$ primes) form a classical testing ground for general results in group theory: although the classification of finite groups is intractable in general, strong restrictions on the order often force substantial structure. A theorem of Burnside states that every finite group of order $p^{a}q^{b}$ is solvable; equivalently, there is no non-abelian simple group whose order involves at most two distinct primes.
+
+The goal of this dissertation is to present a self-contained route to Burnside's theorem using complex representations and character theory. After reviewing basic notions in group theory (homomorphisms, subgroups, quotient groups, and isomorphism theorems), we develop the theory of linear representations of finite groups, focusing on irreducible representations and characters. The final section explains how arithmetic properties of character values---viewed as algebraic integers and compared across Galois conjugates---combine with group-theoretic information on conjugacy classes to yield Burnside's conclusion.
+
+Throughout, all groups are finite and all representations are finite-dimensional complex representations.
+
+
+\section{Definition of a Group}
+
+\begin{definition}
+A group $(G, \ast)$ consists of a set $G$ and a binary operation $\ast$, that is, a map $\ast: G \times G \to G$ sending any $(x, y) \in G \times G$ to $x \ast y \in G$, both data satisfying the following three axioms:
+\begin{enumerate}
+\item \textbf{Associative:} \[(x \ast y) \ast z = x \ast (y \ast z)\] for any $x, y, z \in G$.
+\item \textbf{Identity:} There exists an element $e \in G$ such that \[x \ast e = e \ast x = x\] for all $x \in G$.
+\item \textbf{Inverse:} For any $x \in G$, there exists an element $\overline{x} \in G$ such that \[x \ast \overline{x} = e = \overline{x} \ast x.\]
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\begin{enumerate}
+  \item $(\mathbb Z,+)$ is an abelian group consisting of all integers under the usual addition.
+\end{enumerate}
+\end{example}
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\begin{enumerate}
+\item \textbf{$(\mathbb Z,+)$ is an abelian group.}
+
+  \begin{description}
+    \item[Closure] For any $m,n\in\mathbb Z$, their sum $m+n$ is again an integer.
+    \item[Associativity] For any $m,n,p\in\mathbb Z$,
+      \[
+        (m+n)+p = m+(n+p).
+      \]
+    \item[Identity] The element $0\in\mathbb Z$ satisfies $m+0 = 0+m = m$ for all $m$.
+    \item[Inverse] For each $m\in\mathbb Z$, the element $-m$ is an inverse since $m+(-m)=(-m)+m = 0$.
+    \item[Commutativity] For any $m,n\in\mathbb Z$, $m+n = n+m$.
+  \end{description}
+  Hence $(\mathbb Z,+)$ satisfies all group axioms and is commutative; therefore it is an abelian group.
+
+
+\end{enumerate}
+\end{proof}
+
+
+
+\section{Exercise }
+\subsection*{Exercise on Groups}
+\textbf{Which of the following binary operations on the set $\mathbb{Z}$ of integers is associative?  Which is commutative?  Which has an identity?}
+\begin{enumerate}
+  \item $x\mathbin{-}y = x - y$
+  \item $(x,y)\mapsto x^y$
+  \item $x\ast y = xy - x - y + 2$
+\end{enumerate}
+
+\subsubsection*{Solution}
+\begin{enumerate}
+  \item \textbf{Subtraction $(-)$}
+    \begin{itemize}
+      \item \emph{Associativity}: Not satisfied. 
+        For example $(5-3)-2 = 0$ but $5-(3-2)=4$.
+      \item \emph{Commutativity}: Not satisfied. 
+        $3-5 = -2 \neq 2 = 5-3$.
+      \item \emph{Identity element}: Does not exist.
+    \end{itemize}
+
+  \item \textbf{Exponentiation $(x^y)$}
+    \begin{itemize}
+      \item \emph{Associativity}: Not satisfied. 
+        $(x^y)^z = x^{yz}$ whereas $x^{(y^z)}$ is generally different.
+      \item \emph{Commutativity}: Not satisfied. 
+        $2^3 = 8 \neq 9 = 3^2$.
+      \item \emph{Identity element}: Not satisfied. 
+        Although $x^1 = x$, we have $1^x = 1 \neq x$ (unless $x=1$).
+    \end{itemize}
+
+  \item \textbf{$x\ast y = xy - x - y + 2$}
+    \begin{itemize}
+      \item \emph{Associativity}: Satisfied.  A short computation shows
+        \[
+          (x\ast y)\ast z
+          = xyz - xy - xz - yz + x + y + z
+          = x\ast (y\ast z).
+        \]
+      \item \emph{Commutativity}: Satisfied, since the formula is symmetric in $x,y$.
+      \item \emph{Identity element}: $e=2$, because
+        \[
+          x\ast 2 = 2x - x - 2 + 2 = x,
+          \quad
+          2\ast x = 2x - 2 - x + 2 = x.
+        \]
+    \end{itemize}
+    Hence $(\mathbb{Z},\ast)$ is an abelian group.
+\end{enumerate}
+
+\bigskip
+\subsection*{Exercises on binary operation}
+\textbf{Which of the following are groups?}
+\begin{enumerate}[label=(\alph*)]
+  \item $(\mathbb{Z},-)$
+  \item $(\mathbb{R},\ast)$ with $x\ast y := x + y - 1$
+  \item $(G,\dagger)$ with $G=\{1,2,3,4\}$ and $x\dagger y$ the remainder of $xy\pmod5$
+  \item $(H,\ddagger)$ with $H=\{1,2,3,4,5\}$ and $x\ddagger y$ the remainder of $xy\pmod6$
+\end{enumerate}
+
+\subsubsection*{Solution}
+\begin{enumerate}[label=(\alph*)]
+  \item $(\mathbb{Z},-)$ has no identity or inverses and fails associativity.  
+        \emph{Not a group.}
+
+  \item $(\mathbb{R},\ast)$: 
+    \begin{itemize}
+      \item Identity $e$ satisfies $x\ast e = x \implies e=1$.
+      \item Inverse of $x$ is $y$ with $x\ast y=1 \implies y = 2 - x$.
+      \item Associativity and closure follow from ordinary addition.
+    \end{itemize}
+    \emph{Abelian group.}
+
+  \item $(G,\dagger)$: 
+    $\{1,2,3,4\}$ are exactly the units mod 5.  Under multiplication mod 5 
+    they satisfy closure, associativity, identity $1$, and inverses.
+    \emph{Abelian (cyclic) group of order 4.}
+
+  \item $(H,\ddagger)$: 
+    Only $1,5$ are units mod 6, and for example $2\ddagger3 = 6\equiv0\notin H$.  
+    \emph{Not a group.}
+\end{enumerate}
+
+\section{Examples of groups}\label{sec:examples_of_groups}
+
+\begin{enumerate}[label=\arabic*.]
+
+% 1 ------------------------------------------------------------------
+\item $(\mathbb{Z},+)$ is a group. 
+Certainly, the sum of two integers is an integer, so $+$ is a binary
+operation on $\mathbb{Z}$ (i.e.\ $\mathbb{Z}$ is closed with respect to $+$).
+We also know that addition of numbers satisfies the associative rule.  
+The integer $0$ plays the rôle of the identity element:
+\[
+  n+0 = n = 0+n \quad (\forall\,n\in\mathbb{Z}).
+\]
+Finally, if $n$ is an integer, then the integer $-n$ plays the rôle of its inverse:
+\[
+  n+(-n)=0=(-n)+n.
+\]
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\textbf{(1) Existence of a binary operation.}  
+Define \(+\colon\mathbb{Z}\times\mathbb{Z}\to\mathbb{Z},\;(a,b)\mapsto a+b\).  
+Because the sum of two integers is again an integer, the operation is well-defined and closed on \(\mathbb{Z}\).
+
+\textbf{(2) Verification of the group axioms.}
+\begin{itemize}
+  \item \emph{Associativity:} For all \(a,b,c\in\mathbb{Z}\), \(a+(b+c)=(a+b)+c\).
+  \item \emph{Identity:} \(0\) satisfies \(a+0=a=0+a\) for every \(a\in\mathbb{Z}\).
+  \item \emph{Inverse:} For each \(a\in\mathbb{Z}\), the element \(-a\) fulfills \(a+(-a)=0=(-a)+a\).
+\end{itemize}
+
+\textbf{(3) Commutativity.}  
+Because \(a+b=b+a\) for all \(a,b\in\mathbb{Z}\), the group is abelian.
+\end{proof}
+
+% 2 ------------------------------------------------------------------
+\item In the same way, $(\mathbb{Q},+)$, $(\mathbb{R},+)$, $(\mathbb{C},+)$ are groups.  
+These groups are also abelian.
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+Restrict the addition \(+\) to each set.  
+It remains closed, associative, possesses the identity \(0\), and every element \(x\) has the inverse \(-x\).  
+Since \(x+y=y+x\), each of these groups is abelian.
+\end{proof}
+
+% 3 ------------------------------------------------------------------
+\item $(\mathbb{N},+)$ is \emph{not} a group.  
+It does not satisfy the inverse axiom; for example, $5\in\mathbb{N}$ has no inverse in $\mathbb{N}$ with respect to $+$.
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+While \(+\) is closed, associative, and has identity \(0\) on \(\mathbb{N}\),  
+no positive integer has an additive inverse that stays inside \(\mathbb{N}\).  
+Hence the inverse axiom fails and \((\mathbb{N},+)\) is not a group.
+\end{proof}
+
+% 4 ------------------------------------------------------------------
+\item The one-element set $\{e\}$ is a group with respect to the unique binary operation $(e,e)\mapsto e$ on it.  
+This is called the \emph{trivial group}.
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+There is only one possible operation, namely \((e,e)\mapsto e\).
+Associativity holds trivially; \(e\) serves simultaneously as identity and its own inverse;  
+since there is a single element, commutativity is automatic.  
+Thus \(\{e\}\) is an abelian group.
+\end{proof}
+
+% skip number 5 -------------------------------------------------------
+\setcounter{enumi}{5}
+
+% 6 ------------------------------------------------------------------
+\item Let $X$ be a set, and let $S(X)$ be the set of all \emph{permutations} of $X$,  
+i.e.\ all bijective maps $X\to X$.  
+Then $(S(X),\circ)$ is a group, where $\circ$ denotes composition of maps.  
+(The rest of the explanatory text is unchanged.)
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\textbf{(1) Binary operation.}  
+The operation is composition \(\circ\). Because the composition of bijections is again a bijection, \(S(X)\) is closed.
+
+\textbf{(2) Group axioms.}
+\begin{itemize}
+  \item \emph{Associativity:} Composition of maps is associative.
+  \item \emph{Identity:} The identity map \(\mathrm{id}_X\) satisfies \(\mathrm{id}_X\circ\sigma=\sigma=\sigma\circ\mathrm{id}_X\).
+  \item \emph{Inverse:} Every \(\sigma\in S(X)\) has a bijective inverse \(\sigma^{-1}\) such that \(\sigma\circ\sigma^{-1}=\sigma^{-1}\circ\sigma=\mathrm{id}_X\).
+\end{itemize}
+
+\textbf{(3) Non-commutativity.}  
+In general \(\sigma\circ\tau\neq\tau\circ\sigma\) when \(|X|>2\); therefore the group is non-abelian in that case.
+\end{proof}
+
+% 7 ------------------------------------------------------------------
+\item The unit circle $S^{1}:=\{z\in\mathbb{C}\mid|z|=1\}$ in the complex plane is a group with respect to complex multiplication.  
+(The descriptive text is unchanged.)
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\textbf{(1) Binary operation.}  
+Define multiplication \(\cdot\) on \(S^{1}\). Since \(|z_1z_2|=|z_1||z_2|=1\), closure holds.
+
+\textbf{(2) Group axioms.}
+\begin{itemize}
+  \item \emph{Associativity:} Complex multiplication is associative.
+  \item \emph{Identity:} The element \(1\) satisfies \(1\cdot z=z=z\cdot1\).
+  \item \emph{Inverse:} For each \(z\in S^{1}\), its complex conjugate \(\bar{z}\) obeys \(z\bar{z}=1=\bar{z}z\).
+\end{itemize}
+
+\textbf{(3) Commutativity.}  
+Because complex multiplication is commutative, \(S^{1}\) is abelian.
+\end{proof}
+
+% 8 ------------------------------------------------------------------
+\item The \emph{general linear group} $GL_{n}(\mathbb{R})$ is the set of all invertible $n\times n$ real matrices.  
+(The descriptive text, example matrices, and formula remain unchanged.)
+
+\begin{proof}
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+\textbf{(1) Binary operation.}  
+Matrix multiplication \(\cdot\) is closed on invertible matrices: the product \(AB\) is invertible with \((AB)^{-1}=B^{-1}A^{-1}\).
+
+\textbf{(2) Group axioms.}
+\begin{itemize}
+  \item \emph{Associativity:} Matrix multiplication is associative.
+  \item \emph{Identity:} The identity matrix \(I_n\) satisfies \(AI_n=A=I_nA\) for all \(A\).
+  \item \emph{Inverse:} Every \(A\in GL_n(\mathbb{R})\) has an inverse \(A^{-1}\) such that \(AA^{-1}=I_n=A^{-1}A\).
+\end{itemize}
+
+\textbf{(3) Non-commutativity.}  
+When \(n>1\), generally \(AB\neq BA\); thus the group is non-abelian.
+\end{proof}
+
+\end{enumerate}
+
+\begin{lemma}
+For any integers $\ell,\ell'$ and positive integer $n$, we have
+\[
+  \ell + n\mathbb{Z} \;=\; \ell' + n\mathbb{Z}
+  \quad\text{in}\;\mathbb{Z}/n\mathbb{Z}
+  \quad\Longleftrightarrow\quad
+  \ell - \ell' \;\in\; n\mathbb{Z}.
+\]
+\end{lemma}
+
+% ──────
+\begin{proof}[Proof]
+\quad
+\begin{itemize}[itemsep=1ex]
+  \item[$(\Rightarrow)$] 
+    Assume $\ell + n\mathbb{Z} = \ell' + n\mathbb{Z}$.
+    Then in particular $\ell\in\ell'+n\mathbb{Z}$, so there exists
+    $k\in\mathbb{Z}$ such that 
+    \[
+      \ell = \ell' + nk.
+    \]
+    Hence 
+    \[
+      \ell - \ell' = nk \;\in\; n\mathbb{Z}.
+    \]
+  \item[$(\Leftarrow)$] 
+    Conversely, if $\ell - \ell' \in n\mathbb{Z}$ then
+    $\ell - \ell' = nk$ for some $k\in\mathbb{Z}$.
+    Rearranging gives
+    \[
+      \ell = \ell' + nk,
+    \]
+    so $\ell\in\ell'+n\mathbb{Z}$ and therefore
+    $\ell + n\mathbb{Z} = \ell' + n\mathbb{Z}$.
+\end{itemize}
+\end{proof}
+
+\section{Homomorphisms and Isomorphisms}
+
+\begin{definition}
+Let $(G,\ast)$ and $(H,\dagger)$ be groups.  A \emph{homomorphism} from $(G,\ast)$ to $(H,\dagger)$ is a map
+\[
+  f\colon G\longrightarrow H
+\]
+such that for all $x,y\in G$,
+\[
+  f(x\ast y)\;=\;f(x)\,\dagger\,f(y).
+\]
+An \emph{isomorphism} from $(G,\ast)$ to $(H,\dagger)$ is a bijective homomorphism $f\colon G\to H$.  If such an isomorphism exists, we say $(G,\ast)$ and $(H,\dagger)$ are \emph{isomorphic}, denoted
+\[
+  (G,\ast)\cong (H,\dagger)
+  \quad\text{or simply}\quad
+  G\cong H.
+\]
+\end{definition}
+
+\begin{enumerate}[label={}]
+  \item Let $V,W$ be two vector spaces.  Then any linear map
+    \[
+      \phi\colon V\longrightarrow W
+    \]
+    is a homomorphism from $(V,+)$ to $(W,+)$.
+    \begin{proof}
+    By definition of linearity, for all $v,v'\in V$ and any scalar $a$,
+    \[
+      \phi(v+v')=\phi(v)+\phi(v'), 
+      \quad
+      \phi(av)=a\,\phi(v).
+    \]
+    In particular, taking $a=1$ shows
+    \[
+      \phi(v+v')=\phi(v)+\phi(v'),
+    \]
+    so $\phi$ preserves the addition in $V$.  Hence it is a group homomorphism.
+    \end{proof}
+
+  \item The set
+    \[
+      \R_{+}:=\{x\in\R\mid x>0\}
+    \]
+    of positive real numbers forms a group under multiplication.  Moreover, the exponential map
+    \[
+      \exp\colon \R\longrightarrow \R_{+}
+      \quad\text{with inverse}\quad
+      \ln\colon \R_{+}\longrightarrow \R
+    \]
+    is an isomorphism from $(\R,+)$ to $(\R_{+},\cdot)$.  The key homomorphism property is the familiar
+    \[
+      \exp(x+y)=\exp(x)\,\exp(y).
+    \]
+    \begin{proof}
+    \textbf{Homomorphism:} For all $x,y\in\R$,
+    \[
+      \exp(x+y)=\exp(x)\,\exp(y).
+    \]
+    \textbf{Bijectivity:}  It is well known that $\exp:\R\to\R_{+}$ is a bijection with inverse $\ln$.  Therefore $\exp$ is a group isomorphism.
+    \end{proof}
+
+  \item If $(G,\ast)$ is any group, then the identity map
+    \[
+      \mathrm{id}\colon G\longrightarrow G
+    \]
+    is an isomorphism from $(G,\ast)$ to itself.
+    \begin{proof}
+    For all $g,h\in G$,
+    \[
+      \mathrm{id}(g\ast h)=g\ast h
+      =\mathrm{id}(g)\ast\mathrm{id}(h),
+    \]
+    and $\mathrm{id}$ is trivially bijective.
+    \end{proof}
+
+  \item The inclusion map
+    \[
+      i\colon \Z\longrightarrow \R,\quad n\mapsto n,
+    \]
+    is a homomorphism from $(\Z,+)$ to $(\R,+)$.
+    \begin{proof}
+    For all $n,m\in\Z$,
+    \[
+      i(n+m)=n+m=i(n)+i(m).
+    \]
+    Thus $i$ preserves addition.
+    \end{proof}
+
+  \item The map
+    \[
+      f\colon \Z\longrightarrow \Z_{n},\quad k\mapsto k\bmod n,
+    \]
+    is a homomorphism from $(\Z,+)$ to $(\Z_{n},+)$.
+    \begin{proof}
+    For all $k,\ell\in\Z$,
+    \[
+      f(k+\ell)
+      =(k+\ell)\bmod n
+      =(k\bmod n)+( \ell\bmod n)
+      =f(k)+f(\ell).
+    \]
+    Hence $f$ preserves the group operation.
+    \end{proof}
+
+  \item The set $\mathbb{R}\setminus\{0\}$ of nonzero real numbers is a group with respect to multiplication.  Moreover, the determinant map
+    \[
+      \det\colon GL_{n}(\mathbb{R}) \longrightarrow \mathbb{R}\setminus\{0\}
+    \]
+    is a homomorphism.  (This follows from the familiar property $\det(AB)=\det(A)\det(B)$ of determinants.)
+    \begin{proof}
+    For all invertible matrices $A,B$,
+    \[
+      \det(AB)\;=\;\det(A)\,\det(B).
+    \]
+    Hence $\det$ preserves the group operation.
+    \end{proof}
+
+  \item The map
+    \[
+      f\colon \mathbb{Z}_{2}\longrightarrow\{\pm1\},\quad [x]\mapsto(-1)^x
+    \]
+    is an isomorphism from $(\mathbb{Z}_{2},+)$ to $(\{\pm1\},\cdot)$.
+    \begin{proof}
+    \textbf{Homomorphism:} For $[x],[y]\in\mathbb{Z}_{2}$,
+    \[
+      f([x]+[y]) = (-1)^{\,x+y}
+                  = (-1)^x\cdot(-1)^y
+                  = f([x])\,f([y]).
+    \]
+    \textbf{Bijectivity:} $f([0])=1,\;f([1])=-1$, and each of $\pm1$ has a unique preimage.
+    \end{proof}
+
+  \item If $m\in\mathbb{Z}$, then the map
+    \[
+      f\colon \mathbb{Z}\longrightarrow \mathbb{Z},\quad n\mapsto m\,n
+    \]
+    is a homomorphism from $(\mathbb{Z},+)$ to itself.
+    \begin{proof}
+    For all $n,n'\in\mathbb{Z}$,
+    \[
+      f(n+n') = m(n+n') = m\,n + m\,n' = f(n)+f(n').
+    \]
+    Thus $f$ preserves addition.
+    \end{proof}
+
+  \item If $x\in\mathbb{R}\setminus\{0\}$, then the map
+    \[
+      f\colon \mathbb{R}\longrightarrow \mathbb{R},\quad y\mapsto x\,y
+    \]
+    is an isomorphism from $(\mathbb{R},+)$ to itself, with inverse $f^{-1}(w)=w/x$.
+    \begin{proof}
+    \textbf{Homomorphism:} For all $y,z\in\mathbb{R}$,
+    \[
+      f(y+z) = x(y+z) = xy + xz = f(y)+f(z).
+    \]
+    \textbf{Inverse:} Since $x\neq0$, define $f^{-1}(w)=w/x$.  Then
+    \[
+      f^{-1}(f(y))=y,
+      \quad
+      f(f^{-1}(w))=w.
+    \]
+    Hence $f$ is bijective and a group isomorphism.
+    \end{proof}
+\end{enumerate}
+
+\section{Elementary properties of groups and homomorphisms}
+
+\begin{lemma}
+Let $(G,*)$ be a group.  Then:
+\begin{enumerate}
+  \item the identity element $e_G$ of $(G,*)$ is unique;  
+  \item for each $x\in G$, the inverse $\bar x$ of $x$ in $(G,*)$ is unique;  
+  \item (Cancellation laws) If $a,b,c\in G$ with $a*c = b*c$, then $a=b$.  Similarly, if $x,y,z\in G$ with $z*x = z*y$, then $x=y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof*}
+\begin{enumerate}
+  \item If $e,f$ are two identities for $(G,*)$, then $e*f=e$ since $f$ is identity, and $e*f=f$ since $e$ is identity.  Hence $e=f$.
+  \item Suppose $y,z\in G$ are both inverses of $x\in G$.  Then
+  \[
+    y \;=\; y*e_G \;=\; y*(x*z) \;=\;(y*x)*z \;=\;e_G*z \;=\;z,
+  \]
+  so the inverse is unique.
+  \item Let $\bar c$ be the inverse of $c$.  If $a*c=b*c$ then
+  \[
+    a \;=\; a*e_G \;=\; a*(c*\bar c) \;=\;(a*c)*\bar c
+        \;=\;(b*c)*\bar c \;=\;b*(c*\bar c) \;=\; b*e_G \;=\;b.
+  \]
+  The other cancellation law is proved similarly.
+\end{enumerate}
+\end{proof*}
+
+\begin{lemma}
+Let $(G,*)$ and $(H,\dagger)$ be groups, and let $f\colon G\to H$ be a homomorphism.  Then:
+\begin{enumerate}
+  \item $f(e_G)=e_H$, where $e_G,e_H$ are the identities of $G$ and $H$ respectively;
+  \item if $\bar x\in G$ is the inverse of $x\in G$ in $G$, then $f(\bar x)$ is the inverse of $f(x)$ in $H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof*}
+\begin{enumerate}
+  \item Since $e_G*e_G=e_G$, applying $f$ gives
+  \[
+    f(e_G)\dagger f(e_G)
+    = f(e_G*e_G)
+    = f(e_G),
+  \]
+  and also $e_H\dagger f(e_G)=f(e_G)$.  By cancellation in $H$, $f(e_G)=e_H$.
+  \item We have
+  \[
+    f(x)\dagger f(\bar x)
+    = f(x*\bar x)
+    = f(e_G)
+    = e_H,
+  \]
+  so $f(\bar x)$ is indeed the inverse of $f(x)$.
+\end{enumerate}
+\end{proof*}
+
+\begin{lemma}
+Let $(G,*)$, $(H,\dagger)$ and $(K,\ddagger)$ be groups, and let 
+\(\alpha\colon G\to H\), \(\beta\colon H\to K\) be homomorphisms.  
+\begin{enumerate}
+  \item Then \(\beta\circ\alpha\colon G\to K\) is also a homomorphism.
+  \item If \(\alpha\) is an isomorphism, then so is its inverse \(\alpha^{-1}\colon H\to G\).
+  \item If \(\alpha\) and \(\beta\) are both isomorphisms, then so is \(\beta\circ\alpha\colon G\to K\).
+\end{enumerate}
+\end{lemma}
+\begin{proof*}
+Let $x,y\in G$.  Then
+\[
+  (\beta\circ\alpha)(x*y)
+  = \beta\bigl(\alpha(x*y)\bigr)
+  = \beta\bigl(\alpha(x)\dagger\alpha(y)\bigr)
+  = \beta(\alpha(x))\ddagger\beta(\alpha(y))
+  = (\beta\circ\alpha)(x)\;\ddagger\;(\beta\circ\alpha)(y),
+\]
+so \(\beta\circ\alpha\) is a homomorphism.
+
+If \(\alpha\) is an isomorphism, then it is bijective with inverse 
+\(\alpha^{-1}\colon H\to G\).  For $x,y\in H$, write $a=\alpha^{-1}(x)$, 
+$b=\alpha^{-1}(y)$.  Then $x=\alpha(a)$, $y=\alpha(b)$ and
+\[
+  \alpha^{-1}(x\dagger y)
+  = \alpha^{-1}\bigl(\alpha(a)\dagger\alpha(b)\bigr)
+  = \alpha^{-1}\bigl(\alpha(a*b)\bigr)
+  = a*b
+  = \alpha^{-1}(x)\,*\,\alpha^{-1}(y).
+\]
+
+If both \(\alpha\) and \(\beta\) are isomorphisms, then their inverses 
+\(\alpha^{-1}\) and \(\beta^{-1}\) satisfy
+\[
+  \alpha^{-1}\circ\beta^{-1}\circ\beta\circ\alpha
+  = \alpha^{-1}\circ\mathrm{id}_H\circ\alpha
+  = \mathrm{id}_G,
+\]
+and similarly one checks 
+\(\beta\circ\alpha\circ\alpha^{-1}\circ\beta^{-1}=\mathrm{id}_K\).  
+Thus \((\beta\circ\alpha)^{-1}=\alpha^{-1}\circ\beta^{-1}\).
+\end{proof*}
+
+\begin{corollary}[Corollary 1]
+The relation of isomorphism between groups is an equivalence relation.
+\end{corollary}
+\begin{proof*}
+We verify reflexivity, symmetry, and transitivity.
+\begin{itemize}
+  \item[\textbf{R}] If $G$ is a group, then $\mathrm{id}_G\colon G\to G$ 
+    is an isomorphism, so $G\cong G$.
+  \item[\textbf{S}] If $G\cong H$, pick an isomorphism 
+    $\alpha\colon G\to H$.  Then its inverse $\alpha^{-1}\colon H\to G$ 
+    is also an isomorphism, so $H\cong G$.
+  \item[\textbf{T}] If $G\cong H$ and $H\cong K$, choose isomorphisms 
+    $\alpha\colon G\to H$, $\beta\colon H\to K$.  Then 
+    $\beta\circ\alpha\colon G\to K$ is an isomorphism, hence $G\cong K$.
+\end{itemize}
+\end{proof*}
+
+
+\section{Exercises on group homomorphisms }
+
+\begin{enumerate}
+  \item Below is a partially completed Cayley table of a group. Fill in the missing entries:
+  \[
+    \begin{array}{c|cccc}
+      * & a & b & c & d \\ \hline
+      a & c & a & d & b \\
+      b & a & b & c & d \\
+      c & d & c & b & a \\
+      d & b & d & a & c
+    \end{array}
+  \]
+  \begin{proof*}[Solution to Problem 1]
+    One checks that \(b\) acts as the identity (e.g.\ \(b * a = a\)), and observes that \(a * c = d\), \(c * c = b\).  In fact, this table is isomorphic to \(\mathbb{Z}/4\mathbb{Z}\) via
+    \[
+      b \mapsto 0,\quad a \mapsto 1,\quad c \mapsto 2,\quad d \mapsto 3,
+    \]
+    with the operation given by addition modulo 4.
+  \end{proof*}
+
+  \item Which of the following maps are homomorphisms between the indicated groups?
+  \begin{enumerate}
+    \item \(x \mapsto \ln|x|\), from \((\mathbb{R}\setminus\{0\},\times)\) to \((\mathbb{R},+)\).
+    \item \(z \mapsto |z|\), from \((\mathbb{C},+)\) to \((\mathbb{R},+)\).
+    \item \(x \mapsto 3x\), from \((\mathbb{Z},+)\) to \((\mathbb{Z},+)\).
+    \item \((x,y)\mapsto xy\), from \((\mathbb{R}^2,+)\) to \((\mathbb{R},+)\).
+    \item \((x,y)\mapsto x - 2y\), from \((\mathbb{R}^2,+)\) to \((\mathbb{R},+)\).
+  \end{enumerate}
+  \begin{proof*}[Solution to Problem 2]
+    \begin{itemize}
+      \item[(a)] Since \(\ln|xy| = \ln|x| + \ln|y|\), this map is a homomorphism.
+      \item[(b)] In general \(\lvert z + w\rvert \neq \lvert z\rvert + \lvert w\rvert\), so it is not a homomorphism.
+      \item[(c)] Since \(3(x+y) = 3x + 3y\), this map is a homomorphism.
+      \item[(d)] In general \((x_1+x_2)(y_1+y_2) \neq x_1y_1 + x_2y_2\), so it is not a homomorphism.
+      \item[(e)] Since 
+      \[
+        (x_1+x_2) - 2(y_1+y_2)
+        = (x_1 - 2y_1) + (x_2 - 2y_2),
+      \]
+      this map is a homomorphism.
+    \end{itemize}
+  \end{proof*}
+
+  \item Given two groups \((G,*)\) and \((H,\dagger)\), their \emph{direct product} is defined on \(G\times H\) by
+  \[
+    (g_1,h_1)\cdot(g_2,h_2) \;:=\; (g_1 * g_2,\; h_1 \,\dagger\, h_2).
+  \]
+  \begin{enumerate}
+    \item Prove that \(\bigl(G\times H,\cdot\bigr)\) is a group.
+    \item Prove that each of the maps
+      \[
+        i_1\colon G\to G\times H,\quad i_1(g)=(g,e_H),
+      \]
+      \[
+        i_2\colon H\to G\times H,\quad i_2(h)=(e_G,h),
+      \]
+      \[
+        p_1\colon G\times H\to G,\quad p_1(g,h)=g,
+      \]
+      \[
+        p_2\colon G\times H\to H,\quad p_2(g,h)=h
+      \]
+      is a group homomorphism.
+    \item Prove that the groups \(G\times H\) and \(H\times G\) are isomorphic.
+  \end{enumerate}
+  \begin{proof*}[Solution to Problem 3]
+    \textbf{(a)} Closure and associativity hold componentwise since \(G\) and \(H\) are groups.  The identity element is \((e_G,e_H)\), and the inverse of \((g,h)\) is \((g^{-1},h^{-1})\).  Thus all group axioms are satisfied.\\
+    \textbf{(b)} For example,
+    \[
+      i_1(g_1 * g_2)
+      = (g_1 * g_2,e_H)
+      = (g_1,e_H)\cdot(g_2,e_H)
+      = i_1(g_1)\cdot i_1(g_2).
+    \]
+    Similarly, the other maps preserve the group operation.\\
+    \textbf{(c)} Define the swap map
+    \(\varphi\colon G\times H \to H\times G\) by \(\varphi(g,h)=(h,g)\).  It is its own inverse, and
+    \[
+      \varphi\bigl((g_1,h_1)\cdot(g_2,h_2)\bigr)
+      = (h_1 \dagger h_2,\, g_1 * g_2)
+      = \varphi(g_1,h_1)\cdot \varphi(g_2,h_2),
+    \]
+    so it is an isomorphism.
+  \end{proof*}
+
+\end{enumerate}
+% --- End of additional content -------------------------------------------------------------------------------------
+
+\section{What is a subgroup?}
+
+\textbf{Definition.}  
+A subgroup of a group $(G,*)$ is a subset of $G$ which is also a group with respect to (the restriction of) the same binary operation $*$ as in $G$.
+
+\textbf{Remark.}  
+In particular, if $H$ is a subgroup of $(G,*)$, then the restriction of $*$ is a binary operation on $H$, in other words $H$ is closed \emph{with respect to} $*$.
+
+\begin{theorem}[The Subgroup Test]
+Let $(G,*)$ be a group and $H\subset G$. Then $H$ is a subgroup of $G$ if and only if the following criteria are satisfied:
+\begin{enumerate}[label=(\roman*)]
+  \item $H$ is closed \emph{with respect to} $*$, that is $(\forall x,y\in H)\;x*y\in H$;
+  \item the identity element $e_G$ of $G$ is contained in $H$;
+  \item for each $x\in H$, the inverse $\bar x$ of $x$ in $G$ is contained in $H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof*}
+Suppose first that the criteria (i), (ii) and (iii) are satisfied. Then by (i) the binary operation $*$ on $G$ restricts to a binary operation on $H$.  This restriction is associative, because $*$ is associative.  Since $e_G\in H$, $e_G$ acts as an identity for $(H,*)$.  Finally, for each $x\in H$, since $\bar x\in H$, $\bar x$ acts as an inverse for $x$ in $(H,*)$.
+
+Thus $(H,*)$ satisfies the axioms for a group.  So $(H,*)$ is a group, in other words $H$ is a subgroup of $(G,*)$.
+
+Conversely, suppose that $H$ is a subgroup of $(G,*)$.  Then, as remarked above, $*$ must restrict to a binary operation on $H$, so $H$ must be closed with respect to $*$.  Thus criterion (i) holds.
+
+For criterion (ii), suppose that $e_H$ is the identity element of $(H,*)$.  Then in $(G,*)$ we have
+\[
+  e_H * e_H = e_H = e_H * e_G.
+\]
+Cancelling $e_H$ from the equation $e_H * e_H = e_H * e_G$ gives $e_H = e_G$.  In particular, $e_G\in H$, so (ii) is satisfied.
+
+Finally, suppose that $x\in H$ and let $x'$ denote the inverse of $x$ in $(H,*)$.  Then in $G$ we have
+\[
+  x * x' = e_H = e_G = x * \bar x.
+\]
+Cancelling $x$ from the equation $x * x' = x * \bar x$ gives $x' = \bar x$.  In particular, $\bar x\in H$, so (iii) is satisfied.  
+\end{proof*}
+
+\medskip
+\noindent\textbf{Examples.}
+\begin{enumerate}
+  \item $\mathbb{Z},\mathbb{Q},\mathbb{R}$ are subgroups of $(\mathbb{C},+)$.
+  \item If $n$ is a positive integer, then the set 
+    \[
+      n\mathbb{Z}:=\{nk\mid k\in\mathbb{Z}\}
+    \]
+    of all multiples of $n$ is a subgroup of $(\mathbb{Z},+)$.
+  \item The special linear group $\mathrm{SL}_n(\mathbb{R})$ of $n\times n$ matrices with real entries and determinant $1$ is a subgroup of the general linear group $\mathrm{GL}_n(\mathbb{R})$ of all invertible $n\times n$ matrices with real entries.
+  \item We can regard the group $S_n$ of permutations of the set $\{1,2,\dots,n\}$ as a subgroup of the set $S_{n+1}$ of permutations of $\{1,2,\dots,n,n+1\}$, namely those permutations $\sigma\in S_{n+1}$ for which $\sigma(n+1)=n+1$.
+\end{enumerate}
+
+\bigskip
+There is a simple way of determining when a given subset of a group is in fact a subgroup.
+
+\begin{proof*}
+\begin{enumerate}[label=\arabic*.]
+\leavevmode\\  % ← ここでヘッダーと本文を改行
+  \item \(\Z,\,\Q,\) and \(\R\) are subgroups of \((\C,+)\).
+    \begin{itemize}[label=•]
+      \item By Theorem 1 (i), if \(a,b\in\Z\) (resp.\ \(\Q,\R\)), then \(a+b\in\Z\) (resp.\ \(\Q,\R\)), since each is closed under addition in \(\C\).
+      \item By Theorem 1 (ii), the identity \(0\in\Z,\Q,\R\).
+      \item By Theorem 1 (iii), if \(a\in\Z\) (resp.\ \(\Q,\R\)) then its inverse \(-a\in\Z\) (resp.\ \(\Q,\R\)), since they are closed under additive inverses.
+    \end{itemize}
+    Hence by Theorem 1, each of \(\Z,\Q,\R\) is a subgroup of \((\C,+)\).
+  \item For any positive integer \(n\), the set 
+    \[
+      n\Z = \{\,n k \mid k\in\Z\}
+    \]
+    is a subgroup of \((\Z,+)\).
+    \begin{itemize}[label=•]
+      \item By Theorem 1 (i), if \(x=n k\) and \(y=n\ell\) lie in \(n\Z\), then
+      \[
+        x+y \;=\; n(k+\ell)\;\in\;n\Z.
+      \]
+      \item By Theorem 1 (ii), the identity \(0=n\cdot0\in n\Z\).
+      \item By Theorem 1 (iii), if \(x=n k\in n\Z\) then \(-x=n(-k)\in n\Z\).
+    \end{itemize}
+    Hence by Theorem 1, \(n\Z\) is a subgroup of \((\Z,+)\).
+  \item \(\mathrm{SL}_n(\R)=\{\,A\in\mathrm{GL}_n(\R)\mid\det A=1\}\) is a subgroup of \(\mathrm{GL}_n(\R)\).
+    \begin{itemize}[label=•]
+      \item By Theorem 1 (i), if \(A,B\in\mathrm{SL}_n(\R)\) then
+      \[
+        \det(AB)=\det A\cdot\det B=1\cdot1=1,
+      \]
+      so \(AB\in\mathrm{SL}_n(\R)\).
+      \item By Theorem 1 (ii), the identity matrix \(I\) satisfies \(\det I=1\), so \(I\in\mathrm{SL}_n(\R)\).
+      \item By Theorem 1 (iii), if \(A\in\mathrm{SL}_n(\R)\) then
+      \[
+        \det(A^{-1})=(\det A)^{-1}=1,
+      \]
+      so \(A^{-1}\in\mathrm{SL}_n(\R)\).
+    \end{itemize}
+    Hence by Theorem 1, \(\mathrm{SL}_n(\R)\) is a subgroup of \(\mathrm{GL}_n(\R)\).
+  \item The group \(S_n\) of permutations of \(\{1,2,\dots,n\}\) is a subgroup of \(S_{n+1}\), namely those \(\sigma\in S_{n+1}\) with \(\sigma(n+1)=n+1\).
+    \begin{itemize}[label=•]
+      \item By Theorem 1 (i), if \(\sigma,\tau\) both fix \(n+1\), then
+      \[
+        (\sigma\circ\tau)(n+1)
+        = \sigma\bigl(\tau(n+1)\bigr)
+        = \sigma(n+1)
+        = n+1,
+      \]
+      so \(\sigma\circ\tau\) fixes \(n+1\).
+      \item By Theorem 1 (ii), the identity permutation fixes \(n+1\).
+      \item By Theorem 1 (iii), if \(\sigma(n+1)=n+1\) then also
+      \(\sigma^{-1}(n+1)=n+1\).
+    \end{itemize}
+    Hence by Theorem 1, this subset is a subgroup of \(S_{n+1}\).
+\end{enumerate}
+\end{proof*}
+
+\medskip
+\noindent\textbf{Examples.}
+\begin{enumerate}
+  \item If $(G,*)$ is a group with identity element $e_G$, then $G$ and $\{e_G\}$ are subgroups of $(G,*)$.  The criteria of the subgroup test are easily checked.
+  \item Let us check the criteria of the subgroup test in the case of the subgroup $n\mathbb{Z}$ of $(\mathbb{Z},+)$.  Firstly, $n\mathbb{Z}$ is closed with respect to addition, since 
+    \[
+      nk + n\ell = n(k+\ell)\in n\mathbb{Z}.
+    \]
+    Secondly, the identity element, 
+    \[
+      0 = n\cdot 0,
+    \]
+    belongs to $n\mathbb{Z}$.  Finally, the inverse of $nk$ in $(\mathbb{Z},+)$ is 
+    \[
+      -nk = n(-k)\in n\mathbb{Z}.
+    \]
+  \item Consider the cyclic group $(\mathbb{Z}_3,+)$.  We already know that there are at least two subgroups of this group, namely $\mathbb{Z}_3$ itself and $\{0\}$.  If $H\neq\{0\}$ is a subgroup, then $0\in H$, so $H$ must also contain an element other than $0$, i.e.\ $1$ or $2$.  But if $1\in H$ then $2=1+1\in H$ since $H$ is closed.  Similarly if $2\in H$ then $1=2+2\in H$.  Thus $H=\mathbb{Z}_3$.  Thus $\mathbb{Z}_3$ has precisely two subgroups, namely $\mathbb{Z}_3$ itself and the trivial subgroup $\{0\}$.
+  \item Now consider the cyclic group $(\mathbb{Z}_4,+)$.  As in the previous example, if $H$ is a subgroup and $1\in H$, then 
+    \[
+      2=1+1\in H,\quad 3=2+1\in H,
+    \]
+    so $H=\mathbb{Z}_4$.  Similarly, if $3\in H$ then $H=\mathbb{Z}_4$ since 
+    \[
+      2=3+3,\quad 1=2+3.
+    \]
+    Thus, if $H\neq\mathbb{Z}_4$ is a subgroup of $(\mathbb{Z}_4,+)$, then 
+    \[
+      \{0\}\subset H\subset\{0,2\},
+    \]
+    so $H$ is either equal to the trivial subgroup $\{0\}$ or to $\{0,2\}$.  It is easy to check that $\{0,2\}$ satisfies the criteria of the subgroup test, so it is also a subgroup of $(\mathbb{Z}_4,+)$.  Thus $(\mathbb{Z}_4,+)$ has precisely three subgroups: $\{0\}$, $\{0,2\}$, and $\mathbb{Z}_4$.
+  \item Let $i\in\{1,2,\dots,n\}$, and define 
+    \[
+      H_i=\{\sigma\in S_n\mid\sigma(i)=i\}
+    \]
+    as a subset of $S_n$.  Then $H_i$ is a subgroup.  To see this, let us check the criteria from the subgroup test:
+    \begin{itemize}
+      \item $H_i$ is closed: if $\sigma,\tau\in H_i$ then 
+        \[
+          (\sigma\circ\tau)(i)=\sigma(\tau(i))=\sigma(i)=i,
+        \]
+        so $\sigma\circ\tau\in H_i$.
+      \item The identity element $\mathrm{id}$ belongs to $H_i$: 
+        \[
+          \mathrm{id}(i)=i.
+        \]
+      \item If $\sigma\in H_i$, then $\sigma^{-1}\in H_i$.  Suppose that 
+        \(\sigma^{-1}(i)=j\).  Then 
+        \(\sigma(j)=i=\sigma(i)\).  Since $\sigma$ is injective, $j=i$.  
+        Hence $\sigma^{-1}(i)=i$, in other words $\sigma^{-1}\in H_i$.
+    \end{itemize}
+\end{enumerate}
+
+\begin{proof*}
+\begin{enumerate}[label=\arabic*.]
+  \item \(G\) and \(\{e_G\}\) are subgroups of \((G,*)\).
+    \begin{itemize}[label=•]
+      \item Identity: \(e_G\in G\) and \(e_G\in\{e_G\}\).
+      \item Closure: For all \(x,y\in G\), \(xy\in G\).  For the singleton, \(e_Ge_G=e_G\).
+      \item Inverses: For all \(x\in G\), \(x^{-1}\in G\).  In \(\{e_G\}\), \((e_G)^{-1}=e_G\).
+    \end{itemize}
+  \item For \(n>0\), the set 
+    \[
+      n\Z = \{\,n k \mid k\in\Z\}
+    \]
+    is a subgroup of \((\Z,+)\).
+    \begin{itemize}[label=•]
+      \item Identity: \(0=n\cdot0\in n\Z\).
+      \item Closure: If \(x=nk\) and \(y=n\ell\) then
+      \[
+        x+y = n(k+\ell)\in n\Z.
+      \]
+      \item Inverses: \(-x = n(-k)\in n\Z\).
+    \end{itemize}
+  \item The only subgroups of \((\Z_3,+)\) are \(\{0\}\) and \(\Z_3\) itself.
+    \begin{itemize}[label=•]
+      \item Any subgroup \(H\) must contain \(0\).
+      \item If \(H\neq\{0\}\), pick \(a\in H\setminus\{0\}\), so \(a=1\) or \(2\).
+      \item If \(a=1\), then \(2=1+1\in H\); if \(a=2\), then \(1=2+2\in H\).
+      \item Closure and inverses then force \(H=\Z_3\).
+    \end{itemize}
+  \item The subgroups of \((\Z_4,+)\) are precisely \(\{0\}\), \(\{0,2\}\), and \(\Z_4\).
+    \begin{itemize}[label=•]
+      \item If \(1\in H\) then \(2=1+1\in H\) and \(3=2+1\in H\), so \(H=\Z_4\).  Likewise if \(3\in H\).
+      \item Hence any proper nontrivial \(H\) lies in \(\{0,2\}\), so \(H=\{0\}\) or \(\{0,2\}\).
+      \item Verify \(\{0,2\}\) is closed (\(2+2\equiv0\)), contains \(0\), and inverses (\(-2\equiv2\)).
+    \end{itemize}
+  \item For a fixed \(i\in\{1,\dots,n\}\), the set 
+    \[
+      H_i = \{\sigma\in S_n \mid \sigma(i)=i\}
+    \]
+    is a subgroup of \(S_n\).
+    \begin{itemize}[label=•]
+      \item Closure: If \(\sigma,\tau\in H_i\), then
+      \[
+        (\sigma\circ\tau)(i)=\sigma(\tau(i))=\sigma(i)=i.
+      \]
+      \item Identity: \(\mathrm{id}(i)=i\).
+      \item Inverses: If \(\sigma(i)=i\), then bijectivity of \(\sigma\) gives \(\sigma^{-1}(i)=i\).
+    \end{itemize}
+\end{enumerate}
+\end{proof*}
+
+\section{Cyclic subgroups}
+
+\begin{definition}
+Let $(G, \ast)$ be a group and $a \in G$.
+The \emph{cyclic subgroup} of $(G,\ast)$ generated by $a$ is the subset
+\[
+\langle a\rangle := \{a^n : n\in\Z\}
+\]
+of $G$.
+\end{definition}
+
+\begin{lemma}\label{lem:cyclic-minimal}
+$\langle a\rangle$ is a subgroup of $(G,\ast)$ that contains $a$.  If $H$ is another subgroup of $(G,\ast)$ that contains $a$, then $\langle a\rangle\subset H$.
+\end{lemma}
+
+\begin{proof*}
+To show that $\langle a\rangle$ is a subgroup of $(G,\ast)$, we apply the subgroup test.
+\begin{itemize}
+  \item \textbf{Closure.}
+    We prove by induction on $|n|$ that for all $m,n\in\Z$,
+    \[
+      a^m\ast a^n \;=\; a^{m+n}\;\in\;\langle a\rangle.
+    \]
+    For $n=0$ this is trivial since $a^0$ is the identity $e_G$.  
+    If $n>0$ and $a^m\ast a^n=a^{m+n}$ then
+    \[
+      a^m\ast a^{n+1}
+      = a^m\ast (a^n\ast a)
+      = (a^m\ast a^n)\ast a
+      = a^{m+n}\ast a
+      = a^{m+n+1}.
+    \]
+    Similarly, if $n<0$ and $a^m\ast a^n=a^{m+n}$ then
+    \[
+      a^m\ast a^{n-1}
+      = a^m\ast (a^n\ast a^{-1})
+      = (a^m\ast a^n)\ast a^{-1}
+      = a^{m+n}\ast a^{-1}
+      = a^{m+n-1}.
+    \]
+  \item \textbf{Identity.} By definition $e_G=a^0\in\langle a\rangle$.
+  \item \textbf{Inverses.} If $x=a^n\in\langle a\rangle$, then its inverse is 
+    \[
+      x^{-1}=(a^n)^{-1}=a^{-n}\in\langle a\rangle.
+    \]
+\end{itemize}
+Clearly $a=a^1\in\langle a\rangle$.  
+
+Next, let $H\leq G$ be any subgroup with $a\in H$.  We show inductively that $a^n\in H$ for all $n\in\Z$.  For $n=0$, $a^0=e_G\in H$.  If $a^n\in H$ then $a^{n+1}=a^n\ast a\in H$.  Finally, if $a^n\in H$ then $(a^n)^{-1}=a^{-n}\in H$.  Hence $\langle a\rangle\subset H$.
+\end{proof*}
+
+\begin{remark}
+It follows from the above proof that the map
+\[
+  \Z\;\longrightarrow\;\langle a\rangle,\qquad n\;\mapsto\;a^n
+\]
+is a surjective homomorphism.  If the powers $a^n$ are pairwise distinct then it is also injective, hence an isomorphism $\langle a\rangle\cong(\Z,+)$.  Otherwise one shows exactly as above that there is a least positive integer $n$ with $a^n=e_G$, and then $\langle a\rangle\cong(\Z_n,+)$.
+\end{remark}
+
+\begin{lemma}\label{lem:cyclic-classify}
+Let $(G,\ast)$ be a group and $a\in G$.  Then precisely one of the following holds:
+\begin{enumerate}
+  \item $\langle a\rangle\cong(\Z,+)$;
+  \item $\langle a\rangle\cong(\Z_n,+)$ for some integer $n>0$.
+\end{enumerate}
+In the second case, $n$ is the least positive integer such that $a^n=e_G$.
+\end{lemma}
+
+\begin{proof*}
+If all \(a^n\) are distinct then the homomorphism
+\[
+   \mathbb{Z}\;\longrightarrow\;\langle a\rangle
+\]
+is bijective, giving (1).  Otherwise there exist \(p>q\) with \(a^p=a^q\), so \(a^{p-q}=e_G\).  Let \(n>0\) be the minimal such exponent; then
+\[
+  \varphi:\mathbb{Z}_n\;\longrightarrow\;\langle a\rangle,\qquad
+  [t]\mapsto a^t
+\]
+is a well-defined bijective homomorphism, yielding (2).
+\end{proof*}
+
+\section{Orders of groups and elements}
+
+\begin{definition}
+The \emph{order} of a group $(G,\ast)$ is the number of elements in $G$, denoted $|G|$ (which may be infinite).  Note that $|G|\ge1$ since every group has an identity.
+\end{definition}
+
+\begin{remark}
+If $G\cong H$ then $|G|=|H|$, since isomorphisms are bijections.
+\end{remark}
+
+\begin{definition}
+The \emph{order} of an element $a\in G$ is the order of the cyclic subgroup $\langle a\rangle\le G$.  We write
+\[
+  |a|\;:=\;|\langle a\rangle|.
+\]
+\end{definition}
+
+\begin{remark}
+Since $\langle a\rangle\cong(\Z,+)$ or $\cong(\Z_m,+)$ for some $m$, one obtains the equivalent description
+\[
+  |a| =
+  \begin{cases}
+    \text{the least positive integer }m\text{ such that }a^m=e_G,\\
+    \infty,\quad\text{if no such positive integer exists.}
+  \end{cases}
+\]
+\end{remark}
+
+
+\noindent\textbf{Examples.}
+
+\begin{enumerate}
+  \item
+In the additive group $(\Z_6,+)$ the orders of the elements are
+\[
+  |0|=1,\quad |1|=6,\quad |2|=3,\quad |3|=2,\quad |4|=3,\quad |5|=6.
+\]
+  \item
+  Let
+\[
+  A \;=\;\begin{pmatrix}0 & -1\\1 & 1\end{pmatrix}\;\in\;\mathrm{GL}_2(\R).
+\]
+Then 
+\[
+  \bigl|\mathrm{GL}_2(\R)\bigr|=\infty
+  \quad\text{and}\quad
+  |A|=6.
+\]
+  \item
+  For any positive integer $m$, one has
+\[
+  \lvert\Z_m\rvert = m.
+\]
+\end{enumerate}
+
+\begin{proof*}
+\begin{enumerate}[label=\arabic*.]
+\item By definition,
+\[
+  \Z_m = \{0,1,2,\dots,m-1\},
+\]
+so there are exactly $m$ distinct elements.  Hence $\lvert\Z_m\rvert = m$.
+\item 
+\begin{itemize}
+  \item \textbf{Element 0.}
+    The element $0$ is the identity, so $0+0=0$.  Hence the least positive integer $n$ with $n\cdot0\equiv0\pmod6$ is $n=1$, and therefore $|0|=1$.
+  \item \textbf{Element 1.}
+    Since $\gcd(1,6)=1$, the sequence 
+    $1,2,3,4,5,6\equiv0\pmod6$
+    first returns to $0$ after $6$ additions, so $|1|=6$.
+  \item \textbf{Element 2.}
+    One has $2+2+2=6\equiv0\pmod6$, while neither $2$ nor $2+2$ is $0$.  Thus $|2|=3$.
+  \item \textbf{Element 3.}
+    Since $3+3=6\equiv0\pmod6$ and $3\neq0$, the order is $|3|=2$.
+  \item \textbf{Element 4.}
+    Noting $4\equiv-2\pmod6$, the order of $4$ equals that of $2$, namely $|4|=3$.
+  \item \textbf{Element 5.}
+    As $5\equiv-1\pmod6$, its order equals that of $1$, hence $|5|=6$.
+\end{itemize}
+  \item(1) Since there are infinitely many ways to choose four real entries with nonzero determinant, $\mathrm{GL}_2(\R)$ is infinite; hence $\bigl|\mathrm{GL}_2(\R)\bigr|=\infty$.
+
+\smallskip
+
+(2) A direct computation shows
+\[
+  A^2,A^3,A^4,A^5\neq I_2,
+  \quad\text{while}\quad
+  A^6=I_2.
+\]
+Thus the smallest positive exponent sending $A$ to the identity is $6$, so $|A|=6$.
+\end{enumerate}
+\end{proof*}
+
+\section{Orders of subgroups}
+
+Consider the group $(\Z_{4},+)$.  This group has precisely three subgroups: the trivial subgroup $\{0\}$ of order 1; the cyclic subgroup $\langle2\rangle=\{0,2\}$ of order 2; and the whole group $\Z_{4}$ of order 4.
+
+The group $S_{3}$ has one element (the identity) of order 1, three elements of order 2, and two elements of order 3 (each the inverse of the other).  It therefore has cyclic subgroups of orders 1, 2 and 3.  It is not difficult to convince oneself that the only non‐cyclic subgroup is the whole group $S_{3}$, which has order 6.
+
+In both these examples, the order of any subgroup divides the order of the whole group.  This is no accident, for the following reason.
+
+\begin{theorem}\emph{(Lagrange's Theorem)}\label{thm:Lagrange}
+Let $(G,\ast)$ be a finite group, and let $H$ be a subgroup.  Then $|G|$ is a multiple of $|H|$.
+\end{theorem}
+
+By considering cyclic subgroups, we obtain the following consequence.
+
+\begin{corollary}\label{cor:order-cyclic}
+Let $(G,\ast)$ be a finite group, and let $a\in G$.  Then $|G|$ is a multiple of $|a|$.
+\end{corollary}
+
+In order to prove Theorem \ref{thm:Lagrange}, we introduce the idea of a \emph{coset} of a subgroup.
+
+\begin{definition}
+Let $(G,\ast)$ be a group, let $H$ be a subgroup of $(G,\ast)$, and let $x\in G$.  Then the \emph{right coset} of $H$ in $G$ represented by $x$ is the set
+\[
+H \ast x \;:=\;\{\,h \ast x \mid h \in H\,\}\;\subseteq G.
+\]
+Similarly, the \emph{left coset} of $H$ in $G$ represented by $x$ is the set
+\[
+x \ast H \;:=\;\{\,x \ast h \mid h \in H\,\}\;\subseteq G.
+\]
+\end{definition}
+
+\begin{remark}
+The element $x$ representing the coset $H \ast x$ (resp.\ $x \ast H$) is by no means unique.  For example, whenever $x\in H$, then the left and right cosets represented by $x$ are equal to the subgroup $H$ itself:
+\[
+x \ast H \;=\; H \;=\; H \ast x.
+\]
+Indeed, if $h\in H$, then $h \ast x \in H$, so $H \ast x \subseteq H$; moreover $h \ast x^{-1}\in H$, so $h = (h \ast x^{-1}) \ast x \in H \ast x$, and hence $H \subseteq H \ast x$.
+\end{remark}
+
+\begin{example}
+In $(\Z,+)$ the subgroup $2\Z$ has precisely two (right) cosets: the set
+\[
+2\Z \;=\; 2\Z + 0
+\]
+of even numbers, and the set
+\[
+2\Z + 1 \;=\; \Z \setminus 2\Z
+\]
+of odd numbers.
+\end{example}
+
+We next note some elementary properties of cosets, from which we will deduce Lagrange's Theorem, Theorem \ref{thm:Lagrange}.
+
+\begin{lemma}\label{lem:cosets}
+Let $(G,\ast)$ be a group, and let $H$ be a subgroup of $(G,\ast)$.  Then
+\begin{enumerate}
+  \item For any $x,y\in G$, either $H \ast x = H \ast y$ or $(H \ast x)\,\cap\,(H \ast y)=\varnothing$.
+  \item For any $x\in G$, the map $r_{x}:H \to H\ast x$ defined by $r_{x}(h)=h\ast x$ is a bijection.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof*}
+\begin{enumerate}
+\item Suppose that $H\ast x \,\cap\, H\ast y \neq \varnothing$, and let 
+\[
+z \;\in\; H\ast x \,\cap\, H\ast y.
+\]
+Then there are elements $h_{1},h_{2}\in H$ such that 
+\[
+z \;=\; h_{1}\ast x \;=\; h_{2}\ast y.
+\]
+An arbitrary element of $H\ast x$ has the form $h\ast x$ for some $h\in H$.  If $h_{1}^{-1}$ is the inverse of $h_{1}$ in $(G,\ast)$, then
+\[
+h\ast x 
+\;=\; h \ast \bigl(h_{1}^{-1}\bigr)\ast z
+\;=\; \bigl(h\ast (h_{1}^{-1}\ast h_{2})\bigr)\ast y 
+\;\in\; H\ast y,
+\]
+so $H\ast x \subseteq H\ast y$.  By a similar argument, $H\ast y \subseteq H\ast x$.  Hence $H\ast x = H\ast y$ as claimed.
+
+\item By definition, any element of $H\ast x$ has the form $h\ast x = r_{x}(h)$ for some $h\in H$, so $r_{x}$ is surjective.  Suppose that $h_{1},h_{2}\in H$ with $r_{x}(h_{1}) = r_{x}(h_{2})$.  In other words,
+\[
+h_{1}\ast x \;=\; h_{2}\ast x.
+\]
+Cancelling $x$ from this equation gives $h_{1}=h_{2}$, so $r_{x}$ is also injective.  Therefore $r_{x}$ is a bijection.
+\end{enumerate}
+\end{proof*}
+
+\begin{proof*}[Proof of Theorem \ref{thm:Lagrange}]
+Suppose that $(G,\ast)$ is a finite group, and $H$ is a subgroup of $(G,\ast)$.  Then there are only finitely many right cosets of $H$ in $G$: say 
+\[
+H\ast x_{1},\,H\ast x_{2},\,\dots,\,H\ast x_{k}.
+\]
+Suppose $|H| = m$.  Then by Lemma \ref{lem:cosets}, each right coset $H \ast x_{i}$ is in one‐to‐one correspondence with $H$, so contains exactly $m$ elements.  Moreover, the right cosets $H \ast x_{i}$ are pairwise disjoint (by Lemma \ref{lem:cosets}), and their union is the whole of $G$, so
+\[
+|G| \;=\; k\,m  \;=\; k\,|H|,
+\]
+as claimed.
+\end{proof*}
+
+\section{Exercises on Isomorphism}
+
+\begin{enumerate}
+  \item Explain why each of the following subsets of $\Z$ is not a subgroup of $(\Z,+)$:
+    \begin{enumerate}
+      \item The set $\{\,2n+1 : n\in\Z\,\}$ of all odd integers;
+      \item The set $\{\,n\in\Z : n \ge 0\,\}$ of all non‐negative integers;
+      \item The set $\{-2,\,-1,\,0,\,1,\,2\}$;
+      \item The empty set.
+    \end{enumerate}
+
+  \item Let $S,\,T$ be subgroups of a group $G$.  Show that $S \cap T$ is a subgroup of $G$.  
+    Is it also true that $S \cup T$ is always a subgroup of $G$?  
+    (Give a proof, if true, or a counterexample, if false.)
+
+  \item Let $G,\,H$ be groups, $G_{0}$ a subgroup of $G$, $H_{0}$ a subgroup of $H$, and 
+    $\phi: G \to H$ a homomorphism.  Show that
+    \begin{enumerate}
+      \item $\phi(G_{0}) = \{\phi(x) : x\in G_{0}\}$ is a subgroup of $H$;
+      \item $\phi^{-1}(H_{0}) = \{\,x\in G : \phi(x)\in H_{0}\,\}$ is a subgroup of $G$.
+    \end{enumerate}
+
+  \item Determine the orders of the following groups:
+    \begin{enumerate}
+      \item $(\Z_{5},+)$;
+      \item $(\Z,+)$;
+      \item $S_{6}$;
+      \item $\mathrm{GL}(3,\R)$.
+    \end{enumerate}
+
+  \item Determine the orders of the following group elements:
+    \begin{enumerate}
+      \item $2$ in $(\Z_{10},+)$;
+      \item $\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$ in $\mathrm{GL}(2,\R)$;
+      \item the identity element $e_{G}$ in an arbitrary group $G$;
+      \item $\pi$ in $(\R,+)$.
+    \end{enumerate}
+\end{enumerate}
+
+\begin{proof*}
+\noindent\textbf{1.}\textit{Explain why each of the following subsets of $\Z$ is not a subgroup of $(\Z,+)$.}
+
+Recall that for a nonempty subset $H\subseteq \Z$ to be a subgroup of $(\Z,+)$, it must satisfy:
+\begin{enumerate}[label=(\arabic*)]
+  \item $0\in H$ (existence of the identity),
+  \item if $a,b\in H$, then $a+(-b)\in H$ (closed under “subtraction,” equivalently closed under addition and inverses).
+\end{enumerate}
+
+We check each part in turn.
+\begin{enumerate}[label=(\alph*)]
+  \item The set of all odd integers:
+    \[
+      \{\,2n + 1 : n\in \Z\,\}.
+    \]
+    \begin{itemize}
+      \item \textbf{Missing the identity:} The additive identity in $\Z$ is $0$. But $0$ is not of the form $2n + 1$; in fact $0 = 2\cdot0 + 0$ is even. Hence $0\notin \{\,2n+1:n\in\Z\}$.
+      \item \textbf{Failure of closure under inverses:} Even if one tried to salvage by noting inverses, observe for example that $1$ is odd, but its inverse $-1$ is also odd—but the real obstruction is that $0\notin H$.
+    \end{itemize}
+    Therefore the set of odd integers is not a subgroup because it does not contain $0$.
+
+  \item The set of all non-negative integers:
+    \[
+      \{\,n\in\Z : n \ge 0\,\}.
+    \]
+    \begin{itemize}
+      \item \textbf{Contains $0$, but fails inverses:} Although $0\in H$, if $n>0$ then $n\in H$ but its inverse $-n$ is strictly negative, so $-n\notin H$. For instance, $1\in H$ but $-1\notin H$.
+    \end{itemize}
+    Consequently, $H$ is not closed under taking inverses (or under subtraction), so it cannot be a subgroup.
+
+  \item The finite set
+    \[
+      \{-2,\,-1,\,0,\,1,\,2\}.
+    \]
+    \begin{itemize}
+      \item \textbf{Fails closure under addition:} For instance, $1$ and $2$ are both in the set, but
+      \[
+        1 + 2 = 3 \notin \{-2,-1,0,1,2\}.
+      \]
+      Because $3$ is not in the set, it is not closed under the group operation.
+    \end{itemize}
+    Hence this five-element subset cannot be a subgroup.
+
+  \item The empty set $\varnothing$.
+    \begin{itemize}
+      \item A subgroup must always contain the identity element $0$. But $\varnothing$ contains no elements at all, so in particular it does not contain $0$.
+    \end{itemize}
+    Therefore $\varnothing$ cannot be a subgroup of $(\Z,+)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{2.} \textit{Let $S,\,T$ be subgroups of a group $G$.}
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $S\cap T$ is a subgroup of $G$.
+  \item Is $S\cup T$ always a subgroup of $G$? If true, give a proof; if false, give a counterexample.
+\end{enumerate}
+
+\noindent\textbf{(2a)} Since $S$ and $T$ are subgroups, each contains the identity $e\in G$. Hence $e\in S\cap T$, so $S\cap T\neq\varnothing$. We check closure under inverses and products:
+\begin{itemize}
+  \item \textbf{Closure under inverses:} If $x\in S\cap T$, then $x\in S$ and $x\in T$. Since $S$ and $T$ are subgroups, $x^{-1}\in S$ and $x^{-1}\in T$. Therefore $x^{-1} \in S\cap T$.
+  \item \textbf{Closure under products:} If $x,y\in S\cap T$, then $x,y\in S$ and $x,y\in T$. Because $S$ and $T$ are subgroups, $xy\in S$ and $xy\in T$. Hence $xy\in S\cap T$.
+\end{itemize}
+Thus $S\cap T$ satisfies the subgroup criterion and is a subgroup of $G$.
+
+\medskip
+\noindent\textbf{(2b)} In general, $S\cup T$ need \emph{not} be a subgroup. We give a counterexample in the group $(\Z,+)$:
+\begin{itemize}
+  \item Let $S = 2\Z = \{\dots,-4,-2,0,2,4,\dots\}$.
+  \item Let $T = 3\Z = \{\dots,-6,-3,0,3,6,\dots\}$.
+\end{itemize}
+Both $S$ and $T$ are subgroups of $\Z$. Their union is
+\[
+  S \cup T \;=\; \{\,2k : k\in\Z\,\} \;\cup\;\{\,3\ell : \ell\in\Z\,\}.
+\]
+However,
+\[
+  2 \in S,\quad 3\in T,\quad
+  \text{but}\quad 2 + 3 = 5 \notin (2\Z \cup 3\Z),
+\]
+since $5$ is neither a multiple of $2$ nor a multiple of $3$. Hence $S\cup T$ is not closed under addition, so it fails to be a subgroup.
+
+\medskip
+\noindent\textbf{3.} \textit{Let $G,H$ be groups, $G_{0}\le G$ a subgroup of $G$, $H_{0}\le H$ a subgroup of $H$, and $\varphi: G \to H$ a group homomorphism.}
+\begin{enumerate}[label=(\alph*)]
+  \item Show that
+    \[
+      \varphi(G_{0}) \;=\;\{\varphi(x)\;:\;x\in G_{0}\}
+    \]
+    is a subgroup of $H$.
+  \item Show that
+    \[
+      \varphi^{-1}(H_{0}) \;=\;\bigl\{\,x\in G : \varphi(x)\in H_{0}\bigr\}
+    \]
+    is a subgroup of $G$.
+\end{enumerate}
+
+\noindent\textbf{(3a)} Define
+\[
+  \varphi(G_{0}) \;=\;\bigl\{\,\varphi(x):x\in G_{0}\bigr\} \;\subseteq H.
+\]
+We check the subgroup axioms in $H$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Nonemptiness (identity):} Since $G_{0}\le G$, the identity $e_{G}\in G_{0}$. Then $\varphi(e_{G}) = e_{H}$ (because $\varphi$ is a homomorphism). Hence $e_{H}\in\varphi(G_{0})$, so $\varphi(G_{0})\neq\varnothing$.
+  \item \textbf{Closure under products and inverses:} Take any $a,b \in \varphi(G_{0})$. Then $a = \varphi(x)$ and $b = \varphi(y)$ for some $x,y \in G_{0}$. Because $G_{0}$ is a subgroup, $xy^{-1}\in G_{0}$. Hence
+    \[
+      a\,b^{-1} 
+      \;=\;\varphi(x)\,\varphi(y)^{-1}
+      \;=\;\varphi(x)\,\varphi\bigl(y^{-1}\bigr)
+      \;=\;\varphi\bigl(x\,y^{-1}\bigr)
+      \;\in\;\varphi(G_{0}).
+    \]
+    Thus $\varphi(G_{0})$ is closed under taking products and inverses in $H$.
+\end{enumerate}
+It follows that $\varphi(G_{0})$ is indeed a subgroup of $H$.
+
+\medskip
+\noindent\textbf{(3b)} Define
+\[
+  \varphi^{-1}(H_{0}) 
+  \;=\;\{\,x\in G : \varphi(x)\in H_{0}\}\;\subseteq G.
+\]
+Again, we check the subgroup axioms in $G$:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Nonemptiness (identity):} Since $H_{0}\le H$, the identity $e_{H}\in H_{0}$. But $\varphi(e_{G}) = e_{H}$. Hence $e_{G}\in \varphi^{-1}(H_{0})$, so $\varphi^{-1}(H_{0})\neq\varnothing$.
+  \item \textbf{Closure under products and inverses:} Take any $x,y \in \varphi^{-1}(H_{0})$. By definition, $\varphi(x)\in H_{0}$ and $\varphi(y)\in H_{0}$. Since $H_{0}$ is a subgroup, $\varphi(x)\,\varphi(y)^{-1}\in H_{0}$. But
+    \[
+      \varphi(x\,y^{-1}) 
+      \;=\;\varphi(x)\,\varphi\bigl(y^{-1}\bigr)
+      \;=\;\varphi(x)\,\varphi(y)^{-1}
+      \;\in\; H_{0}.
+    \]
+    Therefore $x\,y^{-1}\in \varphi^{-1}(H_{0})$. This shows closure under products and inverses in $G$.
+\end{enumerate}
+Hence $\varphi^{-1}(H_{0})$ is a subgroup of $G$.
+
+\medskip
+\noindent\textbf{4.} \textit{Determine the orders of the following groups.}
+
+> Recall: “the order of a group” means the cardinality (number of elements) of that group.
+
+\begin{enumerate}[label=(\alph*)]
+  \item $\bigl(\Z_{5},+\bigr)$.
+
+    By definition $\Z_{5} = \{\,[0],[1],[2],[3],[4]\,\}$. There are exactly $5$ distinct residue classes modulo $5$.
+    
+    \noindent\textbf{Conclusion:} $\bigl|\Z_{5}\bigr| = 5$.
+
+  \item $\bigl(\Z,+\bigr)$.
+
+    $\Z$ is the set of all integers $\{\dots,-2,-1,0,1,2,\dots\}$, which is infinite (countably infinite).
+    
+    \noindent\textbf{Conclusion:} $\bigl|\Z\bigr|$ is infinite (in fact, countably infinite).
+
+  \item $S_{6}$, the symmetric group on $6$ symbols.
+
+    By a standard result, $\lvert S_{n}\rvert = n!$. Here $n=6$, so
+    \[
+      \lvert S_{6}\rvert = 6! = 720.
+    \]
+    
+    \noindent\textbf{Conclusion:} $\lvert S_{6}\rvert = 720$.
+
+  \item $\mathrm{GL}(3,\R)$, the group of all invertible $3\times 3$ real matrices.
+
+    Each invertible $3\times 3$ matrix is determined by its $9$ real entries, subject to the single condition that its determinant is nonzero. The set of all real $3\times3$ matrices $\mathrm{M}_{3}(\R)$ has cardinality $\lvert \R\rvert^{9}$, which is uncountable. Removing the non-invertible ones (those of determinant zero) still leaves an uncountable set.
+    
+    \noindent\textbf{Conclusion:} $\mathrm{GL}(3,\R)$ has infinite (in fact, uncountable) order.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{5.} \textit{Determine the orders of the following group elements.}
+
+> Recall: If $g$ is an element of a group $G$, its order is the smallest positive integer $n$ such that $g^{n} = e$, or “infinite” if no such positive $n$ exists.
+
+\begin{enumerate}[label=(\alph*)]
+  \item The element $2$ in the group $\bigl(\Z_{10},+\bigr)$.
+
+    In $(\Z_{10},+)$, the element “$2$” means the residue class $[2]\pmod{10}$. We look for the smallest $n>0$ so that
+    \[
+      n\cdot [2] \;=\; [\,2 + 2 + \cdots + 2\,] \;=\; [2n] \;=\; [0]\pmod{10}.
+    \]
+    We need $2n \equiv 0\pmod{10}$, i.e.\ $10\mid 2n$. The smallest positive $n$ with $2n$ divisible by $10$ is $n=5$. Indeed, $2\cdot5 = 10 \equiv 0$.
+    
+    \noindent\textbf{Conclusion:} The order of $[2]$ in $\Z_{10}$ is $5$.
+
+  \item The matrix
+    \[
+      A \;=\;\begin{pmatrix}0 & -1\\[6pt]1 & 0\end{pmatrix}
+      \quad\text{in}\;\mathrm{GL}(2,\R).
+    \]
+    Observe that $A$ represents a $90^\circ$ (counterclockwise) rotation of the plane. Concretely,
+    \[
+      A^2 \;=\; 
+      \begin{pmatrix}0 & -1\\1 & 0\end{pmatrix}
+      \begin{pmatrix}0 & -1\\1 & 0\end{pmatrix}
+      = \begin{pmatrix}-1 & 0\\[3pt]0 & -1\end{pmatrix}
+      = -I.
+    \]
+    Then
+    \[
+      A^{3} \;=\; A^{2}\,A = (-I)\,A = -A,
+      \quad
+      A^{4} = A^{2}\,A^{2} = (-I)\,(-I) = I.
+    \]
+    No smaller positive power of $A$ equals the identity $I$ except $A^{4}$.
+    
+    \noindent\textbf{Conclusion:} The order of $A$ in $\mathrm{GL}(2,\R)$ is $4$.
+
+  \item The identity element $e_{G}$ in an arbitrary group $G$.
+
+    By definition $e_{G}$ satisfies $e_{G}\cdot e_{G} = e_{G}$. Therefore already $e_{G}^{1} = e_{G}$. No positive integer less than $1$ makes sense, so the order of $e_{G}$ is $1$.
+    
+    \noindent\textbf{Conclusion:} $\mathrm{ord}(e_{G}) = 1$.
+
+  \item The real number $\pi$ regarded as an element of $(\R,+)$.
+
+    Here the group law is ordinary addition. The “power” $n\cdot \pi$ means
+    \[
+      \underbrace{\pi + \pi + \cdots + \pi}_{n\text{ times}}
+      = n\,\pi.
+    \]
+    We ask: is there any positive integer $n$ such that $n\,\pi = 0$? Because $\pi$ is irrational, $n\,\pi\neq 0$ for every nonzero integer $n$.
+    
+    \noindent\textbf{Conclusion:} The order of $\pi$ in $(\R,+)$ is infinite.
+\end{enumerate}
+
+\qedhere
+\end{proof*}
+
+
+\section{Permutation groups}
+
+\begin{definition}
+Let \(S\) be a set.  A \emph{permutation} of \(S\) is a bijection
+\[
+  f \colon S \longrightarrow S.
+\]
+\end{definition}
+
+\begin{lemma}
+Let \(S\) be a set.
+\begin{enumerate}
+  \item If \(f\) and \(g\) are permutations of \(S\), then the composition
+    \(g\circ f\) is a permutation of \(S\).
+  \item If \(f\) is a permutation of \(S\), then its inverse \(f^{-1}\) is
+    also a permutation of \(S\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+  \item Since \(f\) and \(g\) are bijections, they are both injective and
+    surjective.  The composition of two injections is injective, and the
+    composition of two surjections is surjective.  Hence \(g\circ f\) is
+    bijective, i.e.\ a permutation.
+  \item By definition of bijectivity, \(f\) admits a two‐sided inverse
+    \(f^{-1}\).  The inverse of an injection is automatically surjective,
+    and vice versa, so \(f^{-1}\) is bijective.
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}
+Let \(S\) be a set.  The set of all permutations of \(S\), endowed with
+composition, forms a group which we denote by \(\mathcal A(S)\).
+\end{lemma}
+\begin{proof}
+\begin{itemize}
+  \item \emph{Closure:} follows from part (1) of the previous lemma.
+  \item \emph{Associativity:} composition of maps is associative.
+  \item \emph{Identity:} the identity map \(\mathrm{id}_S\colon S\to S\)
+    acts as a two‐sided identity.
+  \item \emph{Inverses:} every element has an inverse by part (2) of the
+    previous lemma.
+\end{itemize}
+Thus \(\mathcal A(S)\) is a group under composition.
+\end{proof}
+
+\begin{lemma}
+Let \(S\) be a finite set with \(\lvert S\rvert = n\).  Then
+\(\bigl\lvert \mathcal A(S)\bigr\rvert = n!\).
+\end{lemma}
+\begin{proof}
+A bijection from \(S\) to itself is determined by the image of each of the
+\(n\) elements, with no repetition.  There are
+\(n\times (n-1)\times \cdots \times 1 = n!\) ways to choose such an ordering.
+\end{proof}
+
+\begin{definition}
+The symmetric group \(S_n\) is the group of all permutations of the set
+\(\{1,2,\dots,n\}\), with group operation given by composition.
+\end{definition}
+
+\begin{definition}
+Let \(\tau\in S_n\).  A \emph{\(k\)-cycle} is a permutation of the form
+\[
+  \tau = (a_1\,a_2\,\dots\,a_k),
+\]
+meaning
+\[
+  \tau(a_i)=
+  \begin{cases}
+    a_{i+1},&1\le i<k,\\
+    a_1,    &i=k,\\
+    i,      &\text{otherwise},
+  \end{cases}
+\]
+and \(\tau\) fixes every element not among \(\{a_1,\dots,a_k\}\).  A
+\(k\)-cycle has order \(k\).
+\end{definition}
+
+\begin{definition}
+\label{def:cycle-decomp}
+Every permutation \(\sigma\in S_n\) can be written uniquely (up to the order
+of the factors and ignoring 1‐cycles) as a product of disjoint cycles.
+\end{definition}
+\begin{proof}
+\textbf{Existence.}  Start with any element \(i\).  Follow its orbit
+\(i,\,\sigma(i),\,\sigma^2(i),\dots\) until it returns to the first
+repetition, say \(\sigma^k(i)=i\); this produces a \(k\)-cycle
+\(\tau=(i\,\sigma(i)\,\dots\,\sigma^{k-1}(i))\).  Remove those \(k\)
+points and argue by induction on \(n\).
+
+\medskip
+\textbf{Uniqueness.}  If two decompositions into disjoint cycles differed,
+then one of the cycles in one decomposition would have to move an element
+that is fixed by every cycle in the other decomposition, contradiction.
+\end{proof}
+
+\begin{example}
+Let
+\[
+  \sigma=
+  \begin{pmatrix}
+    1&2&3&4&5\\
+    3&4&1&5&2
+  \end{pmatrix}.
+\]
+Since \(1\mapsto3\mapsto1\), one cycle is \((1\,3)\).  On the remaining
+set \(\{2,4,5\}\), we have \(2\mapsto4\mapsto5\mapsto2\), giving
+\((2\,4\,5)\).  Hence
+\[
+  \sigma = (1\,3)\,(2\,4\,5),
+\]
+and the cycle type is \((2,3)\).
+\end{example}
+
+\begin{lemma}
+\label{lem:order-lcm}
+Let \(\sigma\in S_n\) decompose into disjoint cycles of lengths
+\(k_1,k_2,\dots,k_\ell\).  Then the order of \(\sigma\) is
+\(\mathrm{lcm}(k_1,k_2,\dots,k_\ell)\).
+\end{lemma}
+\begin{proof}
+Disjoint cycles commute, so
+\(\sigma^m=\tau_1^m\tau_2^m\cdots\tau_\ell^m\).  Each cycle \(\tau_i\)
+returns to the identity exactly when \(m\) is a multiple of \(k_i\).  The
+smallest \(m>0\) satisfying all of these is
+\(\mathrm{lcm}(k_1,\dots,k_\ell)\).
+\end{proof}
+
+\begin{lemma}
+\label{lem:transpositions-generate}
+The transpositions (2‐cycles) generate \(S_n\).
+\end{lemma}
+\begin{proof}
+Every \(k\)-cycle \((a_1\,a_2\,\dots\,a_k)\) can be written as
+\[
+  (a_1\,a_k)(a_1\,a_{k-1})\cdots (a_1\,a_2),
+\]
+and these are all transpositions.  Since any permutation factors into
+disjoint cycles, it follows that all of \(S_n\) is generated by
+2‐cycles.
+\end{proof}
+
+\section{The image and kernel of a homomorphism}
+
+\begin{definition}
+Let \(f\colon (G,\ast)\to (H,\dagger)\) be a homomorphism of groups.  The \emph{image} of \(f\) is
+\[
+  \Im(f)\;:=\;\{\,f(g)\mid g\in G\}
+\]
+a subset of \(H\).
+\end{definition}
+
+\begin{example}
+Let \(f\colon \R\to \R\setminus\{0\}\) be the exponential map \(f(x)=e^x\).  Then
+\[
+  \Im(f)=\R_{>0}=\{\,x\in\R\mid x>0\}.
+\]
+\end{example}
+
+\begin{lemma}
+\(\Im(f)\) is a subgroup of \((H,\dagger)\).
+\end{lemma}
+\begin{proof}
+We use the one‐step subgroup test.
+\begin{itemize}
+  \item If \(x=f(a)\) and \(y=f(b)\) lie in \(\Im(f)\), then
+    \(x\dagger y=f(a)\dagger f(b)=f(a\ast b)\in \Im(f)\).
+  \item If \(e_G,e_H\) are the identities of \(G,H\), then
+    \(f(e_G)=e_H\) so \(e_H\in\Im(f)\).
+  \item If \(x=f(a)\in\Im(f)\) and \(\bar a\) is the inverse of \(a\) in \(G\),
+    then \(x^{-1} = f(a)^{-1} = f(\bar a)\in \Im(f)\).
+\end{itemize}
+\end{proof}
+
+\begin{lemma}
+Let \(f\colon G\to H\) be injective.  Then \(f\) induces an isomorphism
+\(G\cong \Im(f)\).
+\end{lemma}
+\begin{proof}
+Since \(f\) is injective and its image is by definition \(\Im(f)\), the
+corestriction \(G\to \Im(f)\) is bijective.  It is still a homomorphism
+because \(\Im(f)\) carries the same operation as \(H\).  Thus it is an
+isomorphism.
+\end{proof}
+
+\begin{definition}
+Let \(f\colon (G,\ast)\to (H,\dagger)\) be a homomorphism.  The \emph{kernel}
+of \(f\) is
+\[
+  \Ker(f)\;:=\;\{\,x\in G\mid f(x)=e_H\},
+\]
+where \(e_H\) is the identity in \(H\).
+\end{definition}
+
+\begin{example}
+Let \(f\colon \Z\to\Z_3\) be reduction modulo 3.  Then
+\(\Ker(f)=3\Z\), the set of integers divisible by 3.
+\end{example}
+
+\begin{lemma}
+\(\Ker(f)\) is a subgroup of \((G,\ast)\).
+\end{lemma}
+\begin{proof}
+Again by the subgroup test:
+\begin{itemize}
+  \item If \(x,y\in\Ker(f)\), then \(f(x)=f(y)=e_H\), so
+    \(f(x\ast y)=f(x)\dagger f(y)=e_H\), hence \(x\ast y\in\Ker(f)\).
+  \item \(f(e_G)=e_H\), so \(e_G\in\Ker(f)\).
+  \item If \(x\in\Ker(f)\), then \(f(x)=e_H\), and so
+    \(e_H=f(x)=f(x)\), hence \(f(x^{-1})=f(x)^{-1}=e_H\).  Thus
+    \(x^{-1}\in\Ker(f)\).
+\end{itemize}
+\end{proof}
+
+\paragraph{Examples.}
+\begin{enumerate}
+  \item Recall that the sign
+    \(\varepsilon(\sigma)\in\{+1,-1\}\) of a permutation \(\sigma\in S_n\)
+    is a homomorphism
+    \(\varepsilon\colon S_n\to\{\pm1\}\).  Its kernel is the set of even
+    permutations, the alternating group \(A_n\).
+    \\[6pt]
+    \textbf{Proof.}
+    One checks \(\varepsilon(\sigma\tau)=\varepsilon(\sigma)\,\varepsilon(\tau)\)
+    and \(\varepsilon(\mathrm{id})=+1\).  Hence
+    \(\Ker(\varepsilon)=\{\sigma\mid\varepsilon(\sigma)=+1\}\) is exactly
+    the even permutations.
+
+  \item Consider the determinant map
+    \(\det\colon GL_n(\R)\to\R\setminus\{0\}\).  This is a homomorphism of
+    groups (with multiplication).  Its kernel is
+    \(\{A\in GL_n(\R)\mid \det(A)=1\}\), namely \(SL_n(\R)\).
+    \\[6pt]
+    \textbf{Proof.}
+    We have \(\det(AB)=\det(A)\det(B)\) and \(\det(I_n)=1\).  Thus
+    \(\Ker(\det)=\{A\mid\det(A)=1\}=SL_n(\R)\).
+
+  \item Let \(K=\{\,\mathrm{id},\,(1\,2)\}\subset S_3\).  Then \(K\) is
+    \emph{not} the kernel of any homomorphism \(f\colon S_3\to H\).
+    \\[6pt]
+    \textbf{Proof.}
+    Suppose for contradiction that \(K\subset\Ker(f)\).  Then
+    \(f((1\,2))=e_H\).  In \(S_3\) one has
+    \[
+      (1\,3)\circ(1\,2)\circ(1\,3)=(2\,3),
+    \]
+    so
+    \[
+      f((2\,3))
+      =f((1\,3))\,f((1\,2))\,f((1\,3))
+      =f((1\,3))\,e_H\,f((1\,3))
+      =f((1\,3))^2.
+    \]
+    But \((1\,3)^2=\mathrm{id}\), so \(f((2\,3))=e_H\).  Thus
+    \((2\,3)\in\Ker(f)\).  Repeating conjugations shows every transposition
+    lies in \(\Ker(f)\), hence \(\Ker(f)=S_3\), contradiction.
+\end{enumerate}
+
+\section{Normal subgroups}
+
+\begin{definition}
+Let \((G,\ast)\) be a group, and for any \(g\in G\) let \(\overline g\) denote its inverse.  A subgroup \(N\) of \(G\) is said to be \emph{normal} if
+\[
+  g\ast n\ast \overline g \;\in\; N
+  \quad\text{for every }g\in G,\ n\in N.
+\]
+\end{definition}
+
+\begin{example}
+If \((G,\ast)\) is abelian, then every subgroup of \(G\) is normal, since
+\[
+  g\ast n\ast \overline g
+  = g\ast n\ast g^{-1}
+  = n\ast (g\ast g^{-1})
+  = n\ast e_G
+  = n \in N.
+\]
+\end{example}
+\begin{proof}
+In an abelian group \(g\ast n = n\ast g\), so \(g\ast n\ast \overline g 
+= n\ast (g\ast \overline g) = n\ast e_G = n\in N\).
+\end{proof}
+
+\begin{example}
+For every positive integer \(n\), the alternating group \(A_n\) is a normal subgroup of \(S_n\).  Indeed, if \(\sigma\in A_n\) is even (a product of \(2\ell\) transpositions) and \(\alpha\in S_n\) is any permutation, then
+\(\alpha\circ \sigma\circ \alpha^{-1}=(\alpha\circ\sigma)\circ\alpha^{-1}\)
+is a product of \(k+2\ell+k=2(k+\ell)\) transpositions when \(\alpha\) itself is a product of \(k\) transpositions, hence even.
+\end{example}
+\begin{proof}
+Conjugation by any \(\alpha\) sends each transposition to a transposition, so an even product remains even.  Thus \(\alpha\circ A_n\circ\alpha^{-1}=A_n\).
+\end{proof}
+
+
+\section{Quotient groups}
+
+Suppose \((G,\ast)\) is a group and \(N\triangleleft G\) a normal subgroup.  We define the \emph{quotient group} \(G/N\) as follows.
+
+\begin{definition}
+The underlying set of \(G/N\) is the set of left cosets
+\[
+  G/N := \{\,x\ast N \mid x\in G\}.
+\]
+\end{definition}
+
+\begin{remark}
+Since \(N\) is normal, left and right cosets coincide.  For example, in \(\Z/3\Z\) there are exactly three cosets of \(3\Z\) in \(\Z\).
+\end{remark}
+
+\begin{definition}
+Define a binary operation \(\oplus\) on \(G/N\) by
+\[
+  (x\ast N)\,\oplus\,(y\ast N) \;:=\; (x\ast y)\,\ast N.
+\]
+\end{definition}
+
+\begin{theorem}
+With the above definition, \(\oplus\) is well‐defined on \(G/N\), and \((G/N,\oplus)\) is a group.
+\end{theorem}
+\begin{proof}
+\emph{Well‐definedness.}
+We must show that if \(x'\in xN\) and \(y'\in yN\) are alternative representatives, then
+\[
+  (x'\ast y')\,\ast N \;=\; (x\ast y)\,\ast N.
+\]
+Recall that two left cosets \(aN\) and \(bN\) are equal if and only if
+\(b\in aN\).  Thus
+\[
+  (x'\ast y')\,\ast N = (x\ast y)\,\ast N
+  \quad\Longleftrightarrow\quad
+  x'\ast y'\,\in\,(x\ast y)\,N,
+\]
+i.e.\ the representatives differ by an element of \(N\).
+
+Since \(x'\in xN\), write \(x'=x\ast n_1\) for some \(n_1\in N\).  Similarly \(y'=y\ast n_2\).  Then
+\[
+  x'\ast y'
+  = x\ast n_1\ast y\ast n_2
+  = x\ast (n_1\ast y)\ast n_2.
+\]
+Because \(N\) is normal, \(n_1\ast y\in N\ast y = y\ast N\).  Hence there exists \(n_3\in N\) with
+\[
+  n_1\ast y = y\ast n_3,
+\]
+and so
+\[
+  x'\ast y'
+  = x\ast y\ast n_3\ast n_2
+  \;\in\; (x\ast y)\,N.
+\]
+This proves well‐definedness.
+
+\medskip\noindent
+\emph{Group axioms.}
+\begin{enumerate}
+  \item \(\oplus\) is associative since
+  \[
+    ((xN)\oplus(yN))\oplus(zN)
+    = ((x\ast y)N)\oplus(zN)
+    = ((x\ast y)\ast z)N
+    = (x\ast(y\ast z))N
+    = (xN)\oplus((yN)\oplus(zN)).
+  \]
+  \item The identity is \(e_G\ast N\), because
+  \((e_G N)\oplus(xN)=(e_G\ast x)N=xN\) and likewise on the right.
+  \item The inverse of \(xN\) is \(\overline x\,N\), since
+  \((xN)\oplus(\overline x\,N)=(x\ast\overline x)N=e_G N\).
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+The proof used normality (i.e.\ \(N\ast y=y\ast N\)) in the well‐definedness step.  For a non‐normal subgroup the construction fails there.
+\end{remark}
+
+\begin{example}
+The quotient \(\Z/n\Z\) consists of the cosets \(0+n\Z,1+n\Z,\dots,(n-1)+n\Z\).  The operation \(\oplus\) corresponds to addition modulo \(n\), so \(\Z/n\Z\cong \Z_n\).
+\end{example}
+\begin{proof}
+Every integer \(k\) lies in exactly one of the cosets \(m+n\Z\) with \(0\le m<n\), and
+\[
+  (a+n\Z)\oplus(b+n\Z) = (a+b)+n\Z,
+\]
+which is precisely addition mod \(n\).
+\end{proof}
+
+\begin{example}
+In \(S_n\), the subgroup \(A_n\) of even permutations is normal of index 2.  The two cosets are \(A_n\) and \(S_n\setminus A_n\), so
+\[
+  S_n/A_n = \{\,\text{even},\,\text{odd}\}
+\]
+with
+\(\text{even}\,\oplus\,\text{even}=\text{even}\),
+\(\text{odd}\,\oplus\,\text{odd}=\text{even}\),
+\(\text{even}\,\oplus\,\text{odd}=\text{odd}\), etc.
+\end{example}
+\begin{proof}
+Conjugation preserves parity, so \(g\circ A_n\circ g^{-1}=A_n\).  The coset of odd permutations is the complement, and the induced operation tracks parity addition modulo 2.
+\end{proof}
+
+\begin{lemma}
+Let \(G\) be a group and \(N\triangleleft G\).  Then the map
+\[
+  f\colon G\;\longrightarrow\;G/N,\qquad g\mapsto g\ast N
+\]
+is a surjective homomorphism with \(\ker(f)=N\).
+\end{lemma}
+\begin{proof}
+For all \(x,y\in G\),
+\[
+  f(x\ast y) = (x\ast y)\,N = (xN)\oplus(yN) = f(x)\oplus f(y),
+\]
+so \(f\) is a homomorphism.  It is surjective by construction of \(G/N\).  Finally,
+\[
+  \ker(f) = \{\,g\mid gN = e_G N\} = \{\,g\mid g\in N\} = N.
+\]
+\end{proof}
+
+\section{The First Isomorphism Theorem}
+
+\begin{theorem}[First Isomorphism Theorem]
+Let \(f\colon (G,\ast)\to(H,\dagger)\) be a homomorphism of groups.  Then
+\[
+  G/\ker(f)\;\cong\;\Im(f).
+\]
+\end{theorem}
+\begin{proof}
+Define
+\[
+  \theta\colon G/\ker(f)\longrightarrow \Im(f),
+  \qquad
+  \theta\bigl(g\ast\ker(f)\bigr):=f(g).
+\]
+\emph{Well‐definedness.} If \(g'\in g\ast\ker(f)\), then \(g'=g\ast x\)
+with \(x\in\ker(f)\), so
+\[
+  f(g')=f(g\ast x)=f(g)\dagger f(x)=f(g)\dagger e_H=f(g).
+\]
+Thus \(\theta(g'\ast\ker(f))=\theta(g\ast\ker(f))\).
+
+\emph{Homomorphism.}
+\[
+  \theta\bigl((g\ast\ker(f))\oplus(h\ast\ker(f))\bigr)
+  =\theta\bigl((g\ast h)\ast\ker(f)\bigr)
+  =f(g\ast h)
+  =f(g)\dagger f(h)
+  =\theta(g\ast\ker(f))\dagger \theta(h\ast\ker(f)).
+\]
+
+\emph{Injectivity.} If \(\theta(g\ast\ker(f))=\theta(h\ast\ker(f))\),
+then \(f(g)=f(h)\).  Hence
+\[
+  f(\bar g\ast h)=f(\bar g)\dagger f(h)
+  =f(g)^{-1}\dagger f(h)=e_H,
+\]
+so \(\bar g\ast h\in\ker(f)\) and \(h\ast\ker(f)=g\ast\ker(f)\).
+
+\emph{Surjectivity.} Every \(a\in\Im(f)\) has the form \(a=f(g)\), and
+then \(a=\theta(g\ast\ker(f))\).
+
+\noindent Therefore \(\theta\) is a bijective homomorphism.
+\end{proof}
+
+\paragraph{Examples.}
+\begin{enumerate}
+  \item Let \(f\colon \Z\to\Z_n\) be the natural projection \(f(k)=k\bmod n\).
+    Then
+    \[
+      \Im(f)=\Z_n,
+      \qquad
+      \ker(f)=n\Z.
+    \]
+    \textbf{Proof.}  
+
+\emph{Homomorphism:} For any $a, b \in \mathbb{Z}$,
+\[
+f(a + b) = (a + b) + n\mathbb{Z} = (a + n\mathbb{Z}) + (b + n\mathbb{Z}) = f(a) + f(b),
+\]
+so $f$ is a group homomorphism.
+
+\emph{Kernel:}
+\[
+\ker(f) = \{k \in \mathbb{Z} \mid f(k) = 0 + n\mathbb{Z}\} = \{k \in \mathbb{Z} \mid k \in n\mathbb{Z} \} = n\mathbb{Z}.
+\]
+
+\emph{Surjectivity:} For any $a + n\mathbb{Z} \in \mathbb{Z}/n\mathbb{Z}$, we have
+\[
+f(a) = a + n\mathbb{Z},
+\]
+so every coset is in the image. Hence, $f$ is surjective.
+
+\emph{Conclusion:} By the First Isomorphism Theorem,
+\[
+\mathbb{Z}/\ker(f) \cong \mathrm{Im}(f) = \mathbb{Z}/n\mathbb{Z}.
+\]
+
+  \item Consider the determinant map
+    \(\det\colon GL_n(\R)\to \R\setminus\{0\}\).  It is a homomorphism
+    since \(\det(AB)=\det(A)\det(B)\) and \(\det(I_n)=1\).  Its kernel
+    is \(SL_n(\R)\).
+    \\[6pt]
+    \textbf{Proof of surjectivity.}  
+    For any nonzero real \(r\in\R\setminus\{0\}\), the diagonal matrix
+    \(\diag(r,1,1,\dots,1)\in GL_n(\R)\) has determinant \(r\).  Thus
+    \(\det\) is onto \(\R\setminus\{0\}\).
+
+  \item Let \(f\colon \R\to \C\setminus\{0\}\) be defined by
+\[
+  f(t)=\exp\bigl(2\pi i\,t\bigr).
+\]
+Then \(f\) is a homomorphism, since
+\[
+  f(s+t)
+  =\exp\bigl(2\pi i\,(s+t)\bigr)
+  =\exp(2\pi i\,s)\,\exp(2\pi i\,t)
+  =f(s)\,f(t).
+\]
+Moreover
+\[
+  \Im(f)
+  =\bigl\{\exp(2\pi i\,t)\mid t\in\R\bigr\}
+  =\{z\in\C\mid |z|=1\}
+  =S^1,
+\]
+and
+\[
+  \ker(f)
+  =\{\,t\in\R\mid \exp(2\pi i\,t)=1\}
+  =\Z.
+\]
+Hence by the First Isomorphism Theorem,
+\[
+  \R/\Z\;\cong\;S^1.
+\]
+\textbf{Proof.}  
+\emph{Homomorphism.}
+\[
+  f(s+t)=\exp\bigl(2\pi i\,(s+t)\bigr)
+         =\exp(2\pi i\,s)\,\exp(2\pi i\,t)
+         =f(s)\,f(t).
+\]
+
+\emph{Image.}
+Every \(\exp(2\pi i\,t)\) has modulus 1, so \(\Im(f)\subset S^1\).
+Conversely, if \(z\in S^1\) then \(|z|=1\), so \(z=e^{i\theta}\) for
+some real \(\theta\).  Writing \(t=\theta/(2\pi)\) gives
+\(\exp(2\pi i\,t)=z\), so \(z\in\Im(f)\).  Thus \(\Im(f)=S^1\).
+
+\emph{Kernel.}
+\(\exp(2\pi i\,t)=1\) precisely when \(2\pi i\,t\in2\pi i\Z\), i.e.\
+\(t\in\Z\).  Hence \(\ker(f)=\Z\).
+
+\end{enumerate}
+
+
+\section{More Isomorphism Theorems}
+
+\begin{theorem}[Second Isomorphism Theorem]
+Let \(G\) be a group, \(H\le G\) a subgroup, and \(N\triangleleft G\) a normal
+subgroup.  Then \(H\,N=\{h\ast n\mid h\in H,\ n\in N\}\) is a subgroup of
+\(G\), \(N\triangleleft H\,N\), \(H\cap N\triangleleft H\), and
+\[
+  \frac{H}{H\cap N}\;\cong\;\frac{H\,N}{N}.
+\]
+\end{theorem}
+\begin{proof}
+(Proof as in text: apply subgroup test to \(H\,N\), check normality, then
+define the projection \(H\to H\,N/N\) and apply the First Isomorphism Theorem.)
+\end{proof}
+
+\begin{theorem}[Third Isomorphism Theorem]
+Let \(K\triangleleft N\triangleleft G\).  Then \(N/K\triangleleft G/K\) and
+\[
+  \frac{\,(G/K)\,}{\,(N/K)\,}\;\cong\;\frac{G}{N}.
+\]
+\end{theorem}
+\begin{proof}
+Define \(f\colon G/K\to G/N\) by \(f(gK)=gN\).  One checks:
+\begin{itemize}
+  \item Well-defined: if \(g'K=gK\), then \(g'=gk\), \(k\in K\subset N\),
+    so \(g'N=gN\).
+  \item Homomorphism: \(f((gK)\oplus(hK))=f((g\ast h)K)= (g\ast h)N = gN\oplus hN = f(gK)\oplus f(hK)\).
+  \item Surjective: every coset \(gN\in G/N\) is \(f(gK)\).
+  \item Kernel: \(f(gK)=e_{G/N}=N\) iff \(g\in N\), so \(\ker(f)=N/K\).
+\end{itemize}
+Now apply the First Isomorphism Theorem.
+\end{proof}
+
+\begin{example}
+Let \(G=\Z\) with addition, \(K=2\Z\), \(N=6\Z\).  Then
+\[
+  K\triangleleft N\triangleleft \Z,
+  \qquad
+  \frac{(G/K)}{(N/K)}\cong\frac{G}{N}
+  \;\;\Longrightarrow\;\;
+  \frac{\Z/2\Z}{6\Z/2\Z}\;\cong\;\frac{\Z}{6\Z}\;\cong\;\Z_2.
+\]
+\end{example}
+
+\section{Exercises}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Which of the following subsets of \(S_4\) is
+    \begin{enumerate}[label=(\roman*)]
+      \item a normal subgroup;
+      \item a subgroup but not normal;
+      \item not a subgroup at all?
+    \end{enumerate}
+    \[
+      \text{(a) }\{e,\,(1\,3\,4),\,(1\,4\,3)\},\quad
+      \text{(b) }\{e,\,(1\,2)(3\,4),\,(1\,3)(2\,4),\,(1\,4)(2\,3)\},
+    \]
+    \[
+      \text{(c) }\{e,\,(1\,2\,3\,4),\,(1\,4\,3\,2),\,(1\,3)(2\,4)\},\quad
+      \text{(d) }\{e,\,(1\,2\,3),\,(1\,3\,2),\,(2\,3\,4),\,(2\,4\,3)\}.
+    \]
+    \begin{proof*}
+    (a) \(\langle(1\,3\,4)\rangle\) is a subgroup of order 3, but in \(S_4\)
+    its conjugates are other 3‐cycles, so it is not invariant under conjugation:
+    not normal.  
+    \\
+    (b) The Klein four–group
+    \(\{e,\,(1\,2)(3\,4),\,(1\,3)(2\,4),\,(1\,4)(2\,3)\}\) is closed,
+    every element is its own inverse, and it is well‐known to be normal
+    in \(S_4\).  
+    \\
+    (c) \(\{e,\,(1\,2\,3\,4),\,(1\,4\,3\,2),\,(1\,3)(2\,4)\}\) is a cyclic
+    subgroup of order 4, but its conjugates are different cyclic subgroups,
+    so it is not normal.  
+    \\
+    (d) This set is not closed: for instance
+    \((1\,2\,3)\circ(2\,3\,4)=(1\,2\,3\,4)\notin\{\dots\}\).  Hence not a subgroup.
+    \end{proof*}
+
+  \item Let \(f\colon (\Z_{12},+)\to(\C\setminus\{0\},\cdot)\) be given by
+    \(f(k)=i^k\) \((i^2=-1)\).  List
+    \begin{enumerate}[label=(\alph*)]
+      \item \(\Im(f)\);
+      \item \(\ker(f)\);
+      \item the quotient group \(\Z_{12}/\ker(f)\).
+    \end{enumerate}
+    \begin{proof*}
+    \begin{enumerate}[label=(\alph*)]
+      \item \(\Im(f)=\{\,i^k\mid k=0,1,\dots,11\}=\{1,i,-1,-i\}\cong C_4.\)
+      \item \(\ker(f)=\{k\mid i^k=1\}=\{0,4,8\}\), a subgroup of order 3.
+      \item Index \([\,\Z_{12}:\ker(f)\,]=4\), so
+        \(\Z_{12}/\ker(f)\cong C_4\).  Explicitly the cosets are
+        \(0+\ker(f),1+\ker(f),2+\ker(f),3+\ker(f)\).
+    \end{enumerate}
+    One checks the Cayley tables of \(\Z_{12}/\ker(f)\) and \(\{1,i,-1,-i\}\)
+    coincide, confirming the First Isomorphism Theorem.
+    \end{proof*}
+
+  \item For each homomorphism below, determine \(\ker\) and \(\Im\), and
+    state the isomorphism from the First Isomorphism Theorem.
+    \begin{enumerate}[label=(\alph*)]
+      \item \(f\colon \Z\to\Z,\quad n\mapsto 2n.\)
+      \item \(g\colon (\R,+)\to(\C\setminus\{0\},\cdot),\quad x\mapsto e^{ix}.\)
+      \item \(h\colon \Z\times\Z\to S_4,\;(m,n)\mapsto \sigma^m\tau^n,\)
+        where \(\sigma=(1\,2)(3\,4)\), \(\tau=(1\,3)(2\,4)\).
+      \item \(\det\colon GL_3(\R)\to\R\setminus\{0\}.\)
+    \end{enumerate}
+    \begin{proof*}
+    (a) \(\ker f=\{n\mid2n=0\}=\{0\}\), \(\Im f=2\Z\), so
+    \(\Z/\{0\}\cong2\Z\cong\Z\).  
+    \\
+    (b) \(\ker g=\{x\mid e^{ix}=1\}=2\pi\Z\), \(\Im g=S^1\), so
+    \(\R/2\pi\Z\cong S^1\).  
+    \\
+    (c) Since \(\sigma,\tau\) commute and each has order 2, the image is
+    \(\{e,\sigma,\tau,\sigma\tau\}\cong C_2\times C_2\).  One checks
+    \(\sigma^m\tau^n=e\) iff \(m,n\) are even, so
+    \(\ker h=2\Z\times2\Z\).  Hence
+    \((\Z\times\Z)/(2\Z\times2\Z)\cong C_2\times C_2\).  
+    \\
+    (d) \(\ker(\det)=SL_3(\R)\), \(\Im(\det)=\R^\times\), and
+    \(GL_3(\R)/SL_3(\R)\cong \R^\times\).
+    \end{proof*}
+
+  \item Let \(f\colon \Z\to \Z_2\times\Z_3\) be given by
+    \(f(n)=(n\bmod2,\;n\bmod3)\).  Show \(f\) is a homomorphism, find
+    \(\Im(f)\) and \(\ker(f)\), and deduce
+    \(\Z_2\times\Z_3\cong\Z/6\Z\).
+    \begin{proof*}
+    \(f(n+m)=(n+m\!\!\!\bmod2,\;n+m\!\!\!\bmod3)
+      =(n\bmod2,\;n\bmod3)\oplus(m\bmod2,\;m\bmod3)\), so \(f\) is a homomorphism.
+    \\
+    \(\ker(f)=\{n\mid n\equiv0\pmod2,\;0\pmod3\}=\{6k\mid k\in\Z\}=6\Z\).
+    \\
+    \(\Im(f)\subset \Z_2\times\Z_3\) and by Chinese remainder every pair
+    \((a,b)\) has a preimage mod 6, so \(\Im(f)=\Z_2\times\Z_3\).  
+    \\
+    By the First Isomorphism Theorem,
+    \(\Z/6\Z\cong(\Z/\ker f)\cong\Im(f)=\Z_2\times\Z_3\).
+    \end{proof*}
+
+  \item Suppose \(A\) is a finite abelian group in which every element
+    has order 1 or 3.  If \(B\le A\) then show every element of \(B\)
+    has order 1 or 3, and every element of \(A/B\) has order 1 or 3.
+    Use induction on \(|A|\) to prove \(|A|=3^k\).
+    \begin{proof*}
+    A subgroup and a quotient of a 3‐torsion group remain 3‐torsion, so
+    \(|B|\) and \(|A/B|\) are powers of 3 by the induction hypothesis.
+    Finally \(|A|=|B|\cdot|A/B|\) is a power of 3.
+    \end{proof*}
+\end{enumerate}
+
+\section{Cyclic Groups}
+
+Let us say that a group is \emph{cyclic} if it is generated by one element.
+Every cyclic group is isomorphic either to \(\Z\) or to \(\Z_n\) for some \(n\).
+Cyclic groups are abelian, but not every abelian group is cyclic.
+
+\begin{example}
+The Klein four–group \(K=\Z_2\times\Z_2\) (order \(4\)) is abelian.  It is not
+cyclic, since every nonidentity element has order \(2\) and thus there is no
+element of order \(4\).
+\end{example}
+
+\begin{lemma}\label{lem:sub-quot-cyclic}
+Every subgroup of a cyclic group is cyclic.  Every quotient of a cyclic group
+is cyclic.
+\end{lemma}
+\begin{proof}
+\textbf{Subgroups of \(\Z\).}
+Let \(H\le \Z\).  If \(H=\{0\}\) then \(H=\langle 0\rangle\) is cyclic.
+Assume \(H\neq\{0\}\).  Then \(H\) contains some positive integers; let
+\(n\) be the smallest positive integer in \(H\) (well-ordering of \(\N\)).
+We claim \(H=\langle n\rangle=n\Z\).
+
+First, \(\langle n\rangle\subset H\): since \(n\in H\) and \(H\) is a subgroup,
+it is closed under addition and additive inverses, hence every multiple
+\(kn\) of \(n\) belongs to \(H\).  Therefore all of \(n\Z=\langle n\rangle\)
+is contained in \(H\).
+
+If \(H\neq n\Z\) then there exists \(k\in H\) with \(k\notin n\Z\).  Divide
+\(k\) by \(n\): \(k=nq+r\) with \(q\in\Z\) and \(0<r<n\).  But \(r=k-nq\in H\)
+(since \(H\) is a subgroup), contradicting the minimality of \(n\).
+Hence \(H=n\Z=\langle n\rangle\) is cyclic.
+
+\smallskip
+\textbf{Subgroups of \(\Z_n\).}
+Let \(H\le \Z_n\).  Consider the natural surjection
+\(f\colon \Z\to \Z_n,\ k\mapsto k\bmod n\).  Define the preimage
+\[
+  \widehat H:=f^{-1}(H)=\{\,k\in\Z\mid f(k)\in H\,\}.
+\]
+Then \(\widehat H\le\Z\) because the preimage of a subgroup under a
+homomorphism is a subgroup: if \(a,b\in\widehat H\) then
+\(f(a-b)=f(a)-f(b)\in H\), so \(a-b\in\widehat H\).  Thus \(\widehat H\) is a
+subgroup of \(\Z\), and hence cyclic by the first part: there exists \(m\ge0\)
+with \(\widehat H=\langle m\rangle=m\Z\).
+
+Now \(f(\widehat H)=H\):  
+\begin{itemize}
+  \item (\(\subset\)) If \(k\in \widehat H\) then \(f(k)\in H\) by definition,
+  so \(f(\widehat H)\subset H\).
+  \item (\(\supset\)) Since \(f\) is surjective, every \(h\in H\) has a
+  lift \(k\in\Z\) with \(f(k)=h\); then \(k\in\widehat H\), so \(h=f(k)\in
+  f(\widehat H)\).
+\end{itemize}
+Therefore \(H=f(\widehat H)=f(m\Z)=\{\,f(mt)\mid t\in\Z\,\}=
+\langle f(m)\rangle=\langle \overline m\rangle=m\Z_n\), a cyclic subgroup of
+\(\Z_n\).
+
+\smallskip
+\textbf{Quotients.}
+If \(Q\) is a quotient of \(\Z\), say \(Q=\Z/K\) with \(K\le\Z\), then either
+\(K=\{0\}\) and \(Q\cong\Z\), or \(K=n\Z\) for some \(n>0\) and
+\(Q\cong\Z_n\); in either case \(Q\) is cyclic.  If \(Q\) is a quotient of
+\(\Z_n\), there are surjections \(\Z\twoheadrightarrow \Z_n \twoheadrightarrow Q\),
+so \(Q\) is also a quotient of \(\Z\) and hence cyclic by the previous sentence.
+\end{proof}
+
+\begin{lemma}\label{lem:prime-order-cyclic}
+Any group whose order is a prime number is cyclic.
+\end{lemma}
+\begin{proof}
+Let \(|G|=p\) with \(p\) prime.  Take any \(a\neq e\).  By Lagrange’s theorem,
+\(|\langle a\rangle|\) divides \(p\) and is \(>1\), hence \(|\langle a\rangle|=p\).
+Therefore \(\langle a\rangle=G\).
+\end{proof}
+
+\begin{theorem}[Chinese Remainder Theorem]\label{thm:CRT}
+Let \(n_1,\dots,n_k\) be pairwise coprime positive integers and
+\(N=n_1\cdots n_k\).  Then
+\[
+  \Z_N \;\cong\; \Z_{n_1}\times\Z_{n_2}\times\cdots\times\Z_{n_k}.
+\]
+\end{theorem}
+\begin{proof}
+It suffices to prove the case \(k=2\); the general case follows by induction.
+So let \(m,n\) be coprime.  Identify \(\Z_m\cong \Z/m\Z\) and
+\(\Z_n\cong \Z/n\Z\).  Define
+\[
+  F\colon \Z \longrightarrow (\Z/m\Z)\times(\Z/n\Z),\qquad
+  t \longmapsto (\,t+m\Z,\ t+n\Z\,).
+\]
+Then \(\ker(F)=\{\,t\in\Z\mid t\in m\Z\ \text{and}\ t\in n\Z\,\}=m\Z\cap n\Z
+=mn\Z\) (since \(m,n\) are coprime).  By the First Isomorphism Theorem,
+\(\Im(F)\cong \Z/\ker(F)\cong \Z/mn\Z\), which has order \(mn\).
+But \((\Z/m\Z)\times(\Z/n\Z)\) also has order \(mn\), so \(\Im(F)\) must be
+the whole product.  Therefore \((\Z/m\Z)\times(\Z/n\Z)\cong \Z/mn\Z\), i.e.\
+\(\Z_m\times\Z_n\cong \Z_{mn}\).  Induction on \(k\) now yields the stated
+isomorphism.
+\end{proof}
+
+\section{Linear representations}
+
+\begin{definition}[Linear representation and its action]
+Let \(G\) be a finite group and let \(V\) be a (finite-dimensional) \(\C\)-vector space.
+A \emph{\(\C\)-linear representation} of \(G\) on \(V\) is a group homomorphism
+\[
+  \rho: G \longrightarrow \mathrm{Aut}(V),
+\]
+where \((\mathrm{Aut}(V),\circ)\) is the group of \(\C\)-linear automorphisms of \(V\)
+with composition as the group operation.  Using \(\rho\), we define the
+(left) action of \(G\) on \(V\) by
+\[
+  g\cdot v \;:=\; \rho(g)(v)\qquad (g\in G,\ v\in V).
+\]
+The representation with \(\rho(g)=\mathrm{Id}_V\) for all \(g\in G\) is called the
+\emph{trivial representation}.
+\end{definition}
+
+From the definition we immediately have, for all \(g,h\in G\), \(v,w\in V\),
+and \(t\in\C\),
+\begin{align*}
+\text{(Rep-1)}\quad &(hg)\cdot v \;=\; \rho(hg)(v)=\rho(h)\!\left(\rho(g)(v)\right)=h\cdot(g\cdot v),\\
+\text{(Rep-2)}\quad &g\cdot (v+w)=\rho(g)(v+w)=\rho(g)v+\rho(g)w=g\cdot v+g\cdot w,\\
+\text{(Rep-3)}\quad &g\cdot (t v)=\rho(g)(t v)=t\,\rho(g)v=t\,(g\cdot v).
+\end{align*}
+
+\begin{definition}[Subrepresentation; \(G\)-submodule]\label{def:subrep}
+A vector subspace \(W\subset V\) is called a \emph{\(G\)-submodule} (or
+\emph{\(G\)-stable subspace}) if it is stable under the action of \(G\):
+\(\rho(g)(W)\subset W\) for every \(g\in G\).
+In this case the restriction
+\[
+  \rho_{|W}:G\longrightarrow \mathrm{GL}(W),\qquad \rho_{|W}(g):=\rho(g)_{|W},
+\]
+is again a representation; we call the pair \((W,\rho_{|W})\) a
+\emph{subrepresentation} of \((V,\rho)\).
+\end{definition}
+
+\begin{remark}\textbf{Two key notions (important).}
+This section hinges on the two notions introduced above:
+\emph{\(\C\)-linear representation} (a homomorphism \(\rho:G\to\mathrm{Aut}(V)\))
+and \emph{subrepresentation} (a \(G\)-stable subspace \(W\subset V\) with the
+restricted action).  Most structural results proceed by finding
+nontrivial subrepresentations and studying how \(V\) decomposes into them.
+\end{remark}
+
+\paragraph{Matrices of a representation.}
+Fix a basis \(v=\{v_1,\dots,v_n\}\) of \(V\).  For each \(g\in G\) there is a
+matrix \(R(g)=(r_{kj}(g))\in \mathrm{GL}_n(\C)\) such that
+\begin{equation}\label{eq:rep-matrix}
+  \rho(g)\,v_j \;=\; \sum_{k=1}^n r_{kj}(g)\,v_k\qquad (j=1,\dots,n).
+\end{equation}
+The assignment \(g\mapsto R(g)\) is a group homomorphism
+\(G\to \mathrm{GL}_n(\C)\) (matrix multiplication corresponds to composition).
+
+\begin{example}[One–dimensional representations]\label{ex:1dim}
+Let \(\rho:G\to \mathrm{GL}_1(\C)=\C^\times\) be a 1-dimensional representation.
+For any nonzero \(v\in V\) we have
+\[
+  \rho(g)v=\lambda_g v\qquad(\lambda_g\in\C^\times).
+\]
+By (Rep-1) we get
+\(\lambda_{hg}v=\rho(hg)v=\rho(h)(\rho(g)v)=\lambda_h\lambda_g v\), hence
+\(\lambda_{hg}=\lambda_h\lambda_g\).  Therefore
+\[
+  A:G\longrightarrow \C^\times,\qquad A(g)=\lambda_g,
+\]
+is a group homomorphism.  If \(G\) is finite of order \(|G|\), then
+\(\lambda_g^{\,|G|}=1\) by Lagrange’s theorem, so \(\lambda_g\) is a \(|G|\)-th
+root of unity.  Thus a one–dimensional representation is the same thing as a
+homomorphism \(G\to \C^\times\).
+\end{example}
+
+\begin{example}[Roots of unity over \(\R\) and \(\C\)]
+Over \(\R\) the only roots of unity are \(\{\pm1\}\), so 1-dimensional real
+representations of \(G\) correspond to homomorphisms \(G\to\{\pm1\}\); the
+sign of a permutation gives \(S_n\to\{\pm1\}\).
+Over \(\C\), for each \(n\ge1\) let \(\mu_n=\{z\in\C: z^n=1\}\) be the group of
+\(n\)-th roots of unity and \(\mu_\infty=\bigcup_{n\ge1}\mu_n\).  A
+1-dimensional complex representation corresponds to a homomorphism
+\(G\to\mu_\infty\).
+\end{example}
+
+\begin{example}[Abelian images and faithfulness]
+If \(G\) is abelian, then for any representation \(\rho\) the image
+\(\rho(G)\subset \mathrm{GL}(V)\) is abelian.  In particular, a faithful
+(one–to–one) 1-dimensional representation embeds \(G\) into \(\C^\times\),
+so such a representation can exist only when \(G\) itself is abelian.
+\end{example}
+
+\begin{example}[Decomposition for \(G\simeq \Z/2\Z\) over \(\C\)]\label{ex:Z2}
+Let \(G=\{e,\tau\}\simeq \Z/2\Z\) and let \((V,\rho)\) be a complex representation.
+Define linear maps (orthogonal idempotents)
+\[
+  \varepsilon_{+}(v)=\tfrac12\,(v+\tau\cdot v),\qquad
+  \varepsilon_{-}(v)=\tfrac12\,(v-\tau\cdot v).
+\]
+Then \(\varepsilon_{\pm}\) are \(\C\)-linear, \(\varepsilon_{\pm}^2=\varepsilon_{\pm}\),
+\(\varepsilon_{+}\varepsilon_{-}=0\), and
+\(\tau\cdot \varepsilon_{\pm}(v)=\pm \varepsilon_{\pm}(v)\).
+Set \(V_{+}=\mathrm{im}(\varepsilon_{+})\) and \(V_{-}=\mathrm{im}(\varepsilon_{-})\).
+We have a \(G\)-stable direct sum decomposition
+\[
+  V \;=\; V_{+}\ \oplus\ V_{-},
+\]
+corresponding to the two irreducible (complex) representations of \(\Z/2\Z\)
+(trivial and sign).  \emph{Note.} In this document we work over \(\C\) only;
+finite characteristic issues can be ignored here.
+\end{example}
+
+\begin{example}[A glance toward \(D_{2n}\)]
+Let \(D_{2n}=\langle \alpha,\beta\mid \alpha^n=\beta^2=e,\ \beta\alpha\beta=\alpha^{-1}\rangle\)
+be the dihedral group of order \(2n\).  Its representations can be built from
+1-dimensional characters and 2-dimensional rotation–reflection blocks; we omit
+the detailed matrices here.
+\end{example}
+
+\section{G-homomorphisms and irreducible representations}
+
+Suppose we have two representations
+\(\rho: G \to \mathrm{GL}_{k}(V)\) and \(\sigma: G \to \mathrm{GL}_{k}(W)\).
+A linear transformation \(f: V \to W\) is called \emph{\(G\)-equivariant},
+\emph{\(G\)-linear}, or a \emph{\(G\)-homomorphism} (with respect to \(\rho\) and \(\sigma\))
+if for each \(g\in G\) the diagram
+\[
+\begin{CD}
+V @> f >> W \\
+@V{\rho_g}VV @VV{\sigma_g}V \\
+V @> f >> W
+\end{CD}
+\]
+commutes, i.e. \(\sigma_g\circ f = f\circ \rho_g\), or equivalently
+\(\sigma_g \circ f \circ \rho_{g^{-1}} = f\).
+A \(G\)-homomorphism which is a linear isomorphism is called a
+\emph{\(G\)-isomorphism} (or \emph{\(G\)-equivalence}),
+and we say that the representations are \(G\)-isomorphic (or \(G\)-equivalent).
+
+\paragraph{An action of \(G\) on \(\mathrm{Hom}_k(V,W)\).}
+Define an action of \(G\) on \(\mathrm{Hom}_k(V,W)\), the vector space of
+\(k\)-linear maps \(V\to W\), by
+\[
+  (g\cdot f)(v) := \sigma_g\, f\!\bigl(\rho_{g^{-1}} v\bigr)
+  \qquad\bigl(f\in \mathrm{Hom}_k(V,W),\ v\in V\bigr).
+\]
+
+\textbf{Prove } Using the theorem from Section 2.1, it is enough to check
+that the formula above really defines a group action by linear operators; then
+we conclude that this gives a \(G\)-representation.
+
+\begin{proposition}[This is another \(G\)-representation]
+With the action above, \(\mathrm{Hom}_k(V,W)\) is a \(G\)-representation.
+Moreover, \(\mathrm{Hom}_G(V,W) = \mathrm{Hom}_k(V,W)^G\).
+\end{proposition}
+\begin{proof}
+\emph{Group action:} For \(g,h\in G\) and \(v\in V\),
+\[
+\begin{aligned}
+\bigl(g\cdot(h\cdot f)\bigr)(v)
+&= \sigma_g\,(h\cdot f)\!\bigl(\rho_{g^{-1}} v\bigr)
+ = \sigma_g\,\sigma_h\,f\!\bigl(\rho_{h^{-1}}\rho_{g^{-1}} v\bigr) \\
+&= \sigma_{gh}\,f\!\bigl(\rho_{(gh)^{-1}} v\bigr)
+ = ((gh)\cdot f)(v),
+\end{aligned}
+\]
+and clearly \(e\cdot f=f\).
+\emph{Linearity (rep(1), rep(2)):} Because the right-hand side is a composition
+of linear maps, \(g\cdot(f_1+f_2)=g\cdot f_1+g\cdot f_2\) and
+\(g\cdot(t f)=t\,(g\cdot f)\) for all \(t\in k\).
+
+\emph{\(G\)-fixed points vs. \(G\)-homomorphisms:}
+Recall (include this definition) that if a group \(G\) acts on a set \(X\),
+the \(G\)-invariant subset (fixed-point set) is \(X^G:=\{x\in X\mid g\cdot x=x\ \forall g\in G\}\).
+For our action, \(f\in \mathrm{Hom}_k(V,W)\) is fixed iff
+\((g\cdot f)=f\) for all \(g\), i.e.
+\(\sigma_g f \rho_{g^{-1}}=f\). Multiplying on the right by \(\rho_g\)
+gives \(\sigma_g f = f\rho_g\), which is exactly the defining condition for a
+\(G\)-homomorphism. The converse implication is immediate by reversing the step.
+Hence \(\mathrm{Hom}_G(V,W)=\mathrm{Hom}_k(V,W)^G\).
+\end{proof}
+
+If the only \(G\)-subspaces of \(V\) are \(\{0\}\) and \(V\), the
+representation \(\rho\) is called \emph{irreducible} (or \emph{simple}).
+
+\paragraph{Quotient representations.}
+Given a subrepresentation \(W\subseteq V\), the quotient vector space \(V/W\)
+also admits a linear \(G\)-action
+\[
+  \overline{\rho}_W : G \longrightarrow \mathrm{GL}_k(V/W),\qquad
+  \overline{\rho}_W(g)(\,v+W\,) := \rho(g)(v)+W,
+\]
+which is well-defined since whenever \(v'-v\in W\),
+\[
+\begin{aligned}
+\rho(g)(v')+W
+&= \rho(g)\bigl(v+(v'-v)\bigr)+W
+ = \bigl(\rho(g)(v)+\rho(g)(v'-v)\bigr)+W \\
+&= \rho(g)(v)+W
+\end{aligned}
+\]
+because \(W\) is \(G\)-stable.
+
+\begin{proposition}\label{prop:ker-im-Gsub}
+If \(f:V\to W\) is a \(G\)-homomorphism, then
+\begin{enumerate}
+\item \(\ker f\) is a \(G\)-subspace of \(V\);
+\item \(\mathrm{im}\,f\) is a \(G\)-subspace of \(W\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) If \(v\in\ker f\) then for any \(g\in G\),
+\(f(\rho_g v)=\sigma_g f(v)=0\), hence \(\rho_g v\in\ker f\).
+(b) If \(w=f(u)\in\mathrm{im}\,f\), then for any \(g\in G\),
+\(\sigma_g w=\sigma_g f(u)=f(\rho_g u)\in \mathrm{im}\,f\).
+\end{proof}
+
+\begin{theorem}[Schur's Lemma]\label{thm:Schur}
+Let \(\rho: G\to \mathrm{GL}_\C(V)\) and \(\sigma: G\to \mathrm{GL}_\C(W)\) be irreducible
+representations over \(\C\), and let \(f:V\to W\) be a \(G\)-linear map.
+\begin{enumerate}
+\item If \(f\) is not the zero map, then \(f\) is an isomorphism.
+\item If \(V=W\) and \(\rho=\sigma\), then for some \(\lambda\in\C\),
+\[
+  f(v)=\lambda v\qquad (v\in V).
+\]
+\end{enumerate}
+\end{theorem}
+
+% Remark 2.9 is omitted as requested; we always work over \C.
+
+\begin{proof}
+(a) By Proposition \ref{prop:ker-im-Gsub}, \(\ker f\subseteq V\) and
+\(\mathrm{im}\,f\subseteq W\) are \(G\)-subspaces. Irreducibility of \(V\) implies
+either \(\ker f=V\) (which would force \(f=0\)) or \(\ker f=\{0\}\), so \(f\) is injective.
+Irreducibility of \(W\) implies either \(\mathrm{im}\,f=\{0\}\) (again \(f=0\)) or
+\(\mathrm{im}\,f=W\), hence \(f\) is surjective. Thus, if \(f\neq 0\), it is an isomorphism.
+
+(b) \textit{Existence of an eigenvalue.}
+By the \emph{Fundamental Theorem of Algebra} (every nonconstant polynomial with
+complex coefficients has a root), a linear operator on a finite dimensional
+complex vector space has an eigenvalue. Hence there exists \(\lambda\in\C\)
+and a nonzero vector \(v_0\) with \(f(v_0)=\lambda v_0\).
+
+Define the linear map \(f_\lambda:V\to V\) by
+\(f_\lambda(v):=f(v)-\lambda v\).
+For each \(g\in G\) and \(v\in V\),
+\[
+\underbrace{\rho_g f_\lambda(v)}_{\text{apply }\rho_g}
+= \underbrace{\rho_g f(v)}_{\sigma_g\text{ commutes: }f\text{ is }G\text{-linear}}
+ - \underbrace{\rho_g(\lambda v)}_{\text{linearity of }\rho_g}
+= \underbrace{f(\rho_g v)}_{\text{equivariance }\,\sigma_g\circ f=f\circ\rho_g}
+ - \underbrace{\lambda \rho_g v}_{\text{scalar pulls out}}
+= f_\lambda(\rho_g v),
+\]
+so \(f_\lambda\) is \(G\)-linear. Moreover \(f_\lambda(v_0)=0\), hence
+\(\ker f_\lambda\neq\{0\}\). By irreducibility of \(V\), \(\ker f_\lambda=V\),
+so \(f_\lambda=0\), i.e. \(f=\lambda\,\mathrm{Id}_V\).
+\end{proof}
+
+% The paragraph comparing \(\Bbb C\) vs \(\Bbb R\) and the subsequent
+% Examples 2.10–2.12 are omitted as requested; proceed next to 2.13.
+
+% ================= Maschke's Theorem block (append to your Section 2.2) =================
+
+\begin{theorem}[2.13 (Maschke's Theorem)]
+Let \(V\) be a \(k\)-vector space and \(\rho:G\to \mathrm{GL}_k(V)\) a \(k\)-representation.
+Let \(W\subseteq V\) be a \(G\)-subspace of \(V\). Then there is a projection onto \(W\)
+which is \(G\)-equivariant. Equivalently, there is a linear complement \(W'\) of \(W\)
+which is also a \(G\)-subspace.
+\end{theorem}
+
+\begin{proof}
+\textit{(What is a projection onto \(W\), and why does one exist?)}  
+A \emph{projection onto \(W\)} is a linear map \(p:V\to V\) such that
+\(p^2=p\) and \(\operatorname{im}p=W\) (equivalently, \(p|_W=\mathrm{Id}_W\) and
+\(\operatorname{im}p\subseteq W\)). Such a linear projection always exists:
+choose a basis of \(W\), extend it to a basis of \(V\); declare \(p\) to be the
+identity on the basis vectors of \(W\) and \(0\) on the additional basis vectors.
+By linearity this defines a linear \(p\) with \(p^2=p\) and \(\operatorname{im}p=W\).
+
+\medskip
+Let \(p:V\to V\) be any (not necessarily \(G\)-equivariant) projection onto \(W\).
+Define a linear transformation \(p_0:V\to V\) by
+\[
+  p_0(v) \;=\; \frac1{|G|}\sum_{g\in G} \rho(g)\,p\,\rho(g^{-1})(v).
+\]
+\textit{Why is this linear?} Each \(\rho(g)\), \(p\), and \(\rho(g^{-1})\) is linear;
+a finite sum of linear maps, multiplied by the scalar \(1/|G|\), is again a linear map.
+
+\medskip
+Then for \(v\in V\),
+\[
+  \rho(g)\,p\,\rho(g^{-1})(v)\in W
+\]
+because \(p(\rho(g^{-1})v)\in W\) (by \(\operatorname{im}p=W\)) and \(W\) is \(G\)-stable, so
+\(\rho(g)\bigl(p(\rho(g^{-1})v)\bigr)\in W\). Hence every summand lies in \(W\), and therefore
+\(p_0(v)\in W\).
+
+We also have
+\[
+\begin{aligned}
+p_0(\rho(g)v)
+&= \frac1{|G|}\sum_{h\in G} \rho(h)\,p\,\rho(h^{-1})\,\rho(g)v
+   &&\text{(definition of \(p_0\))} \\
+&= \frac1{|G|}\sum_{h\in G} \rho(h)\,p\,\rho(h^{-1}g)\,v
+   &&\text{(homomorphism: \(\rho(h^{-1})\rho(g)=\rho(h^{-1}g)\))} \\
+&= \rho(g)\!\left(\frac1{|G|}\sum_{h\in G} \rho(g^{-1}h)\,p\,\rho((g^{-1}h)^{-1})\,v\right)
+   &&\text{(insert \(\rho(g^{-1})\rho(g)=\mathrm{Id}\) and regroup)} \\
+&= \rho(g)\!\left(\frac1{|G|}\sum_{k\in G} \rho(k)\,p\,\rho(k^{-1})\,v\right)
+   &&\text{(change of variable \(k=g^{-1}h\), a bijection of \(G\))} \\
+&= \rho(g)\,p_0(v),
+   &&\text{(definition of \(p_0\))}
+\end{aligned}
+\]
+which shows that \(p_0\) is \(G\)-equivariant.
+
+If \(w\in W\), then
+\[
+\begin{aligned}
+p_0(w)
+&= \frac1{|G|}\sum_{g\in G}\rho(g)\,p\,\rho(g^{-1})w
+   &&\text{(definition of \(p_0\))} \\
+&= \frac1{|G|}\sum_{g\in G}\rho(g)\,\rho(g^{-1})w
+   &&\text{(since \(w\in W\) and \(p|_W=\mathrm{Id}_W\))} \\
+&= \frac1{|G|}\sum_{g\in G} w
+   &&\text{(\(\rho(g)\rho(g^{-1})=\mathrm{Id}\))} \\
+&= \frac1{|G|}\, (|G|\,w) \;=\; w.
+   &&\text{(sum of \(|G|\) copies of \(w\))}
+\end{aligned}
+\]
+Hence \(p_0|_W=\mathrm{Id}_W\), showing that \(p_0\) has image \(W\).
+
+Now consider \(W'=\ker p_0\), which is a \(G\)-subspace by Proposition~\ref{prop:ker-im-Gsub}(a).
+This is a linear complement for \(W\): for the quotient map \(q:V\to V/W\),
+if \(v\in W'\) then \(q(v)=0+W\) implies \(v\in W\cap W'\), hence \(v=p_0(v)=0\).
+Therefore \(V=W\oplus W'\) with both summands \(G\)-stable.
+\end{proof}
+
+\medskip
+\noindent\textbf{Direct sums (for reference before Theorem 2.14).}
+For subspaces \(U,W\subset V\), we write \(V=U\oplus W\) if \(V=U+W\) and \(U\cap W=\{0\}\).
+Equivalently, every \(v\in V\) can be written uniquely as \(v=u+w\) with \(u\in U\), \(w\in W\).
+
+\begin{theorem}[2.14]
+Let \(\rho:G\to \mathrm{GL}_k(V)\) be a linear representation of a finite group with \(V\) non-trivial.
+Then there are \(G\)-spaces \(U_1,\ldots,U_r\subseteq V\), each of which is a non-trivial irreducible
+subrepresentation and
+\[
+  V \;=\; U_1 \oplus \cdots \oplus U_r .
+\]
+\end{theorem}
+
+\begin{proof}
+Induction on \(n=\dim_k V\). If \(n=1\), take \(U_1=V\).
+Assume the result holds whenever \(\dim_k V'<n\).
+If \(V\) is irreducible there is nothing to prove.
+Otherwise there is a proper \(G\)-subspace \(U_1\subsetneq V\).
+By Theorem~2.13 there is a \(G\)-complement \(U_1'\) of \(U_1\) in \(V\) with \(\dim_k U_1' < n\).
+By the Inductive Hypothesis there are irreducible \(G\)-subspaces
+\(U_2,\ldots,U_r\subseteq U_1'\subseteq V\) for which \(U_1'=U_2\oplus\cdots\oplus U_r\).
+Thus \(V=U_1\oplus U_2\oplus\cdots\oplus U_r\).
+\end{proof}
+
+\begin{proposition}[2.15]
+Let \(\varepsilon:V\to V\) be the \(k\)-linear transformation defined by
+\[
+  \varepsilon(v)=\frac1{|G|}\sum_{g\in G}\rho(g)v.
+\]
+Then
+\begin{enumerate}
+\item[(a)] For \(g\in G\) and \(v\in V\), \(\rho(g)\varepsilon(v)=\varepsilon(v)\).
+\item[(b)] \(\varepsilon\) is \(G\)-linear.
+\item[(c)] For \(v\in V^G\), \(\varepsilon(v)=v\). Hence \(\operatorname{im}\varepsilon=V^G\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let \(g\in G\) and \(v\in V\). Then
+\[
+\begin{aligned}
+\rho(g)\varepsilon(v)
+&= \rho(g)\Bigl(\frac1{|G|}\sum_{h\in G}\rho(h)v\Bigr)
+   &&\text{(definition of \(\varepsilon\))} \\
+&= \frac1{|G|}\sum_{h\in G}\rho(gh)v
+   &&\text{(linearity of \(\rho(g)\) and \(\rho(g)\rho(h)=\rho(gh)\))} \\
+&= \frac1{|G|}\sum_{k\in G}\rho(k)v
+   &&\text{(reindex: \(k=gh\) permutes \(G\))} \\
+&= \varepsilon(v).
+   &&\text{(definition of \(\varepsilon\))}
+\end{aligned}
+\]
+
+(b) Similarly, for \(g\in G\) and \(v\in V\),
+\[
+\begin{aligned}
+\varepsilon(\rho(g)v)
+&= \frac1{|G|}\sum_{h\in G}\rho(h)\rho(g)v
+   &&\text{(definition of \(\varepsilon\))} \\
+&= \frac1{|G|}\sum_{h\in G}\rho(hg)v
+   &&\text{(homomorphism: \(\rho(h)\rho(g)=\rho(hg)\))} \\
+&= \frac1{|G|}\sum_{k\in G}\rho(k)v
+   &&\text{(reindex: \(k=hg\))} \\
+&= \varepsilon(v)
+   &&\text{(definition of \(\varepsilon\))} \\
+&= \rho(g)\varepsilon(v)
+   &&\text{(by part (a))}.
+\end{aligned}
+\]
+Hence \(\varepsilon\) is \(G\)-equivariant.
+
+(c) For \(v\in V^G\) we have \(\rho(g)v=v\) for all \(g\in G\). Therefore
+\[
+\begin{aligned}
+\varepsilon(v)
+&= \frac1{|G|}\sum_{g\in G}\rho(g)v
+   &&\text{(definition of \(\varepsilon\))} \\
+&= \frac1{|G|}\sum_{g\in G} v
+   &&\text{(since \(v\) is \(G\)-fixed)} \\
+&= \frac1{|G|}\, (|G|\,v) \;=\; v.
+   &&\text{(sum of \(|G|\) copies of \(v\))}
+\end{aligned}
+\]
+This also shows \(\operatorname{im}\varepsilon\subseteq V^G\), while the last equality gives
+\(\varepsilon|_{V^G}=\mathrm{Id}\), hence \(\operatorname{im}\varepsilon=V^G\).
+\end{proof}
+% ===================================================================
+
+% ============ Dual / contragredient representation and invariants (append after previous 2.2 blocks) ============
+% ==== Dual / contragredient representation and invariants (clean version) ====
+
+% =============== Section 2.3: New representations from old ==================
+
+\section{New representations from old}
+
+Let \(V,W\) be \(k\)-vector spaces supporting representations
+\(\rho:G\to \mathrm{GL}_k(V)\) and \(\sigma:G\to \mathrm{GL}_k(W)\).
+Recall that \(\mathrm{Hom}_k(V,W)\) is the set of all linear maps \(V\to W\),
+which is a \(k\)-vector space with addition and scalar multiplication given by,
+for \(\varphi,\theta\in\mathrm{Hom}_k(V,W)\), \(t\in k\), and \(u\in V\),
+\[
+(\varphi+\theta)(u)=\varphi(u)+\theta(u),\qquad
+(t\varphi)(u)=t\bigl(\varphi(u)\bigr)=\varphi(tu).
+\]
+
+There is an action of \(G\) on \(\mathrm{Hom}_k(V,W)\) defined by
+\[
+(\tau_g\varphi)(u)\;:=\;\sigma_g\,\varphi\!\bigl(\rho_{g^{-1}}u\bigr)\qquad(g\in G,\ \varphi\in\mathrm{Hom}_k(V,W),\ u\in V).
+\]
+
+\begin{remark}[Why this is a linear representation]
+By the check carried out in Section 2.2 for the same formula, this is a group action:
+\((\tau_g(\tau_h\varphi))=\tau_{gh}\varphi\) and \(\tau_e\varphi=\varphi\).
+Moreover, for fixed \(g\), the operator \(\tau_g:\mathrm{Hom}_k(V,W)\to\mathrm{Hom}_k(V,W)\) is linear
+since it is a composition of linear maps and a finite sum is not involved.
+Hence we obtain a linear representation of \(G\) on \(\mathrm{Hom}_k(V,W)\).
+\end{remark}
+
+As a particular example of this, taking \(W=k\) with the trivial action of \(G\)
+(i.e. \(\sigma_g=\mathrm{Id}_k\)), we obtain an action of \(G\) on the dual of \(V\),
+\[
+V^*=\mathrm{Hom}_k(V,k).
+\]
+This action determines the \emph{contragredient representation} \(\rho^*\). Explicitly,
+\[
+\rho_g^*\varphi=\varphi\circ \rho_{g^{-1}}.
+\]
+
+\begin{proposition}[2.16]\label{prop:dual-matrix}
+Let \(\rho:G\to \mathrm{GL}_k(V)\) be a representation, and let
+\(\mathbf v=\{v_1,\dots,v_n\}\) be a basis of \(V\).
+Suppose that relative to \(\mathbf v\),
+\[
+[\rho_g]_{\mathbf v}=[r_{ij}(g)]\qquad (g\in G).
+\]
+Then relative to the dual basis \(\mathbf v^*=\{v_1^*,\dots,v_n^*\}\), we have
+\[
+[\rho_g^*]_{\mathbf v^*}=[\,r_{ji}(g^{-1})\,]\qquad (g\in G),
+\]
+or equivalently,
+\[
+[\rho_g^*]_{\mathbf v^*}=\bigl([\rho_{g^{-1}}]_{\mathbf v}\bigr)^{\!T}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write \([\rho_g^*]_{\mathbf v^*}=[t_{ij}(g)]\). By definition of the matrix of a linear map in the dual basis,
+\[
+\rho_g^* v_s^*=\sum_{r=1}^n t_{rs}(g)\,v_r^* \quad\text{for each } s.
+\]
+Now for each \(i=1,\dots,n\),
+\[
+\begin{aligned}
+(\rho_g^* v_j^*)(v_i)
+&\stackrel{\text{def}}{=} \sum_{r=1}^n t_{rj}(g)\,v_r^*(v_i)
+   &&\text{(apply both sides to \(v_i\))} \\
+&\stackrel{v_r^*(v_i)=\delta_{ri}}{=} t_{ij}(g)
+   &&\text{(duality \(v_r^*(v_i)=\delta_{ri}\))}.
+\end{aligned}
+\]
+On the other hand, by the definition of \(\rho_g^*\),
+\[
+(\rho_g^* v_j^*)(v_i)
+\stackrel{\rho_g^*=\circ\,\rho_{g^{-1}}}{=} v_j^*(\rho_{g^{-1}} v_i).
+\]
+Hence \(t_{ij}(g)=v_j^*(\rho_{g^{-1}} v_i)\).
+Writing \(\rho_{g^{-1}} v_i=\sum_{k=1}^n r_{ki}(g^{-1})\,v_k\) (this is the column expansion
+in the basis \(\mathbf v\)), we get
+\[
+\begin{aligned}
+t_{ij}(g)
+&= v_j^*\!\left(\sum_{k=1}^n r_{ki}(g^{-1})\,v_k\right)
+   \stackrel{\text{lin. of }v_j^*}{=}
+   \sum_{k=1}^n r_{ki}(g^{-1})\, v_j^*(v_k)
+   \stackrel{v_j^*(v_k)=\delta_{jk}}{=}
+   r_{ji}(g^{-1}),
+\end{aligned}
+\]
+as required. The last displayed equivalence follows by transposition.
+\end{proof}
+
+\begin{proposition}[2.18]\label{prop:eps-hom-fixed}
+For \(k\) of characteristic \(0\), the \(G\)-homomorphism
+\[
+\varepsilon:\mathrm{Hom}_k(V,W)\longrightarrow \mathrm{Hom}_k(V,W),
+\]
+obtained by averaging (as in Proposition 2.15), has image equal to the set of
+\(G\)-homomorphisms \(V\to W\), namely \(\mathrm{Hom}_k(V,W)^G\).
+Moreover, \(\mathrm{Hom}_k(V,W)^G\) is \(G\)-isomorphic to \((W\otimes_k V^*)^G\).
+\end{proposition}
+
+\begin{proof}[Reason why this holds]
+\emph{Step 1: Averaging projects onto fixed points.}
+The action \(\tau\) of \(G\) on \(\mathrm{Hom}_k(V,W)\) is a representation, so we can form
+\[
+\varepsilon(F):=\frac{1}{|G|}\sum_{g\in G}\tau_g(F)
+\quad (F\in\mathrm{Hom}_k(V,W)).
+\]
+Exactly as in Proposition~2.15, \(\varepsilon\) is idempotent and \(G\)-equivariant, with
+\(\tau_h\bigl(\varepsilon(F)\bigr)=\varepsilon(F)\) for all \(h\).
+Hence \(\operatorname{im}\varepsilon\subseteq \mathrm{Hom}_k(V,W)^G\).
+Conversely, if \(F\) is fixed, then \(\varepsilon(F)=F\). Therefore
+\(\operatorname{im}\varepsilon=\mathrm{Hom}_k(V,W)^G\).
+The characteristic \(0\) hypothesis guarantees that the scalar \(1/|G|\in k\) exists.
+
+\emph{Step 2: Identify \(\mathrm{Hom}_k(V,W)\) with \(W\otimes_k V^*\) in a \(G\)-equivariant way.}
+Define \(\Phi: W\otimes_k V^*\to \mathrm{Hom}_k(V,W)\) by
+\[
+\Phi(w\otimes \varphi)(v):=\varphi(v)\,w.
+\]
+\(\Phi\) is a vector space isomorphism. Equip \(W\otimes_k V^*\) with the diagonal action
+\(g\cdot(w\otimes\varphi):=\sigma_g w\otimes \rho_g^*\varphi\).
+Then, for \(g\in G\),
+\[
+\begin{aligned}
+\Phi\bigl(g\cdot(w\otimes\varphi)\bigr)(v)
+&= \Phi\bigl(\sigma_g w\otimes \rho_g^*\varphi\bigr)(v)
+ = (\rho_g^*\varphi)(v)\,\sigma_g w
+ = \varphi(\rho_{g^{-1}}v)\,\sigma_g w, \\
+\bigl(\tau_g\Phi(w\otimes\varphi)\bigr)(v)
+&= \sigma_g\,\Phi(w\otimes\varphi)(\rho_{g^{-1}}v)
+ = \sigma_g\bigl(\varphi(\rho_{g^{-1}}v)\,w\bigr)
+ = \varphi(\rho_{g^{-1}}v)\,\sigma_g w.
+\end{aligned}
+\]
+Thus \(\Phi\) is \(G\)-equivariant. Taking \(G\)-fixed points gives
+\[
+(W\otimes_k V^*)^G \;\cong\; \mathrm{Hom}_k(V,W)^G \;=\; \operatorname{im}\varepsilon.
+\]
+\end{proof}
+
+%=========================== 2.4 Permutation representations ===========================
+
+\section{Permutation representations}
+
+\begin{definition}Let \(G\) be a finite group and \(X\) a finite \(G\)-set, i.e., a finite set \(X\) equipped with an action
+of \(G\) on \(X\), written \(g x\).
+A finite dimensional \(G\)-representation \(\rho:G\to \mathrm{GL}_\C(V)\) over \(k\) is a
+\emph{permutation representation on \(X\)} if there is an injective \(G\)-map
+\(j:X\longrightarrow V\) and \(\mathrm{im}\,j=j(X)\subset V\) is a \(k\)-basis for \(V\).
+Notice that a permutation representation really depends on the injection \(j\).
+We frequently have situations where \(X\subseteq V\) and \(j\) is the inclusion of the subset \(X\).
+The condition that \(j\) be a \(G\)-map amounts to the requirement that
+\[
+\rho_g\bigl(j(x)\bigr)=j(gx)\qquad (g\in G,\ x\in X).
+\]
+\end{definition}
+
+\begin{definition}[2.19]
+A homomorphism from a permutation representation \(j_1:X_1\to V_1\) to a second
+\(j_2:X_2\to V_2\) is a \(G\)-linear transformation \(\Phi:V_1\to V_2\) such that
+\[
+\Phi\bigl(j_1(x)\bigr)\in \mathrm{im}\,j_2 \qquad (x\in X_1).
+\]
+A \(G\)-homomorphism of permutation representations which is a \(G\)-isomorphism
+is called a \(G\)-isomorphism of permutation representations.
+\end{definition}
+
+\begin{remark}[Recovering a \(G\)-map \(\varphi\) from \(\Phi\)]
+Since \(j_2\) is injective, for each \(x\in X_1\) there is a unique element
+\(\varphi(x)\in X_2\) such that
+\[
+j_2\!\bigl(\varphi(x)\bigr)=\Phi\!\bigl(j_1(x)\bigr).
+\]
+This defines a unique function \(\varphi:X_1\to X_2\).
+If \(\Phi\) is \(G\)-linear, then for any \(g\in G\),
+\[
+j_2\!\bigl(\varphi(gx)\bigr)=\Phi(j_1(gx))
+=\Phi(\rho_g j_1(x))
+=\rho_g \Phi(j_1(x))
+=\rho_g j_2(\varphi(x))
+=j_2(g\,\varphi(x)),
+\]
+hence (by injectivity of \(j_2\)) \(\varphi(gx)=g\,\varphi(x)\).
+Thus \(\varphi\) is a \(G\)-map. If moreover \(\Phi\) is an isomorphism with inverse
+\(\Psi\), the above applied to \(\Psi\) gives a \(G\)-map \(\psi:X_2\to X_1\) satisfying
+\(j_1(\psi(y))=\Psi(j_2(y))\) and one checks \(\psi\circ\varphi=\mathrm{id}_{X_1}\),
+\(\varphi\circ\psi=\mathrm{id}_{X_2}\). Hence \(\varphi\) is a \(G\)-equivalence.
+\end{remark}
+
+%--- Linear extension from values on a basis
+\begin{proposition}[1.1 (linear extension)]
+Let \(V,W\) be \(k\)-vector spaces with \(V\) finite dimensional, and
+\(\{v_1,\dots,v_m\}\) a basis for \(V\) where \(m=\dim_k V\).
+Given a function \(\varphi:\{v_1,\dots,v_m\}\to W\), there is a unique linear
+transformation \(\tilde\varphi:V\to W\) such that
+\[
+\tilde\varphi(v_j)=\varphi(v_j)\qquad (1\le j\le m).
+\]
+\end{proposition}
+
+\begin{proof}
+Define \(\tilde\varphi\!\left(\sum_{j=1}^m \lambda_j v_j\right)=\sum_{j=1}^m \lambda_j\,\varphi(v_j)\).
+This is linear by construction and is the only possible linear map sending each \(v_j\) to
+\(\varphi(v_j)\); uniqueness follows from the fact that any vector in \(V\) has a unique
+expression in the basis \(\{v_j\}\).
+\end{proof}
+
+\medskip
+
+\begin{example}
+To show that permutation representations exist in abundance, we proceed as follows.
+Let \(X\) be a finite set equipped with a \(G\)-action. Let
+\[
+k[X]=\mathrm{Map}(X,k),
+\]
+the set of all functions \(X\to k\). This is a finite dimensional \(k\)-vector space with
+addition and scalar multiplication defined by, for \(f_1,f_2,f\in \mathrm{Map}(X,k)\),
+\(t\in k\) and \(x\in X\),
+\[
+(f_1+f_2)(x)=f_1(x)+f_2(x),\qquad (t f)(x)=t\bigl(f(x)\bigr).
+\]
+There is an action of \(G\) on \(\mathrm{Map}(X,k)\) given by
+\[
+(g\cdot f)(x)=f(g^{-1}x).
+\]
+
+If \(Y\) is a second finite \(G\)-set, and \(\varphi:X\to Y\) a \(G\)-map, then we define the
+\emph{induced function} \(\varphi_*:k[X]\to k[Y]\) by
+\[
+(\varphi_* f)(y)=\sum_{x\in \varphi^{-1}\{y\}} f(x) \;=\; \sum_{\varphi(x)=y} f(x).
+\]
+\end{example}
+
+\begin{theorem}[2.20]
+Let \(G\) be a finite group.
+\begin{enumerate}
+\item[(a)] For a finite \(G\)-set \(X\), \(k[X]\) is a finite dimensional permutation
+representation of dimension \(\dim_k k[X]=|X|\).
+\item[(b)] For a \(G\)-map \(\varphi:X\to Y\), the induced function
+\(\varphi_*:k[X]\to k[Y]\) is a \(G\)-linear transformation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) For each \(x\in X\) define \(\delta_x:X\to k\) by
+\[
+\delta_x(y)=\begin{cases}
+1 & \text{if } y=x,\\
+0 & \text{otherwise}.
+\end{cases}
+\]
+The map \(j:X\to k[X]\) given by \(j(x)=\delta_x\) is injective.
+It is also a \(G\)-map, because for all \(g\in G\) and \(y\in X\),
+\[
+j(gx)(y)=\delta_{gx}(y)=\delta_x(g^{-1}y)=(g\cdot \delta_x)(y).
+\]
+\emph{Why \(\delta_{gx}(y)=\delta_x(g^{-1}y)\):}
+\(\delta_{gx}(y)=1\) iff \(y=gx\). This is equivalent to \(g^{-1}y=x\),
+which in turn is equivalent to \(\delta_x(g^{-1}y)=1\).
+If the value is \(0\) on one side, it is \(0\) on the other by negating the condition;
+hence the two functions agree pointwise.
+
+\smallskip
+To see that \(\{\delta_x\}_{x\in X}\) spans \(k[X]\), for \(f:X\to k\) consider
+\(f-\sum_{x\in X} f(x)\delta_x\); at each \(y\in X\) this difference evaluates to
+\(f(y)-\sum_{x\in X} f(x)\delta_x(y)=f(y)-f(y)=0\), so the difference is the zero function.
+Linear independence: if \(\sum_{x\in X} t_x \delta_x = 0\), evaluating at \(y\) gives
+\(\sum_{x\in X} t_x\delta_x(y)=t_y=0\) for all \(y\), hence all \(t_x=0\).
+Therefore \(\{\delta_x\}_{x\in X}\) is a basis, so \(\dim_k k[X]=|X|\) and \(k[X]\) is a
+permutation representation via the \(G\)-map \(j\).
+
+\smallskip
+(b) \(k\)-linearity of \(\varphi_*\) is immediate from the defining sum.
+To prove \(\varphi_*\) is a \(G\)-map, fix \(g\in G\) and \(y\in Y\).
+Then
+\[
+\begin{aligned}
+\bigl(g\cdot (\varphi_* f)\bigr)(y)
+&= (\varphi_* f)(g^{-1}y) && \text{(definition of the action)}\\
+&= \sum_{x\in \varphi^{-1}\{g^{-1}y\}} f(x) && \text{(definition of }\varphi_* )\\
+&= \sum_{x\in g^{-1}(\varphi^{-1}\{y\})} f(x)
+   && \text{(since \(\varphi\) is \(G\)-map: \(\varphi(gx)=g\varphi(x)\))}\\
+&= \sum_{u\in \varphi^{-1}\{y\}} f(g^{-1}u)
+   && \text{(reindex via \(u=gx\); bijection \(x\mapsto u=gx\))}\\
+&= (\varphi_* (g\cdot f))(y) && \text{(definition of the action on \(k[X]\)).}
+\end{aligned}
+\]
+Thus \(g\cdot (\varphi_* f)=\varphi_* (g\cdot f)\) for all \(g\), hence \(\varphi_*\) is \(G\)-linear.
+\end{proof}
+
+\begin{remark}
+\textbf{Identifying \(X \subseteq k[X]\) and pushing forward basis vectors.}
+Given a permutation representation \(k[X]\), we often use the injection \(j\) to identify
+\(X\) with a subset of \(k[X]\) by writing \(x\) instead of \(\delta_x\).
+If \(\varphi:X\to Y\) is a \(G\)-map and \(t_x\in k\), then
+\[
+\varphi_*\!\left(\sum_{x\in X} t_x\,\delta_x\right)
+  = \sum_{x\in X} t_x\, \delta_{\varphi(x)}.
+\]
+Indeed, for any \(y\in Y\),
+\[
+\bigl(\varphi_*(\sum_{x\in X} t_x\,\delta_x)\bigr)(y)
+  = \sum_{\varphi(u)=y}\sum_{x\in X} t_x\,\delta_x(u)
+  = \sum_{x\in X} t_x \sum_{\varphi(u)=y}\delta_x(u)
+  = \sum_{x\in X} t_x\,\delta_{\varphi(x)}(y).
+\]
+\end{remark}
+
+
+\begin{remark}
+\textbf{The standard identification \(k[n]\cong k^n\).}
+If \(X=\{x_1,\dots,x_n\}\) we identify \(k[n]\cong k^n\) via
+\[
+(t_1,\dots,t_n)\;\longleftrightarrow\; \sum_{k=1}^n t_k\, x_k
+\quad\bigl(= \sum_{k=1}^n t_k\,\delta_{x_k}\bigr).
+\]
+Under this identification the above formulas match the usual coordinate descriptions.
+\end{remark}
+
+
+% =========================
+% 2.5  Properties of permutation representations
+% =========================
+\subsection{Properties of permutation representations}
+
+\begin{proposition}
+Let $X=X_1\sqcup X_2$ where $X_1,X_2\subseteq X$ are closed under the $G$–action.
+Then there is a $G$–isomorphism
+\[
+\C[X]\;\cong\;\C[X_1]\oplus \C[X_2].
+\]
+\end{proposition}
+
+\begin{proof*}
+Let $j_1:X_1\hookrightarrow X$ and $j_2:X_2\hookrightarrow X$ be the inclusions (these are $G$–maps).
+By Theorem~2.20(b), we have induced $G$–linear maps
+$j_{1\ast}:\C[X_1]\to \C[X]$ and $j_{2\ast}:\C[X_2]\to \C[X]$.
+For $f=\sum_{x\in X} t_x\,x\in \C[X]$ define its ``restrictions''
+\[
+f_1:=\sum_{x\in X_1} t_x\,x\in \C[X_1],\qquad
+f_2:=\sum_{x\in X_2} t_x\,x\in \C[X_2].
+\]
+Define
+\[
+\phi:\C[X]\longrightarrow \C[X_1]\oplus \C[X_2],\quad
+\phi(f)=(f_1,f_2),
+\]
+and
+\[
+\Psi:\C[X_1]\oplus \C[X_2]\longrightarrow \C[X],\quad
+\Psi(h_1,h_2)=j_{1\ast}h_1+j_{2\ast}h_2 .
+\]
+Both maps are $\C$–linear and $G$–equivariant.
+
+\emph{We show that $\phi$ and $\Psi$ are inverse isomorphisms.}
+First, for $(h_1,h_2)\in \C[X_1]\oplus\C[X_2]$ we have
+\[
+\phi\!\bigl(\Psi(h_1,h_2)\bigr)
+=\phi(j_{1\ast}h_1+j_{2\ast}h_2)
+=\bigl((j_{1\ast}h_1)_{\!\restriction X_1},\,(j_{2\ast}h_2)_{\!\restriction X_2}\bigr)
+=(h_1,h_2),
+\]
+because $j_{1\ast}h_1$ has support in $X_1$ and restricts to $h_1$ on $X_1$, while $j_{2\ast}h_2$ has support in $X_2$ and restricts to $h_2$ on $X_2$.
+
+Second, for $f=\sum_{x\in X} t_x\,x\in \C[X]$ we have
+\[
+\Psi\!\bigl(\phi(f)\bigr)
+= \Psi(f_1,f_2)
+= j_{1\ast}f_1 + j_{2\ast}f_2
+= \sum_{x\in X_1} t_x\,x \;+\; \sum_{x\in X_2} t_x\,x
+= \sum_{x\in X} t_x\,x
+= f .
+\]
+Hence $\Psi\circ\phi=\mathrm{id}_{\C[X]}$ and $\phi\circ\Psi=\mathrm{id}_{\C[X_1]\oplus\C[X_2]}$, so $\phi$ is a $G$–isomorphism with inverse $\Psi$.
+\end{proof*}
+
+\medskip
+If $X_1$ and $X_2$ are $G$–sets, then $X=X_1\times X_2$ becomes a $G$–set with
+\[
+g\cdot(x_1,x_2)=(g x_1, g x_2)\qquad (g\in G).
+\]
+
+% =========================
+% 2.6  Regular representation and its algebra structure
+% =========================
+\subsection{The regular representation and its algebra structure}
+
+\begin{definition}
+Let $G$ be a finite group. The \emph{regular representation over $\C$} is the $G$–representation $\C[G]$, the $\C$–vector space with basis $\{g\mid g\in G\}$ on which $G$ acts by left multiplication. Thus $\dim_{\C}\C[G]=|G|$.
+\end{definition}
+
+\begin{remark}
+A \emph{ring} $(R,+,\cdot)$ is a set equipped with addition and multiplication such that
+$(R,+)$ is an abelian group, multiplication is associative, and multiplication distributes over addition on both sides. A \emph{$\C$–algebra} is a ring $A$ together with a compatible $\C$–vector space structure such that scalar multiplication by $c\in\C$ satisfies $c(ab)=(ca)b=a(cb)$.
+\end{remark}
+
+
+
+% =========================
+% 2.7  Calculating in permutation representations
+% =========================
+\subsection{Calculating in permutation representations}
+
+Let $X$ be a finite $G$–set and consider the permutation representation $\C[X]$.
+Index rows and columns of matrices by the elements of $X$.
+For $g\in G$, the matrix $[g]=[\rho_g]$ of the action of $g$ has $(x,y)$–entry
+\begin{equation}\label{eq:perm-matrix}
+[g]_{xy}=\delta_{x,\,g y}
+=
+\begin{cases}
+1 & \text{if } x = g y,\\[2pt]
+0 & \text{otherwise,}
+\end{cases}
+\end{equation}
+where $\delta_{a,b}$ is the Kronecker delta.
+
+\begin{example}
+Let $X=\{1,2,\dots,n\}$ and $G=S_n$ act in the usual way. With basis $\{\delta_j\}_{1\le j\le n}$,
+the matrix of $\sigma\in S_n$ is the $n\times n$ matrix $[\sigma]$ with entries
+\begin{equation}\label{eq:Sn-matrix}
+[\sigma]_{ij}=
+\begin{cases}
+1 & \text{if } i=\sigma(j),\\[2pt]
+0 & \text{otherwise.}
+\end{cases}
+\end{equation}
+For $n=3$ we obtain
+\[
+[(132)]=
+\begin{bmatrix}
+0&1&0\\
+0&0&1\\
+1&0&0
+\end{bmatrix},
+\qquad
+[(13)]=
+\begin{bmatrix}
+0&0&1\\
+0&1&0\\
+1&0&0
+\end{bmatrix},
+\qquad
+[(132)(13)]=[(12)]=
+\begin{bmatrix}
+0&1&0\\
+1&0&0\\
+0&0&1
+\end{bmatrix}.
+\]
+\end{example}
+
+\begin{remark}
+\emph{Trace of a linear operator.} If $T:V\to V$ is linear on a finite dimensional vector space, the \emph{trace} $\mathrm{tr}(T)$ is the sum of diagonal entries of any matrix of $T$ in a basis; this does not depend on the chosen basis.
+\end{remark}
+
+\begin{proposition}
+Let $X$ be a finite $G$–set and let $\rho_g:\C[X]\to \C[X]$ be the linear map induced by $g\in G$.
+Then
+\[
+\mathrm{tr}\,\rho_g \;=\; |X^g| \;=\; |\{x\in X\mid g x = x\}|,
+\]
+the number of elements of $X$ fixed by $g$.
+\end{proposition}
+
+\begin{proof*}
+Take the basis of $\C[X]$ given by the elements of $X$.
+By \eqref{eq:perm-matrix}, the $(x,x)$–entry of $[\rho_g]$ is $\delta_{x,\,g x}$,
+which equals $1$ exactly when $g x=x$ and equals $0$ otherwise.
+Hence the sum of diagonal entries equals the number of fixed points:
+\[
+\mathrm{tr}\,\rho_g
+= \sum_{x\in X}\delta_{x,\,g x}
+= |\{x\in X\mid g x=x\}|.
+\]
+This establishes the stated equivalence.
+\end{proof*}
+
+%===============================
+\subsection{Generalized permutation representations}\label{subsec:gen-perm-reps}
+
+\begin{definition}
+Let $V$ be a finite dimensional $k$-vector space with a representation of $G$,
+$\rho:G\to \mathrm{GL}_k(V)$; we will usually write $g v=\rho_g v$.
+Consider the set of all functions $X\to V$, denoted $\mathrm{Map}(X,V)$.
+It is a finite dimensional $k$-vector space with addition and scalar multiplication defined by
+\[
+  (f_1+f_2)(x)=f_1(x)+f_2(x),\qquad (t f)(x)=t\,f(x)
+  \quad (f_1,f_2,f\in \mathrm{Map}(X,V),\ t\in k,\ x\in X).
+\]
+There is a representation of $G$ on $\mathrm{Map}(X,V)$ given by
+\[
+  (g\cdot f)(x)\;=\; g\bigl(f(g^{-1}x)\bigr) \qquad (g\in G,\ f\in \mathrm{Map}(X,V),\ x\in X).
+\]
+We call this a \emph{generalized permutation representation} of $G$.
+\end{definition}
+
+\begin{proposition}[= Proposition~2.28]
+Let $\mathrm{Map}(X,V)$ be as above, where $V$ has basis $\mathbf{v}=\{v_1,\dots,v_n\}$.
+For $x\in X$ and $1\le j\le n$ define $\delta_{x,j}:X\to V$ by
+\[
+  \delta_{x,j}(y)\;=\;
+  \begin{cases}
+    v_j,& y=x,\\[2pt]
+    0,& \text{otherwise.}
+  \end{cases}
+\]
+Then $\{\delta_{x,j}\mid x\in X,\ 1\le j\le n\}$ is a basis of $\mathrm{Map}(X,V)$.
+Hence $\dim_k\mathrm{Map}(X,V)=|X|\cdot \dim_k V$.
+\end{proposition}
+
+\begin{proof}
+Let $f:X\to V$. For any fixed $y\in X$, since $\{v_1,\dots,v_n\}$ is a basis of $V$ there exist unique
+scalars $f_j(y)\in k$ such that
+\[
+  f(y)=\sum_{j=1}^n f_j(y)\,v_j .
+\]
+It suffices to note that each scalar function $f_j:X\to k$ admits a unique \emph{delta–expansion}
+with respect to the indicator functions $\delta_x:X\to k$ given by
+$\delta_x(y)=1$ if $y=x$ and $0$ otherwise, namely
+\[
+  f_j(y)=\sum_{x\in X} f_j(x)\,\delta_x(y)
+  \qquad (\text{uniquely}).
+\]
+Substituting this into the previous display we obtain, for every $y\in X$,
+\[
+  \boxed{\;
+  \begin{aligned}
+  f(y)
+  &= \sum_{j=1}^n f_j(y)\,v_j
+     && \text{(expansion of $f(y)$ in the basis $\{v_j\}$)}\\
+  &= \sum_{j=1}^n \Bigl(\sum_{x\in X} f_j(x)\,\delta_x(y)\Bigr)\,v_j
+     && \text{(replace $f_j(y)$ by its delta–expansion)}\\
+  &= \sum_{j=1}^n \sum_{x\in X} f_j(x)\,\bigl(\delta_x(y)\,v_j\bigr)
+     && \text{(distribute $v_j$ and swap finite sums)}\\
+  &= \sum_{j=1}^n \sum_{x\in X} f_j(x)\,\delta_{x,j}(y)
+     && \text{(by the definition $\delta_{x,j}(y)=\delta_x(y)\,v_j$).}
+  \end{aligned}\;
+  }
+\]
+Since the equality holds pointwise for all $y\in X$, we conclude
+\[
+  f=\sum_{j=1}^n\sum_{x\in X} f_j(x)\,\delta_{x,j}.
+\]
+Uniqueness follows because the functions $\{\delta_{x,j}\}$ are pointwise linearly independent:
+if $\sum_{x,j} c_{x,j}\delta_{x,j}=0$ then evaluating at $y=x$ and projecting to $v_j$ forces $c_{x,j}=0$.
+Therefore the $\delta_{x,j}$ form a basis, and the dimension formula follows.
+\end{proof}
+
+\begin{proposition}[= Proposition~2.29]
+If $V=V_1\oplus V_2$ is a direct sum of representations $V_1,V_2$, then there is a $G$-isomorphism
+\[
+  \mathrm{Map}(X,V)\;\cong\; \mathrm{Map}(X,V_1)\ \oplus\ \mathrm{Map}(X,V_2).
+\]
+\end{proposition}
+
+\begin{proof}
+Every $v\in V$ decomposes uniquely as $v=v_1+v_2$ with $v_i\in V_i$.
+Define
+\[
+  \Phi:\mathrm{Map}(X,V)\longrightarrow \mathrm{Map}(X,V_1)\oplus \mathrm{Map}(X,V_2),\qquad
+  f\longmapsto (f_1,f_2),
+\]
+where $f_i:X\to V_i$ are given by $f(x)=f_1(x)+f_2(x)$ (the $V_1\oplus V_2$-decomposition applied pointwise).
+
+\emph{Linearity and bijectivity.}
+Linearity is immediate from pointwise addition and scalar multiplication.
+Define the inverse
+\[
+  \Psi:\mathrm{Map}(X,V_1)\oplus \mathrm{Map}(X,V_2)\longrightarrow \mathrm{Map}(X,V),\qquad
+  (h_1,h_2)\longmapsto \bigl(x\mapsto h_1(x)+h_2(x)\bigr).
+\]
+Then for $f\in \mathrm{Map}(X,V)$,
+\[
+  (\Psi\circ \Phi)(f)(x)=\Psi(f_1,f_2)(x)=f_1(x)+f_2(x)=f(x)
+  \quad\text{(by the defining decomposition)},
+\]
+so $\Psi\circ\Phi=\mathrm{id}_{\mathrm{Map}(X,V)}$.
+Conversely, for $(h_1,h_2)$ we have
+\[
+  (\Phi\circ \Psi)(h_1,h_2)=\Phi\bigl(x\mapsto h_1(x)+h_2(x)\bigr)
+  =(h_1,h_2),
+\]
+because the $V_1\oplus V_2$-components are recovered pointwise. Hence $\Phi$ is a linear isomorphism.
+
+\emph{$G$-equivariance.}
+Since $V_1$ and $V_2$ are $G$-stable (they are subrepresentations), each $\rho_g$ preserves
+the decomposition $V=V_1\oplus V_2$ and restricts to maps
+$\rho_g^{(i)}:V_i\to V_i$.
+For $g\in G$ and $x\in X$ we compute
+\[
+  \boxed{\;
+  \begin{aligned}
+  \Phi(g\cdot f)(x)
+    &= \bigl((g\cdot f)_1(x),\, (g\cdot f)_2(x)\bigr)
+       && \text{(definition of $\Phi$)}\\
+    &= \bigl(\pi_1\bigl(g f(g^{-1}x)\bigr),\,\pi_2\bigl(g f(g^{-1}x)\bigr)\bigr)
+       && \text{($\pi_i$ are the component projections)}\\
+    &= \bigl(g\,\pi_1(f(g^{-1}x)),\, g\,\pi_2(f(g^{-1}x))\bigr)
+       && \text{($\rho_g$ preserves $V_i$ and commutes with $\pi_i$)}\\
+    &= \bigl((g\cdot f_1)(x),\,(g\cdot f_2)(x)\bigr)
+       && \text{(definition of the $G$-action on $\mathrm{Map}(X,V_i)$)}\\
+    &= (g\cdot (f_1,f_2))(x)
+       && \text{(componentwise action on the direct sum).}
+  \end{aligned}\;}
+\]
+Thus $\Phi(g\cdot f)=g\cdot \Phi(f)$, i.e.\ $\Phi$ is a $G$-homomorphism.
+Combining the two parts, $\Phi$ is a $G$-isomorphism.
+\end{proof}
+
+\begin{proposition}[= Proposition~2.30]
+Let $X=X_1\sqcup X_2$ where $X_1,X_2\subseteq X$ are closed under the action of $G$.
+Then there is a $G$-isomorphism
+\[
+  \mathrm{Map}(X,V)\;\cong\; \mathrm{Map}(X_1,V)\ \oplus\ \mathrm{Map}(X_2,V).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $j_1:X_1\hookrightarrow X$ and $j_2:X_2\hookrightarrow X$ be the inclusions (they are $G$-maps).
+Given $f:X\to V$, define $f_k:X\to V$ by
+\[
+  f_k(x)\;=\;
+  \begin{cases}
+    f(x),& x\in X_k,\\
+    0,& \text{otherwise}
+  \end{cases}
+  \qquad (k=1,2).
+\]
+Define
+\[
+  \Phi:\mathrm{Map}(X,V)\longrightarrow \mathrm{Map}(X_1,V)\oplus \mathrm{Map}(X_2,V),\qquad
+  f\longmapsto (f_1|_{X_1},f_2|_{X_2}),
+\]
+and its inverse
+\[
+  \Psi:\mathrm{Map}(X_1,V)\oplus \mathrm{Map}(X_2,V)\to \mathrm{Map}(X,V),\qquad
+  (h_1,h_2)\longmapsto \bigl(x\mapsto h_1(x)\mathbf{1}_{X_1}(x)+h_2(x)\mathbf{1}_{X_2}(x)\bigr).
+\]
+Both are linear, mutually inverse, and $G$-equivariant because $X_k$ are $G$-stable, which gives
+$(g\cdot f)_k=g\cdot f_k$ and hence $g\cdot(f_1+f_2)=g\cdot f_1+g\cdot f_2$.
+Therefore $\Phi$ is a $G$-isomorphism.
+\end{proof}
+%===============================
+
+% =========================
+% 3. Characters and class functions
+% =========================
+\section{Characters and class functions on a finite group}
+
+\begin{definition}
+Let $\rho: G \to \GL_{\C}(V)$ be a finite-dimensional complex representation.
+\begin{itemize}
+  \item[(i)] The \emph{character of $g$ in the representation $(G,\rho)$} is the complex number
+  \[
+    \chi_{\rho}(g) := \tr\big(\rho(g)\big)\in\C .
+  \]
+  \item[(ii)] The \emph{character of the representation $(G,\rho)$} is the function
+  \[
+    \chi_{\rho}: G \longrightarrow \C,\qquad
+    g \longmapsto \chi_{\rho}(g)=\tr\big(\rho(g)\big).
+  \]
+\end{itemize}
+We often write $\chi$ instead of $\chi_{\rho}$ when the representation is clear from context.
+\end{definition}
+
+
+Let $G$ be a finite group and let $\rho:G\to \mathrm{GL}(V)$ be a finite dimensional complex representation with $\dim_{\C}V=n$.
+For $g\in G$ write $\rho_g:=\rho(g):V\to V$.
+\emph{The character} of $\rho$ is the map $\chi_\rho:G\to\C$ defined by
+\[
+\chi_\rho(g):=\mathrm{tr}(\rho_g).
+\]
+
+\begin{definition}
+A function $\theta:G\to\C$ is a \emph{class function} if for all $g,h\in G$ one has
+\[
+\theta(hgh^{-1})=\theta(g).
+\]
+Equivalently, $\theta$ is constant on each conjugacy class of $G$.
+\end{definition}
+
+\begin{proposition}
+For all $g,h\in G$,
+\[
+\chi_\rho(hgh^{-1})=\chi_\rho(g),
+\]
+so $\chi_\rho:G\to\C$ is a class function.
+\end{proposition}
+
+\begin{proof}
+Since $\rho$ is a group homomorphism, $\rho_{hgh^{-1}}=\rho_h\,\rho_g\,\rho_{h^{-1}}=\rho_h\circ\rho_g\circ\rho_h^{-1}$.
+Hence
+\[
+\chi_\rho(hgh^{-1})=\mathrm{tr}(\rho_h\circ\rho_g\circ\rho_h^{-1}).
+\]
+Now use the \emph{cyclicity of trace}: for any endomorphisms $A,B,C$ of a finite dimensional complex vector space,
+$\mathrm{tr}(ABC)=\mathrm{tr}(BCA)=\mathrm{tr}(CAB)$.
+Applying this with $A=\rho_h$, $B=\rho_g$, $C=\rho_h^{-1}$ gives
+\[
+\mathrm{tr}(\rho_h\rho_g\rho_h^{-1})=\mathrm{tr}(\rho_g\rho_h^{-1}\rho_h)=\mathrm{tr}(\rho_g I)=\mathrm{tr}(\rho_g)=\chi_\rho(g),
+\]
+because $\rho_h^{-1}\rho_h=I$. This proves the claim.
+\end{proof}
+
+\begin{example}[Permutation character of $S_3$]
+Let $G=S_3$ act on the set $\{1,2,3\}$ in the usual way, and let $V=\C[\{1,2,3\}]$ with basis $e_1,e_2,e_3$ and action
+$\sigma\cdot e_j=e_{\sigma(j)}$.
+Then $[(13)]$, $[(132)]$, etc.\ are the corresponding permutation matrices, and taking traces yields
+\[
+\chi_\rho(1)=3,\qquad \chi_\rho(12)=\chi_\rho(23)=\chi_\rho(13)=1,\qquad
+\chi_\rho(123)=\chi_\rho(132)=0.
+\]
+\end{example}
+
+\begin{theorem}
+For each $g\in G$ there is a basis $v=\{v_1,\dots,v_n\}$ of $V$ consisting of eigenvectors of $\rho_g$.
+\end{theorem}
+
+\begin{proof}
+Let $d=|g|$. Then $(\rho_g)^d=\rho_{g^d}=\rho_e=I$, so $\rho_g$ satisfies the polynomial $X^d-1$.
+Over $\C$ this polynomial splits with distinct roots. By the standard diagonalization criterion
+(“if a linear operator satisfies a split polynomial with no repeated roots, then it is diagonalizable”),
+$\rho_g$ is diagonalizable, so $V$ has a basis of eigenvectors of $\rho_g$.
+\end{proof}
+
+\begin{corollary}
+All eigenvalues of $\rho_g$ are $d$th roots of unity (where $d=|g|$). In particular, each eigenvalue $\lambda$ satisfies $|\lambda|=1$.
+\end{corollary}
+
+\begin{corollary}
+For any $g\in G$, if $\lambda_1,\dots,\lambda_r$ are the eigenvalues of $\rho_g$ (with multiplicity and $r=\dim V$), then
+\[
+\chi_\rho(g)=\sum_{j=1}^r \lambda_j.
+\]
+Moreover,
+\[
+|\chi_\rho(g)|=\Bigl|\sum_{j=1}^r\lambda_j\Bigr|\ \le\ \sum_{j=1}^r|\lambda_j|\ =\ r\ =\ \chi_\rho(e).
+\]
+\end{corollary}
+
+\begin{proof}[Explanation of the inequality]
+The first inequality is the triangle inequality in $\C$; the equality $\sum|\lambda_j|=r$ uses $|\lambda_j|=1$
+(from the previous corollary). Finally, $\chi_\rho(e)=\mathrm{tr}(\rho_e)=\mathrm{tr}(I)=\dim V=r$.
+\end{proof}
+
+% -----------------------------------------
+% Conjugation-invariant functions
+% -----------------------------------------
+\subsection*{Class functions as invariants for the conjugation action}
+
+Let $G_c$ denote $G$ as a $G$-set under conjugation $g\cdot x:=gxg^{-1}$.
+Let $\Map(G_c,\C)$ be the space of all complex-valued functions on $G$, with the induced $G$-action
+\[
+(g\cdot \alpha)(x):=\alpha(g^{-1}xg)\qquad (\alpha\in\Map(G_c,\C),\ x\in G,\ g\in G).
+\]
+Then the $G$-invariants $\Map(G_c,\C)^G$ are exactly the class functions.
+
+\begin{proposition}
+The $\C$-vector space $\Map(G_c,\C)^G$ has a basis given by the characteristic functions $\Delta_C:G\to\C$ of conjugacy classes $C\subset G$, i.e.
+\[
+\Delta_C(x)=\begin{cases}1,&x\in C,\\ 0,&x\notin C.\end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\{\delta_x\}_{x\in G}$ be the delta-basis of $\Map(G_c,\C)$, where $\delta_x(y)=1$ if $y=x$ and $0$ otherwise.
+One checks directly from the action that $g\cdot\delta_x=\delta_{gxg^{-1}}$.
+Any $\alpha\in\Map(G_c,\C)$ has a unique expansion $\alpha=\sum_{x\in G}a_x\delta_x$.
+If $\alpha$ is $G$-invariant, then for each $g\in G$,
+\[
+g\cdot \alpha=\sum_{x\in G}a_x(g\cdot \delta_x)=\sum_{x\in G}a_x\delta_{gxg^{-1}}
+=\sum_{x\in G}a_{gxg^{-1}}\delta_x.
+\]
+\emph{Why the equalities hold:}
+the first equality is linearity of the $G$-action; the second uses $g\cdot\delta_x=\delta_{gxg^{-1}}$;
+the third is a change of index in the sum (rename the dummy index $x\mapsto gxg^{-1}$).
+$G$-invariance means $g\cdot\alpha=\alpha$ for all $g$, hence $a_{gxg^{-1}}=a_x$, so the coefficients are constant on each conjugacy class.
+Therefore $\alpha$ is a linear combination of the $\Delta_C$'s. Linear independence of the $\Delta_C$'s is immediate from disjoint supports.
+\end{proof}
+
+% =========================
+% 3.2 Properties of characters
+% =========================
+\section{Properties of characters}
+
+\begin{theorem}
+Let $G$ be a finite group with finite dimensional complex representations $\rho:G\to \mathrm{GL}(V)$ and $\sigma:G\to\mathrm{GL}(W)$.
+\begin{enumerate}
+\item[(a)] $\chi_\rho(e)=\dim V$ and, for all $g\in G$, $|\chi_\rho(g)|\le \chi_\rho(e)$.
+\item[(c)] If $\tau:G\to\mathrm{GL}(U)$ is $G$-isomorphic to the direct sum $\rho\oplus\sigma$, then $\chi_\tau=\chi_\rho+\chi_\sigma$,
+i.e.\ $\chi_\tau(g)=\chi_\rho(g)+\chi_\sigma(g)$ for each $g\in G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch]
+(a) We already established $\chi_\rho(e)=\dim V$ and the inequality
+$|\chi_\rho(g)|\le \chi_\rho(e)$ in the corollary above (triangle inequality + $|\lambda_j|=1$).
+
+(c) Choose a basis of $U$ adapted to the $G$-isomorphism $U\cong V\oplus W$.
+Then, for each $g$, the matrix of $\tau_g$ is block-diagonal with blocks $\rho_g$ and $\sigma_g$.
+Hence $\chi_\tau(g)=\mathrm{tr}(\tau_g)=\mathrm{tr}(\rho_g)+\mathrm{tr}(\sigma_g)=\chi_\rho(g)+\chi_\sigma(g)$.
+\end{proof}
+
+% -----------------------------------------
+% Additional explanation for conjugacy invariance of the character
+% -----------------------------------------
+\begin{remark}
+Why $\rho_{hgh^{-1}}=\rho_h\circ\rho_g\circ\rho_h^{-1}$ and $\chi_\rho(hgh^{-1})=\chi_\rho(g)$:
+homomorphism gives the first identity; cyclicity of trace lets us rotate factors inside the trace; finally
+$\rho_h^{-1}\rho_h=I$ collapses the product to $\rho_g$.
+\end{remark}
+
+% ---------- Section 3.3: Inner products of characters (augmented & Hom-only) ----------
+\subsection{Inner products of characters}
+
+In this section we discuss a way to compare characters using a scalar (Hermitian) inner product on the vector space of class functions $\CG = \mathrm{Map}(G,\C)^G$. Throughout we work over $\C$.
+
+We begin with the notion of a Hermitian inner product on a finite dimensional $\C$-vector space $V$.
+A function $(\,|\,):V\times V\to\C$ is called a \emph{Hermitian inner product} if for $v,v_1,v_2,w\in V$ and $z_1,z_2\in\C$ we have:
+\begin{align*}
+\text{(LLin)}\quad &(z_1v_1+z_2v_2\,|\,w)=z_1(v_1|w)+z_2(v_2|w),\\
+\text{(RLin)}\quad &(w\,|\,z_1v_1+z_2v_2)=\overline{z_1}(w|v_1)+\overline{z_2}(w|v_2),\\
+\text{(Symm)}\quad &(v|w)=\overline{(w|v)},\\
+\text{(PoDe)}\quad &0\le (v|v)\in\R,\ \text{ with equality iff } v=0.
+\end{align*}
+A set $\{v_1,\dots,v_k\}$ is \emph{orthonormal} if $(v_i|v_j)=\delta_{ij}$.
+
+\begin{definition}
+For $\alpha,\beta\in \CG$, define
+\[
+(\alpha\,|\,\beta)_G := \frac{1}{|G|}\sum_{g\in G}\alpha(g)\,\overline{\beta(g)}.
+\]
+\end{definition}
+
+\begin{proposition}
+The pairing $(\,|\,)_G$ is a Hermitian inner product on $\CG$.
+\end{proposition}
+
+\begin{proof}
+\emph{(Expanded checks of LLin, RLin, Symm that were previously stated as ``easily checked''.)}
+For LLin,
+\[
+(z_1\alpha_1+z_2\alpha_2\,|\,\beta)_G
+= \frac{1}{|G|}\sum_{g}\bigl(z_1\alpha_1(g)+z_2\alpha_2(g)\bigr)\overline{\beta(g)}
+= z_1(\alpha_1|\beta)_G+z_2(\alpha_2|\beta)_G,
+\]
+using distributivity in $\C$ and linearity of the finite sum. For RLin,
+\[
+(\alpha\,|\,z_1\beta_1+z_2\beta_2)_G
+= \frac{1}{|G|}\sum_{g}\alpha(g)\,\overline{z_1\beta_1(g)+z_2\beta_2(g)}
+= \overline{z_1}(\alpha|\beta_1)_G+\overline{z_2}(\alpha|\beta_2)_G,
+\]
+since complex conjugation is $\C$-antilinear. For Symm,
+\[
+(\alpha|\beta)_G
+= \frac{1}{|G|}\sum_{g}\alpha(g)\,\overline{\beta(g)}
+= \overline{\frac{1}{|G|}\sum_{g}\beta(g)\,\overline{\alpha(g)}}
+= \overline{(\beta|\alpha)_G}.
+\]
+For PoDe,
+\[
+(\alpha|\alpha)_G=\frac{1}{|G|}\sum_{g\in G}|\alpha(g)|^2\ge 0,
+\]
+and $(\alpha|\alpha)_G=0$ iff $\alpha(g)=0$ for all $g$, i.e. $\alpha=0$. Hence $(\,|\,)_G$ is a Hermitian inner product.
+\end{proof}
+
+Let $\rho:G\to \mathrm{GL}_\C(V)$ and $\theta:G\to \mathrm{GL}_\C(W)$ be finite-dimensional representations over $\C$.
+We recall that $\mathrm{Hom}_\C(V,W)$ is a $G$-representation via
+\[
+(g\cdot T):= \theta(g)\,T\,\rho(g)^{-1}\qquad(g\in G,\ T\in\mathrm{Hom}_\C(V,W)).
+\]
+Its subspace of $G$-fixed points equals the space of intertwiners $\mathrm{Hom}_G(V,W)$.
+
+\begin{proposition}\label{prop:inner-hom}
+\textbf{(Hom-only formulation)} With notation as above, let
+\[
+\varepsilon:=\frac{1}{|G|}\sum_{g\in G}(g\cdot)\in \mathrm{End}_\C\!\bigl(\mathrm{Hom}_\C(V,W)\bigr)
+\]
+be the averaging (Reynolds) operator, i.e. the projection onto $\mathrm{Hom}_G(V,W)$.
+Then
+\[
+(\chi_\theta\,|\,\chi_\rho)_G=\mathrm{tr}\,\varepsilon.
+\]
+\end{proposition}
+
+\begin{proof}\emph{(Hom-only proof; no tensor products used.)}
+Fix bases $\{w_1,\dots,w_r\}$ of $W$ and $\{v_1,\dots,v_s\}$ of $V$.
+For $1\le j\le r,\ 1\le i\le s$, let $E_{ji}\in\mathrm{Hom}_\C(V,W)$ be the rank-one map sending $v_i\mapsto w_j$ and $v_k\mapsto 0$ ($k\neq i$).
+The set $\{E_{ji}\}_{j,i}$ is a basis of $\mathrm{Hom}_\C(V,W)$.
+
+For each $g\in G$ the linear map $g\cdot$ acts by
+\[
+(g\cdot E_{ji})=\theta(g)\,E_{ji}\,\rho(g)^{-1}.
+\]
+Write the matrices of $\theta(g)$ and $\rho(g)^{-1}$ in the chosen bases as $(b_{\ell j})$ and $(a_{ki})$, respectively, i.e.
+$\theta(g)w_j=\sum_{\ell} b_{\ell j}w_\ell$, $\rho(g)^{-1}v_i=\sum_{k} a_{ki}v_k$.
+A direct computation shows
+\[
+(g\cdot E_{ji})=\sum_{\ell,k} b_{\ell j}a_{ki}\,E_{\ell k}.
+\]
+Hence the matrix of $g\cdot$ in the basis $\{E_{ji}\}$ is the Kronecker-style product $(b_{\ell j}a_{ki})_{(\ell,k),(j,i)}$, and its trace equals
+\[
+\mathrm{tr}(g\cdot)=\sum_{j,i} b_{jj}a_{ii}=\Bigl(\sum_{j}b_{jj}\Bigr)\Bigl(\sum_i a_{ii}\Bigr)=\mathrm{tr}\,\theta(g)\,\mathrm{tr}\,\rho(g)^{-1}.
+\]
+Choosing $V,W$ unitary (possible for finite groups over $\C$) gives $\rho(g)^{-1}=\rho(g)^{*}$ and $\mathrm{tr}\,\rho(g)^{-1}=\overline{\mathrm{tr}\,\rho(g)}=\overline{\chi_\rho(g)}$, hence
+\[
+\mathrm{tr}(g\cdot)=\chi_\theta(g)\,\overline{\chi_\rho(g)}.
+\]
+Averaging,
+\[
+\mathrm{tr}\,\varepsilon=\frac{1}{|G|}\sum_{g\in G}\mathrm{tr}(g\cdot)=\frac{1}{|G|}\sum_{g\in G}\chi_\theta(g)\,\overline{\chi_\rho(g)}=(\chi_\theta\,|\,\chi_\rho)_G,
+\]
+as claimed.
+\end{proof}
+
+\begin{corollary}\label{cor:schur-orth}
+If $\rho$ and $\theta$ are irreducible, then
+\[
+(\chi_\theta\,|\,\chi_\rho)_G=
+\begin{cases}
+1,& \text{if $\rho$ and $\theta$ are $G$-equivalent},\\
+0,& \text{otherwise.}
+\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+By Schur's Lemma, $\dim_\C\mathrm{Hom}_G(V,W)=1$ if $V\cong W$ and $0$ otherwise. Since $\varepsilon$ is the identity on $\mathrm{Hom}_G(V,W)$ and $0$ on its complement, $\mathrm{tr}\,\varepsilon=\dim_\C\mathrm{Hom}_G(V,W)$. Combine with Proposition~\ref{prop:inner-hom}.
+\end{proof}
+
+Thus a collection $\{\rho_1,\dots,\rho_r\}$ of pairwise non-isomorphic irreducible representations has characters $\{\chi_{\rho_1},\dots,\chi_{\rho_r}\}$ forming an orthonormal set in $\CG$, i.e.
+\[
+(\chi_{\rho_i}\,|\,\chi_{\rho_j})_G=\delta_{ij}.
+\]
+
+\begin{theorem}\label{thm:orthonormal-basis}
+The characters of all distinct inequivalent irreducible representations of $G$ form an orthonormal basis of $\CG$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\alpha\in\CG$ and $(\alpha\,|\,\chi_\rho)_G=0$ for every irreducible $\rho$. We prove $\alpha=0$.
+
+Define, for any representation $\rho:G\to\GL_\C(V)$, the linear map
+\[
+\rho_\alpha:V\to V,\qquad \rho_\alpha(v):=\sum_{g\in G}\alpha(g)\,\rho(g)v.
+\]
+We first check $G$-equivariance (hence $\rho_\alpha\in\mathrm{End}_G(V)$). For any $h\in G$ and $v\in V$,
+\begin{align*}
+\rho_\alpha(\rho(h)v)
+&=\sum_{g}\alpha(g)\,\rho(g)\rho(h)v
+&&\text{(definition of $\rho_\alpha$)}\\
+&=\sum_{g}\alpha(g)\,\rho(gh)v
+&&\text{(representation property $\rho(g)\rho(h)=\rho(gh)$)}\\
+&=\sum_{g'}\alpha(g'h^{-1})\,\rho(g')v
+&&\text{(reindex $g'=gh$ so $g=g'h^{-1}$)}\\
+&=\sum_{g'}\alpha(h^{-1}g'h)\,\rho(h^{-1}g'h)v
+&&\text{(insert $h^{-1}h=e$ inside the class function argument)}\\
+&=\rho(h)\sum_{g'}\alpha(h^{-1}g'h)\,\rho(g')v
+&&\text{(pull out $\rho(h)$ using $\rho(h)\rho(g')=\rho(hg')$)}\\
+&=\rho(h)\,\rho_\alpha(v)
+&&\text{(definition of $\rho_\alpha$ with conjugated argument).}
+\end{align*}
+Thus $\rho_\alpha$ commutes with $\rho(h)$ for all $h$, i.e. $\rho_\alpha\in\mathrm{End}_G(V)$.
+
+Now let $\rho$ be irreducible with $\dim_\C V=n$. By Schur's Lemma, $\rho_\alpha=\lambda\,\mathrm{Id}_V$ for some $\lambda\in\C$. Taking traces,
+\begin{align*}
+\mathrm{tr}\,\rho_\alpha
+&=\sum_{g}\alpha(g)\,\mathrm{tr}\,\rho(g)
+&&\text{(trace is linear)}\\
+&=\sum_{g}\alpha(g)\,\chi_\rho(g)
+&&\text{(definition of $\chi_\rho$)}\\
+&=|G|\cdot (\alpha\,|\,\chi_{\rho^*})_G
+&&\text{(since $\chi_{\rho^*}(g)=\overline{\chi_\rho(g)}$ and $(\,|\,)_G$ definition)}\\
+&=n\,\lambda
+&&\text{(because $\rho_\alpha=\lambda\,\mathrm{Id}_V$).}
+\end{align*}
+Hence
+\[
+\lambda=\frac{|G|}{n}\,(\alpha\,|\,\chi_{\rho^*})_G.
+\]
+If $(\alpha\,|\,\chi_\rho)_G=0$ for all irreducible $\rho$, then also $(\alpha\,|\,\chi_{\rho^*})_G=0$ for all irreducible $\rho$ (duals are irreducible), so $\rho_\alpha=0$ for every irreducible $\rho$.
+
+Since any representation decomposes as a direct sum of irreducibles, it follows that $\rho_\alpha=0$ for \emph{every} representation $\rho$.
+
+Apply this to the regular representation $\rho_{\mathrm{reg}}$ on $\C[G]$. For the basis vector $e\in G$ (the identity of $G$), we have
+\begin{align*}
+\rho_\alpha(e)
+&=\sum_{g}\alpha(g)\,\rho_{\mathrm{reg}}(g)e
+&&\text{(definition of $\rho_\alpha$)}\\
+&=\sum_{g}\alpha(g)\,g
+&&\text{(regular action: $g\cdot e=g$)}\\
+&=0
+&&\text{(since $\rho_\alpha=0$).}
+\end{align*}
+Therefore $\sum_{g}\alpha(g)g=0$ in the group algebra $\C[G]$, which implies $\alpha(g)=0$ for all $g$ (the group elements form a basis). Hence $\alpha=0$.
+
+Now for arbitrary $\alpha\in\CG$, define
+\[
+\alpha'=\alpha-\sum_{i=1}^{r}(\alpha\,|\,\chi_{\rho_i})_G\,\chi_{\rho_i},
+\]
+where $\{\rho_1,\dots,\rho_r\}$ is a complete set of pairwise non-isomorphic irreducibles. For each $k$,
+\begin{align*}
+(\alpha'\,|\,\chi_{\rho_k})_G
+&=(\alpha\,|\,\chi_{\rho_k})_G-\sum_{i=1}^{r}(\alpha\,|\,\chi_{\rho_i})_G\,(\chi_{\rho_i}\,|\,\chi_{\rho_k})_G
+&&\text{(inner product linearity in the first slot)}\\
+&=(\alpha\,|\,\chi_{\rho_k})_G-\sum_{i=1}^{r}(\alpha\,|\,\chi_{\rho_i})_G\,\delta_{ik}
+&&\text{(orthonormality from Cor.~\ref{cor:schur-orth})}\\
+&=0.
+\end{align*}
+By the first part, this forces $\alpha'=0$, so the $\chi_{\rho_i}$ span $\CG$ and are linearly independent; hence they form an orthonormal basis.
+\end{proof}
+
+\paragraph{Consequences for multiplicities.}
+Recall that any representation $V$ decomposes into irreducible $G$-subspaces
+$V=V_1\oplus\cdots\oplus V_m$.
+
+\begin{theorem}\label{thm:multiplicity}
+Let $V=V_1\oplus\cdots\oplus V_m$ be a decomposition into irreducibles and let $\rho:G\to\GL_\C(V)$ be the representation on $V$.
+If $\rho_k:G\to\GL_\C(V_k)$ is the representation on $V_k$, then
+\[
+(\chi_\rho\,|\,\chi_{\rho_k})_G
+\]
+equals the number of summands $V_j$ that are $G$-equivalent to $V_k$.
+More generally, if $W=W_1\oplus\cdots\oplus W_n$ decomposes into irreducibles with $\sigma_k:G\to\GL_\C(W_k)$ and $\sigma:G\to\GL_\C(W)$, then
+\[
+(\chi_\sigma\,|\,\chi_{\rho_k})_G=(\chi_{\rho_k}\,|\,\chi_\sigma)_G
+=\sum_{k}(\chi_\sigma\,|\,\chi_{\rho_k})_G
+=\sum_{\ell}(\chi_{\sigma_\ell}\,|\,\chi_\rho)_G,
+\]
+so $(\chi_\sigma\,|\,\chi_\rho)_G$ equals the total multiplicity with which the irreducibles in $W$ are $G$-equivalent to those in $V$ (counted either by $V$ or by $W$).
+\end{theorem}
+
+\medskip
+
+% ------------- An explicit ``explain all equalities'' block (as requested) -------------
+% (These two blocks correspond to the upper and lower chains of equalities in the third figure.)
+
+\paragraph{Explanation of the equalities in the G-linearity check of $\rho_\alpha$ (each step justified).}
+For any $h\in G$ and $v\in V$:
+\begin{align*}
+\rho_\alpha(\rho(h)v)
+&=\sum_{g}\alpha(g)\,\rho(g)\rho(h)v
+&&\text{(definition of $\rho_\alpha$)}\\
+&=\sum_{g}\alpha(g)\,\rho(gh)v
+&&\text{(homomorphism property $\rho(g)\rho(h)=\rho(gh)$)}\\
+&=\sum_{g'}\alpha(g'h^{-1})\,\rho(g')v
+&&\text{(reindex $g'=gh$ so $g=g'h^{-1}$)}\\
+&=\sum_{g'}\alpha(h^{-1}g'h)\,\rho(g')v
+&&\text{(since $\alpha$ is a class function: $\alpha(x)=\alpha(h^{-1}xh)$)}\\
+&=\rho(h)\sum_{g'}\alpha(h^{-1}g'h)\,\rho(g')v
+&&\text{(pull out $\rho(h)$ using $\rho(h)\rho(g')=\rho(hg')$)}\\
+&=\rho(h)\,\rho_\alpha(v)
+&&\text{(definition of $\rho_\alpha$ again).}
+\end{align*}
+
+\paragraph{Explanation of the equalities leading to $\lambda=\dfrac{|G|}{\dim_\C V}(\alpha\,|\,\chi_{\rho^*})_G$.}
+With $\rho_\alpha=\lambda\,\mathrm{Id}_V$ for irreducible $\rho$:
+\begin{align*}
+\mathrm{tr}\,\rho_\alpha
+&=\sum_{g}\alpha(g)\,\mathrm{tr}\,\rho(g)
+&&\text{(trace is linear and $\rho_\alpha=\sum_g \alpha(g)\rho(g)$)}\\
+&=\sum_{g}\alpha(g)\,\chi_\rho(g)
+&&\text{(definition of character)}\\
+&=|G|\cdot(\alpha\,|\,\chi_{\rho^*})_G
+&&\text{(since $\chi_{\rho^*}(g)=\overline{\chi_\rho(g)}$ and by the inner product)}\\
+&=\lambda\,\mathrm{tr}(\mathrm{Id}_V)=\lambda\,\dim_\C V
+&&\text{(trace of a scalar multiple of the identity).}
+\end{align*}
+Solving for $\lambda$ yields the claimed formula.
+
+\paragraph{Explanation of the equalities in the regular-representation argument.}
+In the regular representation $\rho_{\mathrm{reg}}$ on $\C[G]$:
+\begin{align*}
+\rho_\alpha(e)
+&=\sum_{g}\alpha(g)\,\rho_{\mathrm{reg}}(g)e
+&&\text{(definition of $\rho_\alpha$)}\\
+&=\sum_{g}\alpha(g)\,g
+&&\text{(regular action: $g\cdot e=g$)}\\
+&=0
+&&\text{(because $\rho_\alpha=0$ for the regular representation if $(\alpha\,|\,\chi_\rho)_G=0$ for all irreducible $\rho$).}
+\end{align*}
+Since $\{g\}_{g\in G}$ is a basis of $\C[G]$, it follows that each coefficient $\alpha(g)$ is zero.
+\medskip
+% ---------- End of Section 3.3 ----------
+
+\subsection{Character tables}\label{subsec:char-tables}
+
+\begin{definition}[Character table of a finite group]
+Let $G$ be a finite group. List the conjugacy classes as $C_1,\dots,C_r$ and choose
+representatives $c_j\in C_j$. Let $\chi_1,\dots,\chi_r$ be the distinct irreducible
+complex characters of $G$. The \emph{character table} of $G$ is the $r\times r$ array
+whose $(i,j)$-entry is $\chi_i(c_j)$:
+\[
+\begin{array}{c|cccc}
+   & c_1 & c_2 & \cdots & c_r\\\hline
+\chi_1 & \chi_1(c_1) & \chi_1(c_2) & \cdots & \chi_1(c_r)\\
+\chi_2 & \chi_2(c_1) & \chi_2(c_2) & \cdots & \chi_2(c_r)\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+\chi_r & \chi_r(c_1) & \chi_r(c_2) & \cdots & \chi_r(c_r)
+\end{array}
+\]
+Conventionally $c_1=e$ and $\chi_1$ is the trivial character.
+\end{definition}
+
+\begin{remark}[Why the first column equals the dimensions]
+If $\rho_i:G\to \GL(V_i)$ affords $\chi_i$, then
+\[
+\chi_i(e)=\tr(\rho_i(e))=\tr(\Id_{V_i})=\dim_{\C}V_i,
+\]
+since $\rho_i(e)=\Id_{V_i}$ for any representation. Hence the first column of the
+character table records the dimensions of irreducible representations.
+\end{remark}
+
+\begin{proposition}\label{prop:irred-iff-innerprod-1}
+If $\rho:G\to \GL_{\C}(V)$ is a non-zero representation, then $V$ is irreducible
+iff $(\chi_\rho\mid \chi_\rho)=1$.
+\end{proposition}
+
+\begin{proof}
+Write $V\simeq \bigoplus_{j=1}^{r} n_j V_j$ with $V_j$ inequivalent irreducibles and
+characters $\chi_j$. Then $\chi_\rho=\sum_j n_j\chi_j$. Using the standard inner
+product on class functions $(\alpha\mid\beta)=\frac1{|G|}\sum_{g\in G}\alpha(g)\overline{\beta(g)}$ and orthonormality
+$(\chi_i\mid\chi_j)=\delta_{ij}$, we compute
+\[
+(\chi_\rho\mid\chi_\rho)
+= \Bigl(\sum_i n_i\chi_i \,\Bigm|\, \sum_j n_j\chi_j\Bigr)
+= \sum_{i,j} n_i n_j (\chi_i\mid\chi_j)
+= \sum_j n_j^2.
+\]
+Hence $(\chi_\rho\mid\chi_\rho)=1$ iff exactly one $n_k=1$ and all others $0$, i.e. $V\simeq V_k$ is irreducible.
+\end{proof}
+
+\begin{theorem}\label{thm:regular-decomp}
+Let $\chi_1,\dots,\chi_r$ be the distinct irreducible characters of $G$ and
+let $\chi_{\mathrm{reg}}$ be the character of the regular representation on $\C[G]$.
+Then:
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Every irreducible occurs in $\C[G]$, equivalently $(\chi_{\mathrm{reg}}\mid \chi_j)\neq 0$ for all $j$.
+\item The multiplicity of $V_j$ in $\C[G]$ equals $\chi_j(e)$, i.e.
+\[
+n_j=(\chi_{\mathrm{reg}}\mid \chi_j)=\chi_j(e).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+It is classical that
+\[
+\chi_{\mathrm{reg}}(g)=\begin{cases}|G|,& g=e,\\ 0,& g\neq e.\end{cases}
+\]
+Therefore
+\[
+(\chi_{\mathrm{reg}}\mid \chi_j)=\frac1{|G|}\sum_{g\in G}\chi_{\mathrm{reg}}(g)\overline{\chi_j(g)}
+=\frac1{|G|}\,\chi_{\mathrm{reg}}(e)\,\overline{\chi_j(e)}
+=\overline{\chi_j(e)}.
+\]
+Thus $n_j=(\chi_{\mathrm{reg}}\mid \chi_j)=\chi_j(e)>0$, proving both claims.
+\end{proof}
+
+\begin{corollary}\label{cor:sum-nj2}
+$|G|=\sum_{j=1}^{r} \chi_j(e)^2=\sum_{j=1}^{r} n_j^2.$
+\end{corollary}
+
+\begin{proposition}\label{prop:nj-divides-G}
+For each irreducible character $\chi_j$, the integer $n_j=\chi_j(e)$ divides $|G|$.
+\end{proposition}
+
+\begin{theorem}[Row and column orthogonality]\label{thm:row-col-orth}
+Let $g_1,\dots,g_r$ be representatives of the conjugacy classes and $C_G(g_k)$ their centralizers.
+\begin{enumerate}\setlength\itemsep{2pt}
+\item[(a)] \textbf{Row orthogonality:} For $1\le i,j\le r$,
+\[
+\sum_{k=1}^{r} \frac{\chi_i(g_k)\,\overline{\chi_j(g_k)}}{|C_G(g_k)|}=\delta_{ij}.
+\]
+\item[(b)] \textbf{Column orthogonality:} For $1\le s,t\le r$,
+\[
+\sum_{j=1}^{r} \frac{\chi_j(g_s)\,\overline{\chi_j(g_t)}}{|C_G(g_s)|}=\delta_{st}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Starting from $(\chi_i\mid\chi_j)=\frac1{|G|}\sum_{g\in G}\chi_i(g)\overline{\chi_j(g)}$, partition $G$ by conjugacy classes:
+\[
+\frac1{|G|}\sum_{g\in G}\chi_i(g)\overline{\chi_j(g)}
+= \frac1{|G|}\sum_{k=1}^{r}\ \sum_{g\in C_k}\chi_i(g)\overline{\chi_j(g)}
+\quad\text{(reason: disjoint union over classes)}.
+\]
+Characters are class functions, so $\chi_i(g)=\chi_i(g_k)$ for $g\in C_k$; and $|C_k|=|G|/|C_G(g_k)|$, hence
+\[
+= \frac1{|G|}\sum_{k=1}^{r}\Bigl(\frac{|G|}{|C_G(g_k)|}\Bigr)\chi_i(g_k)\overline{\chi_j(g_k)}
+\quad\text{(reason: constant on a class and class size)}.
+\]
+Thus
+\[
+(\chi_i\mid\chi_j)=\sum_{k=1}^{r}\frac{\chi_i(g_k)\overline{\chi_j(g_k)}}{|C_G(g_k)|}.
+\]
+Since $(\chi_i\mid\chi_j)=\delta_{ij}$, the displayed sum equals $\delta_{ij}$.
+
+\medskip
+(b) Define $\psi_s:G\to \C$ by $\psi_s(g)=1$ if $g$ is conjugate to $g_s$, and $0$ otherwise.
+By Theorem~3.15 (characters of irreducibles form an orthonormal basis of class functions)
+there exist $\lambda_k\in\C$ such that
+\[
+\psi_s=\sum_{k=1}^{r}\lambda_k\chi_k.
+\]
+Taking inner products with $\chi_j$ gives
+\[
+\lambda_j=(\psi_s\mid \chi_j)
+= \frac1{|G|}\sum_{g\in G}\psi_s(g)\overline{\chi_j(g)}
+\quad\text{(reason: definition of inner product)}.
+\]
+Only the class of $g_s$ contributes; its size is $|G|/|C_G(g_s)|$, so
+\[
+\lambda_j=\frac1{|G|}\cdot \frac{|G|}{|C_G(g_s)|}\ \overline{\chi_j(g_s)}
+= \frac{\overline{\chi_j(g_s)}}{|C_G(g_s)|}
+\quad\text{(reason: $\psi_s=\mathbf{1}_{\text{class}(g_s)}$ and characters are constant on classes)}.
+\]
+Evaluate $\psi_s$ at $g_t$:
+\[
+\delta_{st}=\psi_s(g_t)
+=\sum_{j=1}^{r}\lambda_j\,\chi_j(g_t)
+= \sum_{j=1}^{r}\frac{\overline{\chi_j(g_s)}\,\chi_j(g_t)}{|C_G(g_s)|}
+\quad\text{(reason: substitute $\lambda_j$ and linearity)}.
+\]
+Replacing $t$ by $s$ and conjugating the last identity yields the stated column formula.
+\end{proof}
+
+% =========================
+
+% (place BEFORE the S_3 character table; move the S_3 example to the end)
+% =========================
+
+\subsection{General facts on irreducible degrees and character tables}
+
+We recall several standard constraints that are useful when determining the character table of a finite group.
+A convenient reference for the philosophy of ``determining as much as possible before writing the table'' is:
+
+
+\begin{fact}[Sum of squares of degrees]\label{fact:sumsq}
+Let $G$ be a finite group and let $\Irr(G)=\{\chi_1,\dots,\chi_r\}$ be the irreducible complex characters of $G$.
+Write $d_i:=\chi_i(e)$ for the degree of $\chi_i$. Then
+\[
+\sum_{i=1}^r d_i^2 = |G|.
+\]
+\end{fact}
+
+\begin{proof}
+Let $\mathbb{C}[G]$ be the regular representation of $G$. Over $\mathbb{C}$ it decomposes as
+\[
+\mathbb{C}[G]\;\cong\;\bigoplus_{i=1}^r d_i\, V_i,
+\]
+where $V_i$ affords $\chi_i$ and $d_i=\dim(V_i)$. Taking dimensions yields
+\[
+|G|=\dim(\mathbb{C}[G])=\sum_{i=1}^r d_i\cdot \dim(V_i)=\sum_{i=1}^r d_i^2.
+\]
+\end{proof}
+
+\begin{fact}[Number of irreducibles equals number of conjugacy classes]\label{fact:classes}
+The number $r=|\Irr(G)|$ equals the number of conjugacy classes of $G$.
+\end{fact}
+
+\begin{proof}
+Let $\Class(G)$ be the $\mathbb{C}$-vector space of class functions $f:G\to\mathbb{C}$ (functions constant on conjugacy classes).
+Then $\dim_{\mathbb{C}}\Class(G)$ equals the number of conjugacy classes of $G$.
+On the other hand, the irreducible characters form an orthonormal basis of $\Class(G)$ under the inner product
+\[
+\langle f,g\rangle=\frac{1}{|G|}\sum_{x\in G} f(x)\overline{g(x)}.
+\]
+Hence $\dim_{\mathbb{C}}\Class(G)=|\Irr(G)|=r$.
+\end{proof}
+
+\begin{fact}[Degree divides group order]\label{fact:divides}
+If $\chi\in\Irr(G)$ has degree $d=\chi(e)$, then $d$ divides $|G|$.
+\end{fact}
+
+\begin{proof}
+Fix $\chi\in\Irr(G)$ of degree $d$. A standard consequence of column orthogonality is that $\frac{|G|}{d}$ is an algebraic integer.
+(Indeed, column orthogonality implies that the central primitive idempotents of $\mathbb{C}[G]$ have coefficients in
+$\frac{d}{|G|}\mathbb{Z}[\{\chi(g)\}]$, and character values are algebraic integers; hence $\frac{|G|}{d}$ is an algebraic integer.)
+But $\frac{|G|}{d}\in\mathbb{Q}$, so the only way it can be an algebraic integer is to be an integer.
+Therefore $\frac{|G|}{d}\in\mathbb{Z}$, i.e.\ $d\mid |G|$.
+\end{proof}
+
+\subsection{Abelianization and one-dimensional representations}
+
+\begin{definition}[Commutator and commutator subgroup]
+For $g,h\in G$ the \emph{commutator} is
+\[
+[g,h]:=g^{-1}h^{-1}gh.
+\]
+The \emph{commutator subgroup} (or \emph{derived subgroup}) is the subgroup
+\[
+[G,G]:=\langle [g,h]\mid g,h\in G\rangle.
+\]
+\end{definition}
+
+\begin{definition}[Abelianization]
+The \emph{abelianization} of $G$ is the quotient group
+\[
+G^{\mathrm{ab}}:=G/[G,G].
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:1dim}
+The number of non-isomorphic one-dimensional complex representations of a finite group $G$
+is equal to $|G^{\mathrm{ab}}|=|G/[G,G]|$.
+\end{theorem}
+
+\begin{proof}
+Let $\rho:G\to \mathbb{C}^\times$ be a one-dimensional representation.
+Since $\mathbb{C}^\times$ is abelian, we have $\rho([g,h])=1$ for all $g,h\in G$, hence $[G,G]\subseteq \ker(\rho)$.
+Therefore $\rho$ factors through the quotient map $\pi:G\to G/[G,G]$:
+there exists a homomorphism $\overline{\rho}:G/[G,G]\to \mathbb{C}^\times$ such that $\rho=\overline{\rho}\circ \pi$.
+
+Conversely, any homomorphism $\overline{\rho}:G/[G,G]\to \mathbb{C}^\times$ gives a one-dimensional representation
+$\rho=\overline{\rho}\circ \pi$ of $G$. Thus, one-dimensional representations of $G$ are in bijection with one-dimensional
+representations of the finite abelian group $G/[G,G]$.
+
+Finally, for a finite abelian group $A$, the irreducible representations are all one-dimensional, and their number equals
+the number of conjugacy classes of $A$, which is $|A|$. Applying this to $A=G/[G,G]$ yields the claim.
+\end{proof}
+
+\begin{fact}[One-dimensional representations and abelianization]\label{fact:abel}
+The number of occurrences of $1$ among the degrees of irreducible representations of $G$
+equals $|G^{\mathrm{ab}}|$.
+\end{fact}
+
+\begin{proof}
+This is immediate from Theorem~\ref{thm:1dim} since irreducible one-dimensional representations are precisely those with degree $1$.
+\end{proof}
+
+\subsection{A useful bound involving the center}
+
+\begin{lemma}\label{lem:center_scalar}
+Let $\chi\in\Irr(G)$ have degree $d=\chi(e)$ and let $z\in Z(G)$. Then
+\[
+\chi(z)=\varepsilon\, d
+\]
+for some root of unity $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho:G\to GL(V)$ afford $\chi$. For any $g\in G$, $z\in Z(G)$ implies $\rho(z)\rho(g)=\rho(g)\rho(z)$.
+By Schur's Lemma, $\rho(z)=\lambda\,\mathrm{Id}_V$ for some $\lambda\in\mathbb{C}$.
+Hence $\chi(z)=\mathrm{Tr}(\rho(z))=\mathrm{Tr}(\lambda\,\mathrm{Id}_V)=\lambda\, d$.
+Since $G$ is finite, $z$ has finite order, so $\rho(z)$ has finite order and thus $\lambda$ is a root of unity.
+\end{proof}
+
+\begin{fact}[Center bound]\label{fact:centerbound}
+Let $d$ be the degree of an irreducible representation of $G$. Then
+\[
+d^2 \le |G/Z(G)|.
+\]
+\end{fact}
+
+\begin{proof}
+Let $\chi\in\Irr(G)$ have degree $d$. By Lemma~\ref{lem:center_scalar}, for every $z\in Z(G)$ we have $|\chi(z)|=d$.
+Using the orthogonality relation $\sum_{g\in G}|\chi(g)|^2=|G|$, we obtain
+\[
+|G|=\sum_{g\in G}|\chi(g)|^2 \;\ge\; \sum_{z\in Z(G)}|\chi(z)|^2 \;=\; |Z(G)|\, d^2.
+\]
+Therefore $d^2 \le \frac{|G|}{|Z(G)|}=|G/Z(G)|$.
+\end{proof}
+
+
+% ============================================================
+
+% ============================================================
+
+\subsection{Example: determination of the character table of $S_3$}\label{subsec:S3}
+
+We illustrate how the preceding constraints and orthogonality relations allow us to determine the character table of $S_3$
+with minimal explicit construction of representations.
+
+\paragraph{Conjugacy classes.}
+In $S_3$ there are three conjugacy classes:
+\[
+C_1=\{e\}\quad(\text{size }1),\qquad
+C_2=\{\text{3-cycles}\}\quad(\text{size }2),\qquad
+C_3=\{\text{transpositions}\}\quad(\text{size }3).
+\]
+We will use the representatives $e$, $(123)$, and $(12)$.
+
+\paragraph{Step 1: determine the degrees.}
+By Fact~\ref{fact:classes}, $S_3$ has exactly three irreducible characters, say $\chi_1,\chi_2,\chi_3$ with degrees
+$d_i=\chi_i(e)$.
+By Fact~\ref{fact:sumsq},
+\[
+d_1^2+d_2^2+d_3^2=|S_3|=6,
+\]
+and the only solution in positive integers is
+\[
+(d_1,d_2,d_3)=(1,1,2).
+\]
+Moreover, by Theorem~\ref{thm:1dim}, the number of one-dimensional representations equals
+$|S_3^{\mathrm{ab}}|=|S_3/[S_3,S_3]|$; since $[S_3,S_3]=A_3$ and $S_3/A_3\cong C_2$,
+there are exactly two one-dimensional irreducible characters: the trivial character and the sign character.
+
+\paragraph{Step 2: fill in the one-dimensional rows.}
+Let $\chi_1$ be the trivial character, so $\chi_1(g)=1$ for all $g$.
+Let $\chi_2$ be the sign character, so $\chi_2(g)=1$ on even permutations (hence on $e$ and on $(123)$)
+and $\chi_2(g)=-1$ on odd permutations (hence on $(12)$). Thus
+\[
+\chi_1:\ (1,1,1),\qquad \chi_2:\ (1,1,-1)
+\]
+in the order of classes $(e),(123),(12)$.
+
+\paragraph{Step 3: determine the remaining row by orthogonality.}
+Let $\chi_3$ be the remaining irreducible character of degree $2$.
+Write
+\[
+\chi_3(e)=2,\qquad \chi_3((123))=b,\qquad \chi_3((12))=a.
+\]
+Row orthogonality with $\chi_1$ gives $\langle \chi_3,\chi_1\rangle=0$, i.e.
+\[
+\frac{1}{6}\bigl(1\cdot 2 + 2\cdot b + 3\cdot a\bigr)=0
+\quad\Longleftrightarrow\quad
+2+2b+3a=0.
+\]
+Row orthogonality with $\chi_2$ gives $\langle \chi_3,\chi_2\rangle=0$, i.e.
+\[
+\frac{1}{6}\bigl(1\cdot 2 + 2\cdot b + 3\cdot (-a)\bigr)=0
+\quad\Longleftrightarrow\quad
+2+2b-3a=0.
+\]
+Subtracting yields $6a=0$, hence $a=0$, and then $2+2b=0$ gives $b=-1$.
+Therefore $\chi_3$ is determined as $(2,-1,0)$ on $(e),(123),(12)$.
+
+\paragraph{Character table of $S_3$.}
+The first column lists the degrees $d_i=\chi_i(e)$ (equivalently, the dimensions of the irreducible representations).
+\[
+\begin{array}{c|ccc}
+ & e & (12) & (123)\\ \hline
+\chi_1 & 1 & 1 & 1\\
+\chi_2 & 1 & -1 & 1\\
+\chi_3 & 2 & 0 & -1
+\end{array}
+\]
+
+% --- 3.4. Character tables (S_3 worked example) ---
+\subsection*{Example: the character table of \(S_3\) and a decomposition of the regular representation}
+
+For the symmetric group \(S_3\) we have the following character table, whose columns are indexed by the conjugacy classes \(\{e\}\), \(\{(12),(13),(23)\}\), and \(\{(123),(132)\}\) with class representatives \(e\), \((12)\), and \((123)\), respectively:
+\[
+\begin{array}{c|ccc}
+   & e & (12) & (123)\\\hline
+\chi_{1} & 1 & 1 & 1\\
+\chi_{2} & 1 & -1 & 1\\
+\chi_{3} & 2 & 0 & -1
+\end{array}
+\]
+
+The representations corresponding to the characters \(\chi_j\) will be discussed later. Once the character table of a finite group \(G\) is known, any finite-dimensional representation \(\rho\) on \(V\) can be decomposed into irreducible constituents, because if the distinct irreducibles have characters \(\chi_1,\dots,\chi_r\), then
+\[
+V \cong n_1 V_1 \oplus \cdots \oplus n_r V_r,
+\]
+where \(n_j V_j \cong \underbrace{V_j\oplus\cdots\oplus V_j}_{n_j\ \text{copies}}\) is a \(G\)-subspace isomorphic to the direct sum of \(n_j\) copies of the irreducible corresponding to \(\chi_j\); by Theorem~3.16 the multiplicity is
+\[
+n_j = \langle \chi_\rho \mid \chi_j\rangle .
+\]
+The non–negative integer \(n_j\) is called the \emph{multiplicity} of the irreducible \(V_j\) in \(V\).
+
+\begin{example}[Decomposing the regular representation of \(S_3\)]
+Assume the above character table for \(S_3\) is correct, and let \(\rho=\rho_{\mathrm{reg}}\) be the regular representation of \(S_3\) on the vector space \(V=\mathbb{C}[S_3]\). Take as a basis of \(V\) the elements of \(S_3\). For \(\sigma\in S_3\) the linear map \(\rho_\sigma\) acts by left multiplication, so
+\[
+\rho_\sigma(\tau)=\sigma\tau\qquad(\tau\in S_3).
+\]
+Hence the matrix \([\rho_\sigma]\) relative to this basis has exactly one \(1\) in each column and zeros elsewhere; in particular, when \(\sigma=e\) we get the \(6\times6\) identity matrix, while for \(\sigma\neq e\) the matrix has zero trace. Therefore the character \(\chi\) of the regular representation is
+\[
+\chi(\sigma)=\operatorname{tr}[\rho_\sigma]=
+\begin{cases}
+6,& \sigma=e,\\
+0,& \sigma\neq e.
+\end{cases}
+\]
+
+Using the inner product on class functions we compute the multiplicities:
+\[
+\begin{aligned}
+\langle \chi_\rho \mid \chi_1\rangle
+&=\frac{1}{6}\sum_{\sigma\in S_3}\chi_\rho(\sigma)\,\overline{\chi_1(\sigma)}
+=\frac{1}{6}\cdot 6 = 1,\\[2mm]
+\langle \chi_\rho \mid \chi_2\rangle
+&=\frac{1}{6}\sum_{\sigma\in S_3}\chi_\rho(\sigma)\,\overline{\chi_2(\sigma)}
+=\frac{1}{6}\cdot 6 = 1,\\[2mm]
+\langle \chi_\rho \mid \chi_3\rangle
+&=\frac{1}{6}\sum_{\sigma\in S_3}\chi_\rho(\sigma)\,\overline{\chi_3(\sigma)}
+=\frac{1}{6}\bigl(6\times 2\bigr)=2.
+\end{aligned}
+\]
+Consequently,
+\[
+\mathbb{C}[S_3]\ \cong\ V_1\ \oplus\ V_2\ \oplus\ 2\,V_3.
+\]
+\end{example}
+
+\noindent In fact, the \(2\)-dimensional representation \(V_3\) has already appeared earlier; it is readily checked that its character is \(\chi_3\).
+
+
+
+\section{Group Representation and Burnside Theorem}
+
+The proof in this section uses arithmetic information carried by character values.
+The general strategy is standard in character theory; Steinberg's text
+\cite{steinberg2012} was consulted as a reference.  The presentation below is
+organized around the four steps needed here: algebraic integrality, central class
+sums, cyclotomic conjugation, and the final group-theoretic argument.
+
+\subsection{Arithmetic tools for character values}
+
+If a matrix represents an element of a finite group, all of its eigenvalues are
+roots of unity.  We therefore begin with the class of numbers that contains roots
+of unity and is stable under the operations used in character calculations.
+
+\begin{definition}[Algebraic integer]\label{def:alg-int}
+A complex number $\alpha$ is an \emph{algebraic integer} when there is a monic
+polynomial
+\[
+f(X)=X^m+a_{m-1}X^{m-1}+\cdots+a_0,\qquad a_i\in\Z,
+\]
+such that $f(\alpha)=0$.
+\end{definition}
+
+\begin{example}[Roots of integral powers]\label{ex:nth-roots}
+Every solution of $X^n-m=0$, where $m\in\Z$, is an algebraic integer.  In
+particular, each root of unity is an algebraic integer.
+\end{example}
+
+\begin{example}[Integral matrices]\label{ex:eig-int-mat}
+Let $A$ be a square matrix whose entries are integers.  Its characteristic
+polynomial is monic with integral coefficients, so every eigenvalue of $A$ is an
+algebraic integer.
+\end{example}
+
+The distinction between algebraic numbers and algebraic integers is already
+visible inside $\Q$.
+
+\begin{proposition}\label{prop:rat-int-iff-int}
+For $r\in\Q$, the number $r$ is an algebraic integer if and only if $r\in\Z$.
+\end{proposition}
+
+\begin{proof}
+Only the forward direction needs proof.  Write $r=u/v$ with $u,v\in\Z$,
+$v>0$, and $\gcd(u,v)=1$.  If
+\[
+r^m+a_{m-1}r^{m-1}+\cdots+a_0=0
+\]
+for integers $a_i$, multiplication by $v^m$ gives
+\[
+u^m=-v\bigl(a_{m-1}u^{m-1}+a_{m-2}u^{m-2}v+\cdots+a_0v^{m-1}\bigr).
+\]
+Thus $v$ divides $u^m$.  Coprimality forces $v=1$, hence $r=u\in\Z$.
+\end{proof}
+
+The following criterion is convenient because it replaces a polynomial equation
+by a finite system of integral linear relations.
+
+\begin{lemma}\label{lem:6.1.5}
+A complex number $\alpha$ is an algebraic integer if and only if there are
+$z_1,\ldots,z_s\in\C$, not all zero, and integers $b_{ij}$ satisfying
+\[
+\alpha z_i=\sum_{j=1}^{s}b_{ij}z_j
+\qquad (1\leq i\leq s).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\alpha$ satisfies a monic equation of degree $m$.  The list
+$1,\alpha,\ldots,\alpha^{m-1}$ has the required property: multiplication by
+$\alpha$ shifts the first $m-1$ terms, while the last product is reduced using
+the equation.
+
+Conversely, let $B=(b_{ij})$ and $z=(z_1,\ldots,z_s)^{\mathsf T}$.  The displayed
+relations say $Bz=\alpha z$.  Since $z\neq0$, the number $\alpha$ is an eigenvalue
+of the integral matrix $B$.  Example~\ref{ex:eig-int-mat} completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:6.1.6}
+The algebraic integers form a subring of $\C$.  They are also closed under complex
+conjugation.
+\end{corollary}
+
+\begin{proof}
+Let $\alpha$ and $\beta$ be algebraic integers.  Choose monic equations of degrees
+$m$ and $n$ for them.  The finitely many products
+\[
+\alpha^i\beta^j\qquad (0\leq i<m,\ 0\leq j<n)
+\]
+are taken to integral linear combinations of the same products by multiplication
+with either $\alpha$ or $\beta$.  The same is consequently true for multiplication
+by $\alpha+\beta$ and by $\alpha\beta$.  Lemma~\ref{lem:6.1.5} proves closure under
+addition and multiplication; closure under additive inverses is immediate.
+
+If a monic integral polynomial vanishes at $\alpha$, conjugating the equation
+shows that the same polynomial vanishes at $\overline{\alpha}$.  Thus complex
+conjugation also preserves algebraic integrality.
+\end{proof}
+
+\subsection{Class sums and representation degrees}
+
+We now connect the preceding arithmetic with finite-group representations.
+
+\begin{corollary}\label{cor:6.2.1}
+If $\chi$ is the character of a finite-dimensional complex representation of a
+finite group $G$, then $\chi(g)$ is an algebraic integer for every $g\in G$.
+\end{corollary}
+
+\begin{proof}
+Let $n=|G|$.  Since $g^n=1$, the representing matrix of $g$ satisfies $X^n-I=0$.
+It is diagonalizable over $\C$, and its eigenvalues $\lambda_1,\ldots,\lambda_d$
+are $n$th roots of unity.  Therefore
+\[
+\chi(g)=\lambda_1+\cdots+\lambda_d
+\]
+is an algebraic integer by Example~\ref{ex:nth-roots} and
+Corollary~\ref{cor:6.1.6}.
+\end{proof}
+
+\begin{remark}\label{rem:6.2.2}
+The proof records more than integrality: a character value of degree $d$ is a sum
+of exactly $d$ roots of unity.  This observation will be used when an absolute
+value is estimated below.
+\end{remark}
+
+For an irreducible representation, a conjugacy-class sum acts as a scalar.  The
+scalar contains the divisibility information required later.
+
+\begin{theorem}\label{thm:6.2.3}
+Let $\varphi:G\to\GL_d(\C)$ be irreducible, let $C$ be the conjugacy class of
+$g\in G$, and put $h=|C|$.  Then
+\[
+\frac{h\chi_\varphi(g)}{d}
+\]
+is an algebraic integer.
+\end{theorem}
+
+\begin{proof}
+List the conjugacy classes as $C_1,\ldots,C_t$ and define
+\[
+S_i=\sum_{x\in C_i}\varphi(x).
+\]
+Conjugation permutes the terms of $S_i$, so $S_i$ commutes with $\varphi(G)$.
+Schur's lemma gives $S_i=c_iI$.  Taking traces yields
+\[
+c_i=\frac{|C_i|\chi_\varphi(g_i)}{d},
+\qquad g_i\in C_i.
+\]
+
+It remains to see that each $c_i$ is integral over $\Z$.  For fixed $i,j$, the
+coefficient of $\varphi(z)$ in $S_iS_j$ counts pairs $(x,y)\in C_i\times C_j$
+with $xy=z$.  Simultaneous conjugation gives a bijection between the pairs counted
+for conjugate elements $z$.  Hence there are integers $m_{ijk}$ such that
+\[
+S_iS_j=\sum_{k=1}^{t}m_{ijk}S_k.
+\]
+Substituting $S_k=c_kI$ gives
+\[
+c_ic_j=\sum_{k=1}^{t}m_{ijk}c_k.
+\]
+For the identity conjugacy class the corresponding scalar is $1$, so this
+family is not identically zero.
+The finite family $c_1,\ldots,c_t$ therefore satisfies the criterion in
+Lemma~\ref{lem:6.1.5}.  In particular, every $c_i$ is an algebraic integer.
+\end{proof}
+
+\begin{corollary}[Degree divisibility]
+If $\varphi$ is an irreducible complex representation of $G$ of degree $d$, then
+$d$ divides $|G|$.
+\end{corollary}
+
+\begin{proof}
+Let $g_i$ represent $C_i$ and write $h_i=|C_i|$.  Character orthogonality gives
+\[
+\frac{|G|}{d}
+=\sum_i\left(\frac{h_i\chi_\varphi(g_i)}{d}\right)
+\overline{\chi_\varphi(g_i)}.
+\]
+Each factor in every summand is an algebraic integer by
+Theorem~\ref{thm:6.2.3}, Corollary~\ref{cor:6.2.1}, and
+Corollary~\ref{cor:6.1.6}.  Thus $|G|/d$ is both rational and an algebraic
+integer.  Proposition~\ref{prop:rat-int-iff-int} implies $|G|/d\in\Z$.
+\end{proof}
+
+\subsection{Cyclotomic conjugates and a vanishing criterion}
+
+The next step distinguishes a scalar representing matrix from a non-scalar one.
+
+\begin{lemma}\label{lem:6.3.1}
+If $\lambda_1,\ldots,\lambda_d$ are roots of unity, then
+\[
+|\lambda_1+\cdots+\lambda_d|\leq d.
+\]
+Equality occurs precisely when all the $\lambda_i$ are equal.
+\end{lemma}
+
+\begin{proof}
+Every $\lambda_i$ lies on the unit circle, so the inequality is the triangle
+inequality.  Equality in that inequality requires all nonzero summands to point
+in the same direction.  Their absolute values are all one, and hence they must
+be the same complex number.
+\end{proof}
+
+Fix $n\geq1$, choose a primitive $n$th root $\zeta_n$, and set
+$K=\Q(\zeta_n)$.  Let $\Gamma=\operatorname{Gal}(K/\Q)$.
+
+\begin{lemma}\label{lem:6.3.2}
+The extension $K/\Q$ is finite; more precisely,
+\[
+[K:\Q]=\phi(n),
+\]
+where $\phi$ is Euler's totient function.
+\end{lemma}
+
+This standard cyclotomic-field fact ensures that $\Gamma$ is finite.  Only this
+finiteness and the fact that $K$ is the splitting field of $X^n-1$ are needed
+below.
+
+\begin{lemma}\label{lem:6.3.3}
+Let $f(X)\in\Q[X]$, let $\alpha\in K$ satisfy $f(\alpha)=0$, and let
+$\sigma\in\Gamma$.  Then $f(\sigma(\alpha))=0$.
+\end{lemma}
+
+\begin{proof}
+The automorphism $\sigma$ fixes every coefficient of $f$.  Therefore
+\[
+f(\sigma(\alpha))=\sigma(f(\alpha))=\sigma(0)=0.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:6.3.4}
+Every $\sigma\in\Gamma$ permutes the $n$th roots of unity.
+\end{corollary}
+
+\begin{proof}
+Use Lemma~\ref{lem:6.3.3} with $f(X)=X^n-1$.
+\end{proof}
+
+\begin{remark}\label{rem:6.3.5}
+An automorphism is determined by the image of $\zeta_n$, and that image must be
+$\zeta_n^a$ with $\gcd(a,n)=1$.  This gives the familiar identification
+\[
+\Gamma\simeq(\Z/n\Z)^\times.
+\]
+The identification itself is not required in the proof; it only makes the
+cyclotomic conjugates concrete.
+\end{remark}
+
+\begin{corollary}\label{cor:6.3.6}
+If $\alpha\in K$ is an algebraic integer, then $\sigma(\alpha)$ is an algebraic
+integer for every $\sigma\in\Gamma$.
+\end{corollary}
+
+\begin{proof}
+Take a monic integral polynomial for $\alpha$ and apply
+Lemma~\ref{lem:6.3.3}.
+\end{proof}
+
+\begin{theorem}\label{thm:6.3.7}
+An element of $K$ fixed by every member of $\Gamma$ belongs to $\Q$; conversely,
+each rational number is fixed by $\Gamma$.
+\end{theorem}
+
+\begin{proof}
+The second statement is part of the definition of $\Gamma$.  The first is the
+fixed-field statement for the Galois extension $K/\Q$.
+\end{proof}
+
+\begin{corollary}\label{cor:6.3.8}
+For $\alpha\in K$, the product
+\[
+N_{K/\Q}(\alpha)=\prod_{\sigma\in\Gamma}\sigma(\alpha)
+\]
+is rational.
+\end{corollary}
+
+\begin{proof}
+Applying $\tau\in\Gamma$ to the product only permutes its factors.  The product
+is therefore fixed by all of $\Gamma$, and Theorem~\ref{thm:6.3.7} applies.
+\end{proof}
+
+We can now obtain the character-value dichotomy used in Burnside's argument.
+
+\begin{theorem}\label{thm:6.3.9}
+Let $C$ be a conjugacy class of a finite group $G$, let $h=|C|$, and let
+$\varphi:G\to\GL_d(\C)$ be irreducible.  Assume $\gcd(h,d)=1$.  Then one of the
+following holds:
+\begin{enumerate}[label=\arabic*.]
+\item $\varphi(g)$ is scalar for every $g\in C$;
+\item $\chi_\varphi(g)=0$ for every $g\in C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $g\in C$ and write $\chi=\chi_\varphi$.  By
+Theorem~\ref{thm:6.2.3}, $h\chi(g)/d$ is an algebraic integer, and
+Corollary~\ref{cor:6.2.1} gives the same conclusion for $\chi(g)$.  Choose
+$r,s\in\Z$ with $rh+sd=1$.  Then
+\[
+\frac{\chi(g)}{d}
+=r\frac{h\chi(g)}{d}+s\chi(g)
+\]
+is an algebraic integer.
+
+Let $n=|G|$.  The eigenvalues of $\varphi(g)$ lie among the $n$th roots of unity,
+so $\alpha=\chi(g)/d$ belongs to $\Q(\zeta_n)$.  If $\varphi(g)$ is not scalar,
+its eigenvalues are not all equal.  For every cyclotomic automorphism $\sigma$,
+Corollary~\ref{cor:6.3.4} sends these eigenvalues to another nonconstant list of
+roots of unity.  Lemma~\ref{lem:6.3.1} then gives
+\[
+|\sigma(\alpha)|<1
+\qquad(\sigma\in\Gamma).
+\]
+Consequently $|N_{K/\Q}(\alpha)|<1$.  This norm is rational by
+Corollary~\ref{cor:6.3.8} and is an algebraic integer by
+Corollaries~\ref{cor:6.3.6} and~\ref{cor:6.1.6}.  It must therefore be an integer
+by Proposition~\ref{prop:rat-int-iff-int}, so the strict inequality forces the
+norm to be zero.  Hence $\alpha=0$, and $\chi(g)=0$.
+
+Scalarity and the value of a character are constant on conjugacy classes.  The
+conclusion for the chosen $g$ therefore holds throughout $C$.
+\end{proof}
+
+\subsection{The $p^a q^b$ argument}
+
+The representation-theoretic work is summarized in the following obstruction to
+simplicity.
+
+\begin{lemma}\label{lem:6.3.10}
+Let $G$ be finite and non-abelian.  If $G$ has a conjugacy class
+$C\neq\{1\}$ whose size is a power of a prime, then $G$ is not simple.
+\end{lemma}
+
+\begin{proof}
+Suppose, to obtain a contradiction, that $G$ is simple and that $|C|=p^t$.
+Choose $g\in C$.  Let $\varphi_1,\ldots,\varphi_s$ represent the irreducible
+complex representations, with $\varphi_1$ trivial, and write $d_i$ and $\chi_i$
+for their degrees and characters.
+
+For $i>1$, the kernel of $\varphi_i$ is a proper normal subgroup, hence it is
+trivial.  Thus $\varphi_i$ is faithful and $d_i>1$.  The set
+\[
+Z_i=\{x\in G:\varphi_i(x)\text{ is a scalar matrix}\}
+\]
+is normal in $G$.  It cannot be all of $G$, because a faithful scalar
+representation would make $G$ abelian.  Simplicity therefore gives $Z_i=\{1\}$.
+In particular, $\varphi_i(g)$ is not scalar.
+
+If $p\nmid d_i$, then $\gcd(|C|,d_i)=1$, and
+Theorem~\ref{thm:6.3.9} gives $\chi_i(g)=0$.  The regular character vanishes at
+$g\neq1$ and decomposes as $\sum_i d_i\chi_i$, so
+\[
+0=1+\sum_{\substack{i>1\\p\mid d_i}}d_i\chi_i(g)=1+p\beta,
+\]
+where $\beta$ is an algebraic integer.  It follows that $-1/p=\beta$ is a rational
+algebraic integer, contradicting Proposition~\ref{prop:rat-int-iff-int}.
+\end{proof}
+
+\begin{theorem}[Burnside]\label{thm:6.3.11}
+Let $G$ have order $p^a q^b$, where $p$ and $q$ are primes.  If $G$ is simple,
+then $G$ is cyclic of prime order.
+\end{theorem}
+
+\begin{proof}
+An abelian simple group is cyclic of prime order, so assume that $G$ is
+non-abelian.  If one exponent is zero, then $G$ is a group of prime-power order
+and has nontrivial center; such a group cannot be non-abelian and simple.
+
+Now suppose $a,b>0$.  Let $Q$ be a Sylow $q$-subgroup.  Its center contains an
+element $g\neq1$.  Since $Q\subseteq C_G(g)$,
+\[
+|g^G|=[G:C_G(g)]
+\]
+divides $[G:Q]=p^a$.  Thus the conjugacy class of $g$ has prime-power size.
+Lemma~\ref{lem:6.3.10} shows that $G$ is not simple, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:6.3.12}
+The usual $p^a q^b$ theorem states that every group of this order is solvable.
+Theorem~\ref{thm:6.3.11} yields that form by induction on $|G|$: a non-simple
+group has a proper nontrivial normal subgroup $N$, both $N$ and $G/N$ again have
+orders involving only $p$ and $q$, and an extension of solvable groups is
+solvable.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{steinberg2012}
+Benjamin Steinberg,
+\emph{Representation Theory of Finite Groups: An Introductory Approach},
+Universitext, Springer, 2012.
+\url{https://doi.org/10.1007/978-1-4614-0776-8}.
+
+\end{thebibliography}
+
+\end{document}
